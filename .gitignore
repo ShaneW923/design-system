@@ -1,0 +1,10 @@
+node_modules
+storybook-static
+*.log
+.DS_Store
+# 只留在本地，不公开（2026-12-02 用户定）
+CLAUDE.md
+HANDOFF.md
+AGENTS.md
+.claude/
+docs/design/business/figma-inventory.md

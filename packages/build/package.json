@@ -1,0 +1,17 @@
+{
+  "name": "@ds/build",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "把 spec 翻译成各组件库需要的产物",
+  "scripts": {
+    "build": "tsx src/arco.ts && tsx src/design-md.ts",
+    "design-md": "tsx src/design-md.ts"
+  },
+  "dependencies": {
+    "@ds/spec": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0"
+  }
+}

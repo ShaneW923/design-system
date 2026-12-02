@@ -1,0 +1,2301 @@
+/* ⚠️ 自动生成，请勿手改。修改 packages/spec 后运行 pnpm tokens */
+
+html body {
+  /* —— 色板（Arco 要求 RGB 三元组；5/6/7 = 悬停/默认/按下）—— */
+  --primary-1: 244,249,255;
+  --primary-2: 227,238,255;
+  --primary-3: 194,218,255;
+  --primary-4: 156,195,254;
+  --primary-5: 9,76,169;
+  --primary-6: 27,102,209;
+  --primary-7: 4,55,126;
+  --primary-8: 9,76,169;
+  --primary-9: 4,55,126;
+  --primary-10: 2,35,86;
+  --danger-1: 255,246,245;
+  --danger-2: 255,232,229;
+  --danger-3: 255,205,199;
+  --danger-4: 255,166,157;
+  --danger-5: 209,21,34;
+  --danger-6: 245,33,45;
+  --danger-7: 166,0,20;
+  --danger-8: 166,0,20;
+  --danger-9: 124,0,12;
+  --danger-10: 84,0,5;
+  --success-1: 239,252,239;
+  --success-2: 221,243,220;
+  --success-3: 187,227,186;
+  --success-4: 142,204,142;
+  --success-5: 3,152,35;
+  --success-6: 0,180,42;
+  --success-7: 0,123,26;
+  --success-8: 0,123,26;
+  --success-9: 0,94,17;
+  --success-10: 0,69,10;
+  --warning-1: 255,247,242;
+  --warning-2: 255,233,221;
+  --warning-3: 251,208,182;
+  --warning-4: 244,178,139;
+  --warning-5: 210,102,3;
+  --warning-6: 255,125,0;
+  --warning-7: 169,81,0;
+  --warning-8: 169,81,0;
+  --warning-9: 131,61,0;
+  --warning-10: 97,43,0;
+  --link-1: 244,249,255;
+  --link-2: 227,238,255;
+  --link-3: 194,218,255;
+  --link-4: 156,195,254;
+  --link-5: 107,164,255;
+  --link-6: 27,102,209;
+  --link-7: 27,102,209;
+  --link-8: 9,76,169;
+  --link-9: 4,55,126;
+  --link-10: 2,35,86;
+  --gray-1: 247,248,250;
+  --gray-2: 242,243,245;
+  --gray-3: 227,231,236;
+  --gray-4: 197,202,208;
+  --gray-5: 161,168,176;
+  --gray-6: 132,140,150;
+  --gray-7: 101,110,122;
+  --gray-8: 75,83,94;
+  --gray-9: 50,58,68;
+  --gray-10: 25,32,39;
+
+  /* —— spec 语义色（自己写的组件用这些）—— */
+  --ds-color-text-ultrastrong: #192027;
+  --ds-color-text-strong: #323A44;
+  --ds-color-text-medium: #4B535E;
+  --ds-color-text-weak: #656E7A;
+  --ds-color-text-placeholder: #848C96;
+  --ds-color-text-disabled: #C5CAD0;
+  --ds-color-text-on-solid: #FFFFFF;
+  --ds-color-text-on-solid-disabled: #FFFFFF;
+  --ds-color-text-inverse: #FFFFFF;
+  --ds-color-text-selected: #1B66D1;
+  --ds-color-text-link: #1B66D1;
+  --ds-color-text-link-hover: #094CA9;
+  --ds-color-text-link-active: #04377E;
+  --ds-color-text-error: #D11522;
+  --ds-color-text-success: #007B1A;
+  --ds-color-text-warning: #A95100;
+  --ds-color-text-info: #1B66D1;
+  --ds-color-icon-ultrastrong: #192027;
+  --ds-color-icon-strong: #323A44;
+  --ds-color-icon-medium: #656E7A;
+  --ds-color-icon-weak: #848C96;
+  --ds-color-icon-disabled: #C5CAD0;
+  --ds-color-icon-on-solid: #FFFFFF;
+  --ds-color-icon-inverse: #FFFFFF;
+  --ds-color-icon-selected: #2E81FD;
+  --ds-color-icon-brand: #2E81FD;
+  --ds-color-icon-error: #F5212D;
+  --ds-color-icon-success: #00B42A;
+  --ds-color-icon-warning: #FF7D00;
+  --ds-color-icon-info: #2E81FD;
+  --ds-color-border-strong: rgba(1, 23, 49, 0.228);
+  --ds-color-border-medium: rgba(0, 37, 82, 0.11);
+  --ds-color-border-weak: rgba(0, 20, 59, 0.051);
+  --ds-color-border-focus: #2E81FD;
+  --ds-color-border-error: #F5212D;
+  --ds-color-border-success: #00B42A;
+  --ds-color-border-warning: #FF7D00;
+  --ds-color-border-info: #2E81FD;
+  --ds-color-border-selected: #2E81FD;
+  --ds-color-border-disabled: rgba(1, 23, 49, 0.228);
+  --ds-color-fill-primary: #1B66D1;
+  --ds-color-fill-primary-hover: #094CA9;
+  --ds-color-fill-primary-active: #04377E;
+  --ds-color-fill-primary-disabled: #C2DAFF;
+  --ds-color-fill-secondary: rgba(0, 20, 59, 0.051);
+  --ds-color-fill-secondary-hover: rgba(0, 37, 82, 0.11);
+  --ds-color-fill-secondary-active: rgba(1, 23, 49, 0.228);
+  --ds-color-fill-tertiary: rgba(5, 36, 99, 0.032);
+  --ds-color-fill-tertiary-hover: rgba(0, 20, 59, 0.051);
+  --ds-color-fill-ghost: #FFFFFF;
+  --ds-color-fill-ghost-hover: rgba(5, 36, 99, 0.032);
+  --ds-color-fill-ghost-active: rgba(0, 20, 59, 0.051);
+  --ds-color-fill-overlay-weak: rgba(5, 36, 99, 0.032);
+  --ds-color-fill-overlay-medium: rgba(0, 20, 59, 0.051);
+  --ds-color-fill-overlay-strong: rgba(0, 37, 82, 0.11);
+  --ds-color-fill-error: #F5212D;
+  --ds-color-fill-error-hover: #D11522;
+  --ds-color-fill-error-active: #A60014;
+  --ds-color-fill-error-disabled: #FFCDC7;
+  --ds-color-fill-error-weak: rgba(255, 30, 0, 0.102);
+  --ds-color-fill-error-weak-hover: rgba(255, 28, 0, 0.22);
+  --ds-color-fill-success: #00B42A;
+  --ds-color-fill-success-hover: #039823;
+  --ds-color-fill-success-active: #007B1A;
+  --ds-color-fill-success-weak: rgba(9, 168, 1, 0.138);
+  --ds-color-fill-warning: #FF7D00;
+  --ds-color-fill-warning-hover: #D26603;
+  --ds-color-fill-warning-active: #A95100;
+  --ds-color-fill-warning-weak: rgba(255, 91, 1, 0.134);
+  --ds-color-fill-warning-weak-hover: rgba(241, 91, 1, 0.287);
+  --ds-color-fill-info: #1B66D1;
+  --ds-color-fill-info-hover: #094CA9;
+  --ds-color-fill-info-active: #04377E;
+  --ds-color-fill-info-weak: rgba(0, 100, 255, 0.11);
+  --ds-color-fill-disabled: rgba(0, 37, 82, 0.11);
+  --ds-color-fill-selected: rgba(5, 119, 255, 0.044);
+  --ds-color-fill-checked-disabled: #9CC3FE;
+  --ds-color-fill-knob: #FFFFFF;
+  --ds-color-fill-selected-hover: rgba(0, 100, 255, 0.11);
+  --ds-color-background-primary: #FFFFFF;
+  --ds-color-background-secondary: #F7F8FA;
+  --ds-color-background-tertiary: #F2F3F5;
+  --ds-color-background-elevated: #FFFFFF;
+  --ds-color-background-inverse: #192027;
+  --ds-color-background-mask: rgba(25, 32, 39, 0.48);
+  --ds-color-background-error: rgba(255, 30, 5, 0.04);
+  --ds-color-background-success: rgba(1, 207, 1, 0.063);
+  --ds-color-background-warning: rgba(255, 98, 0, 0.051);
+  --ds-color-background-info: rgba(5, 119, 255, 0.044);
+  --ds-color-text-accent-blue: #094CA9;
+  --ds-color-text-accent-green: #005E11;
+  --ds-color-text-accent-orange: #833D00;
+  --ds-color-text-accent-red: #A60014;
+  --ds-color-text-accent-yellow: #996800;
+  --ds-color-text-accent-purple: #5040A7;
+  --ds-color-text-accent-lime: #345901;
+  --ds-color-text-accent-cyan: #04545E;
+  --ds-color-text-accent-magenta: #9B1262;
+  --ds-color-text-accent-gray: #4B535E;
+  --ds-color-background-accent-blue: rgba(0, 100, 255, 0.11);
+  --ds-color-background-accent-green: rgba(9, 168, 1, 0.138);
+  --ds-color-background-accent-orange: rgba(255, 91, 1, 0.134);
+  --ds-color-background-accent-red: rgba(255, 30, 0, 0.102);
+  --ds-color-background-accent-yellow: rgba(255, 142, 1, 0.071);
+  --ds-color-background-accent-purple: rgba(2, 14, 255, 0.079);
+  --ds-color-background-accent-lime: rgba(178, 215, 1, 0.248);
+  --ds-color-background-accent-cyan: rgba(0, 231, 197, 0.208);
+  --ds-color-background-accent-magenta: rgba(244, 2, 97, 0.095);
+  --ds-color-background-accent-gray: rgba(0, 20, 59, 0.051);
+  --ds-color-border-accent-blue: rgba(1, 101, 255, 0.24);
+  --ds-color-border-accent-green: rgba(4, 152, 0, 0.271);
+  --ds-color-border-accent-orange: rgba(241, 91, 1, 0.287);
+  --ds-color-border-accent-red: rgba(255, 28, 0, 0.22);
+  --ds-color-border-accent-yellow: rgba(198, 115, 1, 0.299);
+  --ds-color-border-accent-purple: rgba(0, 0, 255, 0.165);
+  --ds-color-border-accent-lime: rgba(157, 203, 0, 0.42);
+  --ds-color-border-accent-cyan: rgba(1, 207, 186, 0.393);
+  --ds-color-border-accent-magenta: rgba(255, 0, 104, 0.212);
+  --ds-color-border-accent-gray: rgba(0, 37, 82, 0.11);
+  --ds-color-chart-categorical-1: #2E81FD;
+  --ds-color-chart-categorical-2: #A95100;
+  --ds-color-chart-categorical-3: #00B42A;
+  --ds-color-chart-categorical-4: #8170F9;
+  --ds-color-chart-categorical-5: #A60014;
+  --ds-color-chart-categorical-6: #C48600;
+  --ds-color-chart-categorical-7: #E73297;
+  --ds-color-chart-categorical-8: #669802;
+
+  /* —— Arco 语义变量 → spec 语义色 —— */
+  --color-text-1: var(--ds-color-text-strong);
+  --color-text-2: var(--ds-color-text-medium);
+  --color-text-3: var(--ds-color-text-weak);
+  --color-text-4: var(--ds-color-text-disabled);
+  --color-bg-1: var(--ds-color-background-primary);
+  --color-bg-2: var(--ds-color-background-primary);
+  --color-bg-3: var(--ds-color-background-elevated);
+  --color-bg-4: var(--ds-color-background-elevated);
+  --color-bg-5: var(--ds-color-background-elevated);
+  --color-bg-popup: var(--ds-color-background-elevated);
+  --color-fill-1: var(--ds-color-fill-tertiary);
+  --color-fill-2: var(--ds-color-fill-secondary);
+  --color-fill-3: var(--ds-color-fill-secondary-hover);
+  --color-fill-4: var(--ds-color-fill-secondary-active);
+  --color-border-1: var(--ds-color-border-weak);
+  --color-border-2: var(--ds-color-border-medium);
+  --color-border-3: var(--ds-color-border-strong);
+  --color-border-4: var(--ds-color-border-strong);
+  --color-mask-bg: var(--ds-color-background-mask);
+  --color-menu-light-bg: var(--ds-color-background-primary);
+  --color-tooltip-bg: var(--ds-color-background-inverse);
+  --color-secondary: var(--ds-color-fill-secondary);
+  --color-secondary-hover: var(--ds-color-fill-secondary-hover);
+  --color-secondary-active: var(--ds-color-fill-secondary-active);
+  --color-secondary-disabled: var(--ds-color-fill-tertiary);
+  --color-primary-light-3: var(--ds-color-fill-primary-disabled);
+  --color-danger-light-3: var(--ds-color-fill-error-disabled);
+  --color-danger-light-2: var(--ds-color-fill-error-weak-hover);
+  --color-warning-light-2: var(--ds-color-fill-warning-weak-hover);
+  --color-primary-light-1: var(--ds-color-fill-info-weak);
+  --color-link-light-1: var(--ds-color-fill-info-weak);
+  --color-danger-light-1: var(--ds-color-fill-error-weak);
+  --color-success-light-1: var(--ds-color-fill-success-weak);
+  --color-warning-light-1: var(--ds-color-fill-warning-weak);
+}
+
+html body[arco-theme='dark'] {
+  /* —— 色板（Arco 要求 RGB 三元组；5/6/7 = 悬停/默认/按下）—— */
+  --primary-1: 2,35,86;
+  --primary-2: 4,55,126;
+  --primary-3: 9,76,169;
+  --primary-4: 27,102,209;
+  --primary-5: 9,76,169;
+  --primary-6: 27,102,209;
+  --primary-7: 4,55,126;
+  --primary-8: 194,218,255;
+  --primary-9: 227,238,255;
+  --primary-10: 244,249,255;
+  --danger-1: 84,0,5;
+  --danger-2: 124,0,12;
+  --danger-3: 166,0,20;
+  --danger-4: 209,21,34;
+  --danger-5: 209,21,34;
+  --danger-6: 245,33,45;
+  --danger-7: 166,0,20;
+  --danger-8: 255,205,199;
+  --danger-9: 255,232,229;
+  --danger-10: 255,246,245;
+  --success-1: 0,69,10;
+  --success-2: 0,94,17;
+  --success-3: 0,123,26;
+  --success-4: 3,152,35;
+  --success-5: 3,152,35;
+  --success-6: 0,180,42;
+  --success-7: 0,123,26;
+  --success-8: 187,227,186;
+  --success-9: 221,243,220;
+  --success-10: 239,252,239;
+  --warning-1: 97,43,0;
+  --warning-2: 131,61,0;
+  --warning-3: 169,81,0;
+  --warning-4: 210,102,3;
+  --warning-5: 210,102,3;
+  --warning-6: 255,125,0;
+  --warning-7: 169,81,0;
+  --warning-8: 251,208,182;
+  --warning-9: 255,233,221;
+  --warning-10: 255,247,242;
+  --link-1: 2,35,86;
+  --link-2: 4,55,126;
+  --link-3: 9,76,169;
+  --link-4: 27,102,209;
+  --link-5: 46,129,253;
+  --link-6: 107,164,255;
+  --link-7: 156,195,254;
+  --link-8: 194,218,255;
+  --link-9: 227,238,255;
+  --link-10: 244,249,255;
+  --gray-1: 25,32,39;
+  --gray-2: 50,58,68;
+  --gray-3: 75,83,94;
+  --gray-4: 101,110,122;
+  --gray-5: 132,140,150;
+  --gray-6: 161,168,176;
+  --gray-7: 197,202,208;
+  --gray-8: 227,231,236;
+  --gray-9: 242,243,245;
+  --gray-10: 247,248,250;
+
+  /* —— spec 语义色（自己写的组件用这些）—— */
+  --ds-color-text-ultrastrong: #F2F3F5;
+  --ds-color-text-strong: #E3E7EC;
+  --ds-color-text-medium: #C5CAD0;
+  --ds-color-text-weak: #A1A8B0;
+  --ds-color-text-placeholder: #848C96;
+  --ds-color-text-disabled: #656E7A;
+  --ds-color-text-on-solid: #FFFFFF;
+  --ds-color-text-on-solid-disabled: #FFFFFF4D;
+  --ds-color-text-inverse: #F2F3F5;
+  --ds-color-text-selected: #6BA4FF;
+  --ds-color-text-link: #6BA4FF;
+  --ds-color-text-link-hover: #9CC3FE;
+  --ds-color-text-link-active: #C2DAFF;
+  --ds-color-text-error: #FF726A;
+  --ds-color-text-success: #5DBE60;
+  --ds-color-text-warning: #F99759;
+  --ds-color-text-info: #6BA4FF;
+  --ds-color-icon-ultrastrong: #F2F3F5;
+  --ds-color-icon-strong: #E3E7EC;
+  --ds-color-icon-medium: #A1A8B0;
+  --ds-color-icon-weak: #848C96;
+  --ds-color-icon-disabled: #656E7A;
+  --ds-color-icon-on-solid: #FFFFFF;
+  --ds-color-icon-inverse: #F2F3F5;
+  --ds-color-icon-selected: #6BA4FF;
+  --ds-color-icon-brand: #6BA4FF;
+  --ds-color-icon-error: #FF726A;
+  --ds-color-icon-success: #5DBE60;
+  --ds-color-icon-warning: #F99759;
+  --ds-color-icon-info: #6BA4FF;
+  --ds-color-border-strong: rgba(255, 255, 255, 0.24);
+  --ds-color-border-medium: rgba(255, 255, 255, 0.16);
+  --ds-color-border-weak: rgba(255, 255, 255, 0.08);
+  --ds-color-border-focus: #6BA4FF;
+  --ds-color-border-error: #FF726A;
+  --ds-color-border-success: #5DBE60;
+  --ds-color-border-warning: #F99759;
+  --ds-color-border-info: #6BA4FF;
+  --ds-color-border-selected: #6BA4FF;
+  --ds-color-border-disabled: rgba(255, 255, 255, 0.08);
+  --ds-color-fill-primary: #1B66D1;
+  --ds-color-fill-primary-hover: #094CA9;
+  --ds-color-fill-primary-active: #04377E;
+  --ds-color-fill-primary-disabled: #1B66D180;
+  --ds-color-fill-secondary: rgba(255, 255, 255, 0.08);
+  --ds-color-fill-secondary-hover: rgba(255, 255, 255, 0.16);
+  --ds-color-fill-secondary-active: rgba(255, 255, 255, 0.24);
+  --ds-color-fill-tertiary: rgba(255, 255, 255, 0.04);
+  --ds-color-fill-tertiary-hover: rgba(255, 255, 255, 0.06);
+  --ds-color-fill-ghost: #192027;
+  --ds-color-fill-ghost-hover: rgba(255, 255, 255, 0.06);
+  --ds-color-fill-ghost-active: rgba(255, 255, 255, 0.08);
+  --ds-color-fill-overlay-weak: rgba(255, 255, 255, 0.04);
+  --ds-color-fill-overlay-medium: rgba(255, 255, 255, 0.06);
+  --ds-color-fill-overlay-strong: rgba(255, 255, 255, 0.08);
+  --ds-color-fill-error: #F5212D;
+  --ds-color-fill-error-hover: #D11522;
+  --ds-color-fill-error-active: #A60014;
+  --ds-color-fill-error-disabled: #F5212D80;
+  --ds-color-fill-error-weak: rgba(245, 33, 45, 0.22);
+  --ds-color-fill-error-weak-hover: rgba(245, 33, 45, 0.32);
+  --ds-color-fill-success: #00B42A;
+  --ds-color-fill-success-hover: #039823;
+  --ds-color-fill-success-active: #007B1A;
+  --ds-color-fill-success-weak: rgba(0, 180, 42, 0.22);
+  --ds-color-fill-warning: #FF7D00;
+  --ds-color-fill-warning-hover: #D26603;
+  --ds-color-fill-warning-active: #A95100;
+  --ds-color-fill-warning-weak: rgba(255, 125, 0, 0.22);
+  --ds-color-fill-warning-weak-hover: rgba(255, 125, 0, 0.32);
+  --ds-color-fill-info: #1B66D1;
+  --ds-color-fill-info-hover: #094CA9;
+  --ds-color-fill-info-active: #04377E;
+  --ds-color-fill-info-weak: rgba(46, 129, 253, 0.22);
+  --ds-color-fill-disabled: rgba(255, 255, 255, 0.08);
+  --ds-color-fill-selected: rgba(46, 129, 253, 0.14);
+  --ds-color-fill-checked-disabled: #1B66D180;
+  --ds-color-fill-knob: #F7F8FA;
+  --ds-color-fill-selected-hover: rgba(46, 129, 253, 0.22);
+  --ds-color-background-primary: #192027;
+  --ds-color-background-secondary: #11161C;
+  --ds-color-background-tertiary: #323A44;
+  --ds-color-background-elevated: #232A33;
+  --ds-color-background-inverse: #323A44;
+  --ds-color-background-mask: rgba(2, 4, 7, 0.64);
+  --ds-color-background-error: rgba(245, 33, 45, 0.08);
+  --ds-color-background-success: rgba(0, 180, 42, 0.08);
+  --ds-color-background-warning: rgba(255, 125, 0, 0.08);
+  --ds-color-background-info: rgba(46, 129, 253, 0.08);
+  --ds-color-text-accent-blue: #9CC3FE;
+  --ds-color-text-accent-green: #8ECC8E;
+  --ds-color-text-accent-orange: #F4B28B;
+  --ds-color-text-accent-red: #FFA69D;
+  --ds-color-text-accent-yellow: #EEC891;
+  --ds-color-text-accent-purple: #BAB8FE;
+  --ds-color-text-accent-lime: #BCD961;
+  --ds-color-text-accent-cyan: #5DD8CF;
+  --ds-color-text-accent-magenta: #FDA0C9;
+  --ds-color-text-accent-gray: #E3E7EC;
+  --ds-color-background-accent-blue: rgba(46, 129, 253, 0.14);
+  --ds-color-background-accent-green: rgba(0, 180, 42, 0.14);
+  --ds-color-background-accent-orange: rgba(255, 125, 0, 0.14);
+  --ds-color-background-accent-red: rgba(245, 33, 45, 0.14);
+  --ds-color-background-accent-yellow: rgba(250, 173, 20, 0.14);
+  --ds-color-background-accent-purple: rgba(129, 112, 249, 0.14);
+  --ds-color-background-accent-lime: rgba(133, 184, 8, 0.14);
+  --ds-color-background-accent-cyan: rgba(0, 174, 174, 0.14);
+  --ds-color-background-accent-magenta: rgba(231, 50, 151, 0.14);
+  --ds-color-background-accent-gray: rgba(255, 255, 255, 0.06);
+  --ds-color-border-accent-blue: rgba(46, 129, 253, 0.22);
+  --ds-color-border-accent-green: rgba(0, 180, 42, 0.22);
+  --ds-color-border-accent-orange: rgba(255, 125, 0, 0.22);
+  --ds-color-border-accent-red: rgba(245, 33, 45, 0.22);
+  --ds-color-border-accent-yellow: rgba(250, 173, 20, 0.22);
+  --ds-color-border-accent-purple: rgba(129, 112, 249, 0.22);
+  --ds-color-border-accent-lime: rgba(133, 184, 8, 0.22);
+  --ds-color-border-accent-cyan: rgba(0, 174, 174, 0.22);
+  --ds-color-border-accent-magenta: rgba(231, 50, 151, 0.22);
+  --ds-color-border-accent-gray: rgba(255, 255, 255, 0.08);
+  --ds-color-chart-categorical-1: #2E81FD;
+  --ds-color-chart-categorical-2: #A95100;
+  --ds-color-chart-categorical-3: #00B42A;
+  --ds-color-chart-categorical-4: #8170F9;
+  --ds-color-chart-categorical-5: #D11522;
+  --ds-color-chart-categorical-6: #C48600;
+  --ds-color-chart-categorical-7: #E73297;
+  --ds-color-chart-categorical-8: #669802;
+
+  /* —— Arco 语义变量 → spec 语义色 —— */
+  --color-text-1: var(--ds-color-text-strong);
+  --color-text-2: var(--ds-color-text-medium);
+  --color-text-3: var(--ds-color-text-weak);
+  --color-text-4: var(--ds-color-text-disabled);
+  --color-bg-1: var(--ds-color-background-primary);
+  --color-bg-2: var(--ds-color-background-primary);
+  --color-bg-3: var(--ds-color-background-elevated);
+  --color-bg-4: var(--ds-color-background-elevated);
+  --color-bg-5: var(--ds-color-background-elevated);
+  --color-bg-popup: var(--ds-color-background-elevated);
+  --color-fill-1: var(--ds-color-fill-tertiary);
+  --color-fill-2: var(--ds-color-fill-secondary);
+  --color-fill-3: var(--ds-color-fill-secondary-hover);
+  --color-fill-4: var(--ds-color-fill-secondary-active);
+  --color-border-1: var(--ds-color-border-weak);
+  --color-border-2: var(--ds-color-border-medium);
+  --color-border-3: var(--ds-color-border-strong);
+  --color-border-4: var(--ds-color-border-strong);
+  --color-mask-bg: var(--ds-color-background-mask);
+  --color-menu-light-bg: var(--ds-color-background-primary);
+  --color-tooltip-bg: var(--ds-color-background-inverse);
+  --color-secondary: var(--ds-color-fill-secondary);
+  --color-secondary-hover: var(--ds-color-fill-secondary-hover);
+  --color-secondary-active: var(--ds-color-fill-secondary-active);
+  --color-secondary-disabled: var(--ds-color-fill-tertiary);
+  --color-primary-light-3: var(--ds-color-fill-primary-disabled);
+  --color-danger-light-3: var(--ds-color-fill-error-disabled);
+  --color-danger-light-2: var(--ds-color-fill-error-weak-hover);
+  --color-warning-light-2: var(--ds-color-fill-warning-weak-hover);
+  --color-primary-light-1: var(--ds-color-fill-info-weak);
+  --color-link-light-1: var(--ds-color-fill-info-weak);
+  --color-danger-light-1: var(--ds-color-fill-error-weak);
+  --color-success-light-1: var(--ds-color-fill-success-weak);
+  --color-warning-light-1: var(--ds-color-fill-warning-weak);
+}
+
+:root {
+  --ds-font-family-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ds-font-family-numeric: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ds-font-family-mono: "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --ds-font-size-12: 12px;
+  --ds-font-size-13: 13px;
+  --ds-font-size-14: 14px;
+  --ds-font-size-16: 16px;
+  --ds-font-size-18: 18px;
+  --ds-font-size-20: 20px;
+  --ds-font-size-24: 24px;
+  --ds-font-size-28: 28px;
+  --ds-font-size-32: 32px;
+  --ds-font-size-36: 36px;
+  --ds-font-size-48: 48px;
+  --ds-line-height-18: 18px;
+  --ds-line-height-20: 20px;
+  --ds-line-height-22: 22px;
+  --ds-line-height-24: 24px;
+  --ds-line-height-26: 26px;
+  --ds-line-height-28: 28px;
+  --ds-line-height-32: 32px;
+  --ds-line-height-36: 36px;
+  --ds-line-height-40: 40px;
+  --ds-line-height-44: 44px;
+  --ds-line-height-56: 56px;
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
+
+  --ds-text-display-large-size: var(--ds-font-size-48);
+  --ds-text-display-large-line-height: var(--ds-line-height-56);
+  --ds-text-display-large-weight: var(--ds-font-weight-medium);
+  --ds-text-display-large-family: var(--ds-font-family-numeric);
+  --ds-text-display-medium-size: var(--ds-font-size-36);
+  --ds-text-display-medium-line-height: var(--ds-line-height-44);
+  --ds-text-display-medium-weight: var(--ds-font-weight-medium);
+  --ds-text-display-medium-family: var(--ds-font-family-numeric);
+  --ds-text-display-small-size: var(--ds-font-size-32);
+  --ds-text-display-small-line-height: var(--ds-line-height-40);
+  --ds-text-display-small-weight: var(--ds-font-weight-medium);
+  --ds-text-display-small-family: var(--ds-font-family-numeric);
+  --ds-text-title-xlarge-size: var(--ds-font-size-28);
+  --ds-text-title-xlarge-line-height: var(--ds-line-height-36);
+  --ds-text-title-xlarge-weight: var(--ds-font-weight-semibold);
+  --ds-text-title-xlarge-family: var(--ds-font-family-sans);
+  --ds-text-title-large-size: var(--ds-font-size-24);
+  --ds-text-title-large-line-height: var(--ds-line-height-32);
+  --ds-text-title-large-weight: var(--ds-font-weight-semibold);
+  --ds-text-title-large-family: var(--ds-font-family-sans);
+  --ds-text-title-medium-size: var(--ds-font-size-20);
+  --ds-text-title-medium-line-height: var(--ds-line-height-28);
+  --ds-text-title-medium-weight: var(--ds-font-weight-semibold);
+  --ds-text-title-medium-family: var(--ds-font-family-sans);
+  --ds-text-title-small-size: var(--ds-font-size-18);
+  --ds-text-title-small-line-height: var(--ds-line-height-26);
+  --ds-text-title-small-weight: var(--ds-font-weight-semibold);
+  --ds-text-title-small-family: var(--ds-font-family-sans);
+  --ds-text-title-xsmall-size: var(--ds-font-size-16);
+  --ds-text-title-xsmall-line-height: var(--ds-line-height-24);
+  --ds-text-title-xsmall-weight: var(--ds-font-weight-semibold);
+  --ds-text-title-xsmall-family: var(--ds-font-family-sans);
+  --ds-text-body-large-size: var(--ds-font-size-16);
+  --ds-text-body-large-line-height: var(--ds-line-height-26);
+  --ds-text-body-large-weight: var(--ds-font-weight-regular);
+  --ds-text-body-large-family: var(--ds-font-family-sans);
+  --ds-text-body-medium-size: var(--ds-font-size-14);
+  --ds-text-body-medium-line-height: var(--ds-line-height-22);
+  --ds-text-body-medium-weight: var(--ds-font-weight-regular);
+  --ds-text-body-medium-family: var(--ds-font-family-sans);
+  --ds-text-body-compact-size: var(--ds-font-size-13);
+  --ds-text-body-compact-line-height: var(--ds-line-height-20);
+  --ds-text-body-compact-weight: var(--ds-font-weight-regular);
+  --ds-text-body-compact-family: var(--ds-font-family-sans);
+  --ds-text-body-small-size: var(--ds-font-size-12);
+  --ds-text-body-small-line-height: var(--ds-line-height-20);
+  --ds-text-body-small-weight: var(--ds-font-weight-regular);
+  --ds-text-body-small-family: var(--ds-font-family-sans);
+  --ds-text-label-small-size: var(--ds-font-size-12);
+  --ds-text-label-small-line-height: var(--ds-line-height-18);
+  --ds-text-label-small-weight: var(--ds-font-weight-semibold);
+  --ds-text-label-small-family: var(--ds-font-family-sans);
+  --ds-text-code-medium-size: var(--ds-font-size-14);
+  --ds-text-code-medium-line-height: var(--ds-line-height-22);
+  --ds-text-code-medium-weight: var(--ds-font-weight-regular);
+  --ds-text-code-medium-family: var(--ds-font-family-mono);
+  --ds-text-code-small-size: var(--ds-font-size-12);
+  --ds-text-code-small-line-height: var(--ds-line-height-20);
+  --ds-text-code-small-weight: var(--ds-font-weight-regular);
+  --ds-text-code-small-family: var(--ds-font-family-mono);
+}
+
+/* 全局字体族：Arco 组件继承 body */
+body {
+  font-family: var(--ds-font-family-sans);
+}
+
+/* 文本角色：一个类 = 字号 + 行高 + 字重成套 */
+.ds-text-display-large {
+  font-family: var(--ds-text-display-large-family);
+  font-size: var(--ds-text-display-large-size);
+  line-height: var(--ds-text-display-large-line-height);
+  font-weight: var(--ds-text-display-large-weight);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-text-display-medium {
+  font-family: var(--ds-text-display-medium-family);
+  font-size: var(--ds-text-display-medium-size);
+  line-height: var(--ds-text-display-medium-line-height);
+  font-weight: var(--ds-text-display-medium-weight);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-text-display-small {
+  font-family: var(--ds-text-display-small-family);
+  font-size: var(--ds-text-display-small-size);
+  line-height: var(--ds-text-display-small-line-height);
+  font-weight: var(--ds-text-display-small-weight);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-text-title-xlarge {
+  font-family: var(--ds-text-title-xlarge-family);
+  font-size: var(--ds-text-title-xlarge-size);
+  line-height: var(--ds-text-title-xlarge-line-height);
+  font-weight: var(--ds-text-title-xlarge-weight);
+}
+
+.ds-text-title-large {
+  font-family: var(--ds-text-title-large-family);
+  font-size: var(--ds-text-title-large-size);
+  line-height: var(--ds-text-title-large-line-height);
+  font-weight: var(--ds-text-title-large-weight);
+}
+
+.ds-text-title-medium {
+  font-family: var(--ds-text-title-medium-family);
+  font-size: var(--ds-text-title-medium-size);
+  line-height: var(--ds-text-title-medium-line-height);
+  font-weight: var(--ds-text-title-medium-weight);
+}
+
+.ds-text-title-small {
+  font-family: var(--ds-text-title-small-family);
+  font-size: var(--ds-text-title-small-size);
+  line-height: var(--ds-text-title-small-line-height);
+  font-weight: var(--ds-text-title-small-weight);
+}
+
+.ds-text-title-xsmall {
+  font-family: var(--ds-text-title-xsmall-family);
+  font-size: var(--ds-text-title-xsmall-size);
+  line-height: var(--ds-text-title-xsmall-line-height);
+  font-weight: var(--ds-text-title-xsmall-weight);
+}
+
+.ds-text-body-large {
+  font-family: var(--ds-text-body-large-family);
+  font-size: var(--ds-text-body-large-size);
+  line-height: var(--ds-text-body-large-line-height);
+  font-weight: var(--ds-text-body-large-weight);
+}
+
+.ds-text-body-medium {
+  font-family: var(--ds-text-body-medium-family);
+  font-size: var(--ds-text-body-medium-size);
+  line-height: var(--ds-text-body-medium-line-height);
+  font-weight: var(--ds-text-body-medium-weight);
+}
+
+.ds-text-body-compact {
+  font-family: var(--ds-text-body-compact-family);
+  font-size: var(--ds-text-body-compact-size);
+  line-height: var(--ds-text-body-compact-line-height);
+  font-weight: var(--ds-text-body-compact-weight);
+}
+
+.ds-text-body-small {
+  font-family: var(--ds-text-body-small-family);
+  font-size: var(--ds-text-body-small-size);
+  line-height: var(--ds-text-body-small-line-height);
+  font-weight: var(--ds-text-body-small-weight);
+}
+
+.ds-text-label-small {
+  font-family: var(--ds-text-label-small-family);
+  font-size: var(--ds-text-label-small-size);
+  line-height: var(--ds-text-label-small-line-height);
+  font-weight: var(--ds-text-label-small-weight);
+}
+
+.ds-text-code-medium {
+  font-family: var(--ds-text-code-medium-family);
+  font-size: var(--ds-text-code-medium-size);
+  line-height: var(--ds-text-code-medium-line-height);
+  font-weight: var(--ds-text-code-medium-weight);
+}
+
+.ds-text-code-small {
+  font-family: var(--ds-text-code-small-family);
+  font-size: var(--ds-text-code-small-size);
+  line-height: var(--ds-text-code-small-line-height);
+  font-weight: var(--ds-text-code-small-weight);
+}
+
+/* 修饰：叠加在任意角色上 */
+.ds-text-strong {
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+/* 修饰：叠加在任意角色上 */
+.ds-text-mono {
+  font-family: var(--ds-font-family-mono);
+}
+
+/* 间距 */
+:root {
+  --ds-space-0: 0px;
+  --ds-space-2: 2px;
+  --ds-space-4: 4px;
+  --ds-space-6: 6px;
+  --ds-space-8: 8px;
+  --ds-space-10: 10px;
+  --ds-space-12: 12px;
+  --ds-space-16: 16px;
+  --ds-space-20: 20px;
+  --ds-space-24: 24px;
+  --ds-space-32: 32px;
+  --ds-space-36: 36px;
+  --ds-space-40: 40px;
+  --ds-space-48: 48px;
+  --ds-space-56: 56px;
+  --ds-space-60: 60px;
+  --ds-space-64: 64px;
+  --ds-space-72: 72px;
+  --ds-space-80: 80px;
+  --ds-space-84: 84px;
+  --ds-space-96: 96px;
+  --ds-space-100: 100px;
+  --ds-space-120: 120px;
+}
+
+/* 圆角 */
+:root {
+  --ds-radius-0: 0px;
+  --ds-radius-2: 2px;
+  --ds-radius-4: 4px;
+  --ds-radius-6: 6px;
+  --ds-radius-8: 8px;
+  --ds-radius-12: 12px;
+  --ds-radius-16: 16px;
+  --ds-radius-full: 999px;
+}
+
+/* Arco 圆角 → 规范值 */
+html body {
+  --border-radius-small: var(--ds-radius-4);
+  --border-radius-medium: var(--ds-radius-12);
+  --border-radius-large: var(--ds-radius-16);
+}
+
+/* 卡片：建议 8（Arco 默认引用 small） */
+.arco-card-bordered {
+  border-radius: var(--ds-radius-8);
+}
+.arco-card-bordered .arco-card-cover {
+  border-radius: var(--ds-radius-8) var(--ds-radius-8) 0 0;
+}
+/* 文字提示：属于浮层，建议 12（Arco 默认引用 small） */
+.arco-tooltip-content {
+  border-radius: var(--ds-radius-12);
+}
+
+/* 阴影 */
+html body {
+  --ds-shadow-1: 0 2px 5px rgba(25, 32, 39, 0.1);
+  --ds-shadow-1-up: 0 -2px 5px rgba(25, 32, 39, 0.1);
+  --ds-shadow-2: 0 4px 10px rgba(25, 32, 39, 0.1);
+  --ds-shadow-2-up: 0 -4px 10px rgba(25, 32, 39, 0.1);
+  --ds-shadow-3: 0 8px 20px rgba(25, 32, 39, 0.1);
+  --ds-shadow-3-up: 0 -8px 20px rgba(25, 32, 39, 0.1);
+  --ds-shadow-scroll-start: inset 6px 0 8px -3px rgba(25, 32, 39, 0.15);
+  --ds-shadow-scroll-end: inset -6px 0 8px -3px rgba(25, 32, 39, 0.15);
+}
+
+html body[arco-theme='dark'] {
+  --ds-shadow-1: 0 2px 5px rgba(2, 4, 7, 0.36);
+  --ds-shadow-1-up: 0 -2px 5px rgba(2, 4, 7, 0.36);
+  --ds-shadow-2: 0 4px 10px rgba(2, 4, 7, 0.36);
+  --ds-shadow-2-up: 0 -4px 10px rgba(2, 4, 7, 0.36);
+  --ds-shadow-3: 0 8px 20px rgba(2, 4, 7, 0.36);
+  --ds-shadow-3-up: 0 -8px 20px rgba(2, 4, 7, 0.36);
+  --ds-shadow-scroll-start: inset 6px 0 8px -3px rgba(2, 4, 7, 0.5);
+  --ds-shadow-scroll-end: inset -6px 0 8px -3px rgba(2, 4, 7, 0.5);
+}
+
+/* Arco 阴影 → 规范阴影（自动扫描 arco.css，共 24 条） */
+.arco-autocomplete-popup .arco-select-popup {
+  box-shadow: var(--ds-shadow-2);
+}
+.arco-cascader-popup {
+  box-shadow: var(--ds-shadow-2);
+}
+.arco-color-picker-panel {
+  box-shadow: var(--ds-shadow-3);
+}
+.arco-picker-container, .arco-picker-range-container {
+  box-shadow: var(--ds-shadow-1);
+}
+.arco-dropdown-menu {
+  box-shadow: var(--ds-shadow-2);
+}
+.arco-layout-sider-light {
+  box-shadow: var(--ds-shadow-1);
+}
+.arco-menu-pop-button .arco-menu-item, .arco-menu-pop-button .arco-menu-group-title, .arco-menu-pop-button .arco-menu-pop-header, .arco-menu-pop-button .arco-menu-inline-header {
+  box-shadow: var(--ds-shadow-2);
+}
+.arco-message {
+  box-shadow: var(--ds-shadow-2);
+}
+.arco-notification {
+  box-shadow: var(--ds-shadow-3);
+}
+.arco-popover-content, .arco-popconfirm-content {
+  box-shadow: var(--ds-shadow-2);
+}
+.arco-select-popup {
+  box-shadow: var(--ds-shadow-2);
+}
+.arco-slider-button.arco-slider-button-active::after, .arco-slider-button:hover::after {
+  box-shadow: var(--ds-shadow-1);
+}
+.arco-table-filters-popup {
+  box-shadow: var(--ds-shadow-1);
+}
+.arco-table-scroll-position-right .arco-table-col-fixed-left-last::after, .arco-table-scroll-position-middle .arco-table-col-fixed-left-last::after {
+  box-shadow: var(--ds-shadow-scroll-start);
+}
+.arco-table-scroll-position-left .arco-table-col-fixed-right-first::after, .arco-table-scroll-position-middle .arco-table-col-fixed-right-first::after {
+  box-shadow: var(--ds-shadow-scroll-end);
+}
+.arco-table:not(.arco-table-has-fixed-col-left).arco-table-scroll-position-right .arco-table-content-scroll::before, .arco-table:not(.arco-table-has-fixed-col-left).arco-table-scroll-position-middle .arco-table-content-scroll::before {
+  box-shadow: var(--ds-shadow-scroll-start);
+}
+.arco-table:not(.arco-table-has-fixed-col-right).arco-table-scroll-position-left .arco-table-content-scroll::after, .arco-table:not(.arco-table-has-fixed-col-right).arco-table-scroll-position-middle .arco-table-content-scroll::after {
+  box-shadow: var(--ds-shadow-scroll-end);
+}
+.arco-table-rtl.arco-table-scroll-position-right .arco-table-col-fixed-right-first::after, .arco-table-rtl.arco-table-scroll-position-middle .arco-table-col-fixed-right-first::after {
+  box-shadow: var(--ds-shadow-scroll-start);
+}
+.arco-table-rtl.arco-table-scroll-position-left .arco-table-col-fixed-left-last::after, .arco-table-rtl.arco-table-scroll-position-middle .arco-table-col-fixed-left-last::after {
+  box-shadow: var(--ds-shadow-scroll-end);
+}
+.arco-table-rtl.arco-table:not(.arco-table-has-fixed-col-left).arco-table-scroll-position-right .arco-table-content-scroll::after, .arco-table-rtl.arco-table:not(.arco-table-has-fixed-col-left).arco-table-scroll-position-middle .arco-table-content-scroll::after {
+  box-shadow: var(--ds-shadow-scroll-end);
+}
+.arco-table-rtl.arco-table:not(.arco-table-has-fixed-col-right).arco-table-scroll-position-left .arco-table-content-scroll::before, .arco-table-rtl.arco-table:not(.arco-table-has-fixed-col-right).arco-table-scroll-position-middle .arco-table-content-scroll::before {
+  box-shadow: var(--ds-shadow-scroll-start);
+}
+.arco-timepicker-container {
+  box-shadow: var(--ds-shadow-1);
+}
+.arco-tooltip-content {
+  box-shadow: var(--ds-shadow-2);
+}
+.arco-tree-select-popup {
+  box-shadow: var(--ds-shadow-2);
+}
+
+/* ===== 组件规格（packages/spec/src/components） ===== */
+
+/* 漏接语义色的全局修正（自动扫描 arco.css，共 164 条） */
+.arco-avatar {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-avatar-trigger-icon-mask {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-avatar-group-max-count-avatar {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-backtop-button {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-badge-number, .arco-badge-text {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-btn-dashed:not(.arco-btn-disabled) {
+  border: 1px dashed var(--ds-color-border-medium);
+}
+.arco-btn-dashed.arco-btn-disabled {
+  border: 1px dashed var(--ds-color-border-medium);
+}
+.arco-calendar {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-calendar-month-row .arco-calendar-cell {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-calendar-mode-month:not(.arco-calendar-panel) .arco-calendar-cell:not(:last-child) {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-calendar-week-list {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-calendar-mode-year .arco-calendar-header {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-calendar-year-row > .arco-calendar-cell:not(:last-child) {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-calendar-year-row:not(:last-child) > .arco-calendar-cell {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-calendar-panel {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-calendar-panel .arco-calendar-header {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-calendar-panel .arco-calendar-cell-selected .arco-calendar-date-value {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-calendar-cell-range-start .arco-calendar-date-value, .arco-calendar-cell-range-end .arco-calendar-date-value {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-calendar-panel .arco-calendar-footer-btn-wrapper {
+  border-top: 1px solid var(--ds-color-border-medium);
+}
+.arco-calendar-rtl.arco-calendar-mode-month:not(.arco-calendar-panel) .arco-calendar-cell:not(:last-child) {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-card-header {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-card-bordered {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-carousel-arrow > div {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-carousel-arrow > div > svg {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-checkbox-mask-icon {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-collapse {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-collapse-item {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-collapse-item-active > .arco-collapse-item-header {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-picker-container, .arco-picker-range-container {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-picker-container-shortcuts-placement-left .arco-picker-panel-wrapper, .arco-picker-range-container-shortcuts-placement-left .arco-picker-panel-wrapper, .arco-picker-container-shortcuts-placement-left .arco-picker-range-panel-wrapper, .arco-picker-range-container-shortcuts-placement-left .arco-picker-range-panel-wrapper {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-picker-header {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-picker-cell-selected .arco-picker-date-value, .arco-picker-cell-selected:hover .arco-picker-date-value {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-picker-footer-btn-wrapper {
+  border-top: 1px solid var(--ds-color-border-medium);
+}
+.arco-picker-footer-extra-wrapper {
+  border-top: 1px solid var(--ds-color-border-medium);
+}
+.arco-picker-footer-now-wrapper {
+  border-top: 1px solid var(--ds-color-border-medium);
+}
+.arco-panel-date-timepicker-title {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-panel-date-holder {
+  border-top: 1px solid var(--ds-color-border-medium);
+}
+.arco-panel-date-holder-btn:first-child {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-panel-date:first-child .arco-panel-date-holder {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-descriptions-border .arco-descriptions-body {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-descriptions-border .arco-descriptions-row:not(:last-child) {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-descriptions-border:not(.arco-descriptions-rtl) .arco-descriptions-item, .arco-descriptions-border:not(.arco-descriptions-rtl) .arco-descriptions-item-label, .arco-descriptions-border:not(.arco-descriptions-rtl) .arco-descriptions-item-value {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-descriptions-rtl.arco-descriptions-border .arco-descriptions-item, .arco-descriptions-rtl.arco-descriptions-border .arco-descriptions-item-label, .arco-descriptions-rtl.arco-descriptions-border .arco-descriptions-item-value {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-divider-horizontal {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-divider-vertical {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-drawer-header {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-drawer-footer {
+  border-top: 1px solid var(--ds-color-border-medium);
+}
+.arco-dropdown-menu-dark .arco-dropdown-menu-item.arco-dropdown-menu-selected, .arco-dropdown-menu-dark .arco-dropdown-menu-pop-header.arco-dropdown-menu-selected {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-dropdown-menu-dark .arco-dropdown-menu-item.arco-dropdown-menu-selected:hover, .arco-dropdown-menu-dark .arco-dropdown-menu-pop-header.arco-dropdown-menu-selected:hover {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-image-trigger {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-image-trigger .arco-trigger-arrow {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-image-with-footer-inner .arco-image-footer {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-image-with-footer-inner .arco-image-caption-title {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-image-with-footer-inner .arco-image-caption-description {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-image-preview-scale-value {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-image-preview-close-btn {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-image-preview-arrow-left, .arco-image-preview-arrow-right {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-image-preview-arrow-left > svg, .arco-image-preview-arrow-right > svg {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-input-group-addafter {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-input-group-addbefore {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-input-group.arco-input-group-compact > *:not(:last-child) {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-input-group.arco-input-group-compact > .arco-input:not(:last-child) {
+  border-right-color: var(--ds-color-border-medium);
+}
+.arco-input-search.arco-input-group-wrapper .arco-input-search-btn {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-input-group-wrapper-rtl .arco-input-group-addafter {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-input-group-wrapper-rtl .arco-input-group-addbefore {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-input-group-wrapper-rtl .arco-input-group.arco-input-group-compact > *:not(:last-child) {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-input-group-wrapper-rtl .arco-input-group.arco-input-group-compact > .arco-input:not(:last-child) {
+  border-left-color: var(--ds-color-border-medium);
+}
+.arco-input-number-step-button {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-input-number-step-button-disabled:hover, .arco-input-number-step-button-disabled:active {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-input-number-mode-button .arco-input-group-addbefore .arco-input-number-step-button {
+  border-right-color: var(--ds-color-border-medium);
+}
+.arco-input-number-mode-button .arco-input-group-addafter .arco-input-number-step-button {
+  border-left-color: var(--ds-color-border-medium);
+}
+.arco-layout-sider-trigger {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-list {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-list-header, .arco-list-item:not(:last-child) {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-list-footer {
+  border-top: 1px solid var(--ds-color-border-medium);
+}
+.arco-menu-dark .arco-menu-item.arco-menu-selected, .arco-menu-dark .arco-menu-group-title.arco-menu-selected, .arco-menu-dark .arco-menu-pop-header.arco-menu-selected, .arco-menu-dark .arco-menu-inline-header.arco-menu-selected {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-menu-dark .arco-menu-item.arco-menu-selected .arco-icon, .arco-menu-dark .arco-menu-group-title.arco-menu-selected .arco-icon, .arco-menu-dark .arco-menu-pop-header.arco-menu-selected .arco-icon, .arco-menu-dark .arco-menu-inline-header.arco-menu-selected .arco-icon {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-menu-dark .arco-menu-collapse-button {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-menu-pop-trigger.arco-trigger-position-bl .arco-trigger-arrow {
+  border-left: 1px solid var(--ds-color-border-medium);
+  border-top: 1px solid var(--ds-color-border-medium);
+}
+.arco-menu-pop-trigger.arco-trigger[trigger-placement='rt'] .arco-trigger-arrow {
+  border-left: 1px solid var(--ds-color-border-medium);
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-menu-pop-trigger.arco-trigger[trigger-placement='lt'] .arco-trigger-arrow {
+  border-right: 1px solid var(--ds-color-border-medium);
+  border-top: 1px solid var(--ds-color-border-medium);
+}
+.arco-menu-rtl .arco-menu-pop-trigger.arco-trigger-position-bl .arco-trigger-arrow {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-menu-rtl .arco-menu-pop-trigger.arco-trigger[trigger-placement='lt'] .arco-trigger-arrow {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-message {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-message-info {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-message-success {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-message-warning {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-message-error {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-message-loading {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-modal {
+  border: 0 solid var(--ds-color-border-medium);
+}
+.arco-modal-header {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-modal-footer {
+  border-top: 1px solid var(--ds-color-border-medium);
+}
+.arco-notification {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-notification-info {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-notification-success {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-notification-warning {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-notification-error {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-page-header-content {
+  border-top: 1px solid var(--ds-color-border-medium);
+}
+.arco-popover-content, .arco-popconfirm-content {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-popover-arrow.arco-trigger-arrow, .arco-popconfirm-arrow.arco-trigger-arrow {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-radio-mask {
+  border: 2px solid var(--ds-color-border-medium);
+}
+.arco-radio:hover .arco-radio-mask {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-radio-disabled .arco-radio-mask {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-radio-disabled:hover .arco-radio-mask {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-radio-button:not(:first-of-type)::before {
+  background-color: var(--ds-color-border-medium);
+}
+.arco-steps-item-process .arco-steps-icon {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-steps-item-error .arco-steps-icon {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-steps-label-horizontal:not(.arco-steps-vertical) > .arco-steps-item:not(:last-child) .arco-steps-item-title::after {
+  background-color: var(--ds-color-border-medium);
+}
+.arco-steps-label-horizontal > .arco-steps-item.arco-steps-item-process .arco-steps-item-content .arco-steps-item-title::after {
+  background-color: var(--ds-color-border-medium);
+}
+.arco-steps.arco-steps-vertical > .arco-steps-item:not(:last-child) > .arco-steps-item-tail::after {
+  background-color: var(--ds-color-border-medium);
+}
+.arco-steps > .arco-steps-item:not(:last-child) > .arco-steps-item-tail::after {
+  background-color: var(--ds-color-border-medium);
+}
+.arco-steps-mode-dot > .arco-steps-item:not(:last-child) > .arco-steps-item-tail {
+  background-color: var(--ds-color-border-medium);
+}
+.arco-steps-mode-dot .arco-steps-item:not(:last-child).arco-steps-item-process .arco-steps-item-tail {
+  background-color: var(--ds-color-border-medium);
+}
+.arco-steps-mode-dot.arco-steps-vertical > .arco-steps-item:not(:last-child) > .arco-steps-item-tail::after {
+  background-color: var(--ds-color-border-medium);
+}
+.arco-steps-mode-dot.arco-steps-vertical > .arco-steps-item:not(:last-child).arco-steps-item-process > .arco-steps-item-tail::after {
+  background-color: var(--ds-color-border-medium);
+}
+.arco-steps-mode-arrow .arco-steps-item-process .arco-steps-item-title {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-steps-mode-arrow .arco-steps-item-error .arco-steps-item-title {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-steps-mode-arrow .arco-steps-item-process .arco-steps-item-description {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-steps-mode-arrow .arco-steps-item-error .arco-steps-item-description {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-switch-text {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-switch-checked .arco-switch-text {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-switch[disabled] .arco-switch-text {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-switch[disabled].arco-switch-checked .arco-switch-text {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-switch-loading .arco-switch-text {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-tabs-header-nav::before {
+  background-color: var(--ds-color-border-medium);
+}
+.arco-tabs-header-nav-card .arco-tabs-header-title, .arco-tabs-header-nav-card-gutter .arco-tabs-header-title {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-tabs-header-nav-card .arco-tabs-header-title:last-child {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-tabs-header-nav-card.arco-tabs-header-nav-bottom .arco-tabs-header-title-active, .arco-tabs-header-nav-card.arco-tabs-header-nav-bottom .arco-tabs-header-title-active:hover {
+  border-bottom-color: var(--ds-color-border-medium);
+}
+.arco-tabs-header-nav-card-gutter .arco-tabs-header-title {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-tabs-header-nav-card-gutter.arco-tabs-header-nav-bottom .arco-tabs-header-title-active, .arco-tabs-header-nav-card-gutter.arco-tabs-header-nav-bottom .arco-tabs-header-title-active:hover {
+  border-bottom-color: var(--ds-color-border-medium);
+}
+.arco-tabs-card > .arco-tabs-content, .arco-tabs-card-gutter > .arco-tabs-content {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-tabs-card.arco-tabs-bottom > .arco-tabs-content, .arco-tabs-card-gutter.arco-tabs-bottom > .arco-tabs-content {
+  border-top: 1px solid var(--ds-color-border-medium);
+}
+.arco-tabs-header-nav-vertical.arco-tabs-header-nav-card .arco-tabs-header-title {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-tabs-header-nav-vertical.arco-tabs-header-nav-card .arco-tabs-header-title:last-child {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-tabs-header-nav-vertical.arco-tabs-header-nav-card.arco-tabs-header-nav-right .arco-tabs-header-title-active, .arco-tabs-header-nav-vertical.arco-tabs-header-nav-card.arco-tabs-header-nav-right .arco-tabs-header-title-active:hover {
+  border-right-color: var(--ds-color-border-medium);
+}
+.arco-tabs-header-nav-vertical.arco-tabs-header-nav-card-gutter .arco-tabs-header-title-active, .arco-tabs-header-nav-vertical.arco-tabs-header-nav-card-gutter .arco-tabs-header-title-active:hover {
+  border-bottom-color: var(--ds-color-border-medium);
+}
+.arco-tabs-header-nav-vertical.arco-tabs-header-nav-card-gutter.arco-tabs-header-nav-right .arco-tabs-header-title-active, .arco-tabs-header-nav-vertical.arco-tabs-header-nav-card-gutter.arco-tabs-header-nav-right .arco-tabs-header-title-active:hover {
+  border-right-color: var(--ds-color-border-medium);
+}
+.arco-tabs-card > .arco-tabs-content-vertical, .arco-tabs-card-gutter > .arco-tabs-content-vertical {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-tabs-card.arco-tabs-right > .arco-tabs-content-vertical, .arco-tabs-card-gutter.arco-tabs-right > .arco-tabs-content-vertical {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-tabs-rtl .arco-tabs-header-nav-card .arco-tabs-header-title {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-tabs-rtl .arco-tabs-header-nav-card .arco-tabs-header-title:last-child {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-tag-custom-color {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-timeline-item-dot-line {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-timepicker-container {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-timepicker-list:not(:last-child) {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-timepicker-footer-extra-wrapper {
+  border-top: 1px solid var(--ds-color-border-medium);
+}
+.arco-timepicker-footer-btn-wrapper {
+  border-top: 1px solid var(--ds-color-border-medium);
+}
+body[arco-theme='dark'] .arco-tooltip-content {
+  border: 1px solid var(--ds-color-border-medium);
+}
+body[arco-theme='dark'] .arco-trigger[trigger-placement='top'] .arco-trigger-arrow.arco-tooltip-arrow, body[arco-theme='dark'] .arco-trigger[trigger-placement='tl'] .arco-trigger-arrow.arco-tooltip-arrow, body[arco-theme='dark'] .arco-trigger[trigger-placement='tr'] .arco-trigger-arrow.arco-tooltip-arrow {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+body[arco-theme='dark'] .arco-trigger[trigger-placement='bottom'] .arco-trigger-arrow.arco-tooltip-arrow, body[arco-theme='dark'] .arco-trigger[trigger-placement='bl'] .arco-trigger-arrow.arco-tooltip-arrow, body[arco-theme='dark'] .arco-trigger[trigger-placement='br'] .arco-trigger-arrow.arco-tooltip-arrow {
+  border-top: 1px solid var(--ds-color-border-medium);
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+body[arco-theme='dark'] .arco-trigger[trigger-placement='left'] .arco-trigger-arrow.arco-tooltip-arrow, body[arco-theme='dark'] .arco-trigger[trigger-placement='lt'] .arco-trigger-arrow.arco-tooltip-arrow, body[arco-theme='dark'] .arco-trigger[trigger-placement='lb'] .arco-trigger-arrow.arco-tooltip-arrow {
+  border-top: 1px solid var(--ds-color-border-medium);
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+body[arco-theme='dark'] .arco-trigger[trigger-placement='right'] .arco-trigger-arrow.arco-tooltip-arrow, body[arco-theme='dark'] .arco-trigger[trigger-placement='rt'] .arco-trigger-arrow.arco-tooltip-arrow, body[arco-theme='dark'] .arco-trigger[trigger-placement='rb'] .arco-trigger-arrow.arco-tooltip-arrow {
+  border-left: 1px solid var(--ds-color-border-medium);
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-transfer-view {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-transfer-rtl.arco-transfer-simple .arco-transfer-view-source {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-tree-show-line .arco-tree-node-indent-block::before {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-tree-show-line .arco-tree-node-is-leaf:not(.arco-tree-node-is-tail) .arco-tree-node-indent::after {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-tree-rtl-show-line .arco-tree-node-indent-block::before {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-typography code {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-upload-trigger-picture {
+  border: 1px dashed var(--ds-color-border-medium);
+}
+.arco-upload-trigger-drag {
+  border: 1px dashed var(--ds-color-border-medium);
+}
+.arco-upload-list-start-icon, .arco-upload-list-cancel-icon {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-upload-list-item-picture-mask {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-upload-list-item-picture-operation .arco-upload-list-reupload-icon {
+  color: var(--ds-color-text-on-solid);
+}
+.arco-upload-list-item-picture-error-tip .arco-upload-list-error-icon {
+  color: var(--ds-color-text-on-solid);
+}
+
+/* 大号控件圆角（圆角规范：大号控件 6） */
+.arco-btn-size-large:not(.arco-btn-shape-circle):not(.arco-btn-shape-round),
+.arco-input-inner-wrapper.arco-input-inner-wrapper-large,
+.arco-input.arco-input-size-large,
+.arco-textarea-wrapper.arco-input-size-large, .arco-textarea.arco-input-size-large,
+.arco-select-size-large .arco-select-view,
+.arco-picker-size-large,
+.arco-input-tag-size-large .arco-input-tag-view,
+.arco-cascader-size-large .arco-cascader-view,
+.arco-tree-select-size-large .arco-tree-select-view {
+  border-radius: var(--ds-radius-6);
+}
+.arco-input-group-wrapper-large .arco-input-group > :first-child {
+  border-top-left-radius: var(--ds-radius-6);
+  border-bottom-left-radius: var(--ds-radius-6);
+}
+.arco-input-group-wrapper-large .arco-input-group > :last-child {
+  border-top-right-radius: var(--ds-radius-6);
+  border-bottom-right-radius: var(--ds-radius-6);
+}
+
+/* 虚线按钮边框 */
+.arco-btn-dashed:not(.arco-btn-disabled) {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-btn-dashed:not(.arco-btn-disabled):not(.arco-btn-loading):hover {
+  border-color: var(--ds-color-border-strong);
+}
+.arco-btn-dashed:not(.arco-btn-disabled):not(.arco-btn-loading):active {
+  border-color: var(--ds-color-border-strong);
+}
+.arco-btn-dashed.arco-btn-disabled {
+  border-color: var(--ds-color-border-medium);
+}
+
+/* 线框 / 文字按钮：text.link 系列（暗色下更亮） */
+.arco-btn-outline:not(.arco-btn-disabled) {
+  color: var(--ds-color-text-link);
+  border-color: var(--ds-color-text-link);
+}
+.arco-btn-outline:not(.arco-btn-disabled):not(.arco-btn-loading):hover {
+  color: var(--ds-color-text-link-hover);
+  border-color: var(--ds-color-text-link-hover);
+}
+.arco-btn-outline:not(.arco-btn-disabled):not(.arco-btn-loading):active {
+  color: var(--ds-color-text-link-active);
+  border-color: var(--ds-color-text-link-active);
+}
+.arco-btn-text:not(.arco-btn-disabled) {
+  color: var(--ds-color-text-link);
+}
+.arco-btn-text:not(.arco-btn-disabled):not(.arco-btn-loading):hover {
+  color: var(--ds-color-text-link-hover);
+}
+.arco-btn-text:not(.arco-btn-disabled):not(.arco-btn-loading):active {
+  color: var(--ds-color-text-link-active);
+}
+
+/* 输入类：聚焦 / 错误 / 警告边框、占位符（自动扫描 arco.css，共 60 条） */
+.arco-picker input::-webkit-input-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-picker input::-moz-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-picker input::-ms-input-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-picker input::placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-picker-input-placeholder input {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-picker-focused, .arco-picker-focused:hover {
+  border-color: var(--ds-color-border-focus);
+}
+.arco-picker-error.arco-picker-focused:not(.arco-picker-disabled), .arco-picker-error.arco-picker-focused:not(.arco-picker-disabled):hover {
+  border-color: var(--ds-color-border-error);
+}
+.arco-picker-warning.arco-picker-focused:not(.arco-picker-disabled), .arco-picker-warning.arco-picker-focused:not(.arco-picker-disabled):hover {
+  border-color: var(--ds-color-border-warning);
+}
+.arco-cascader.arco-cascader-focused .arco-cascader-view {
+  border-color: var(--ds-color-border-focus);
+}
+.arco-cascader-error.arco-cascader-focused .arco-cascader-view {
+  border-color: var(--ds-color-border-error);
+}
+.arco-cascader-warning.arco-cascader-focused .arco-cascader-view {
+  border-color: var(--ds-color-border-warning);
+}
+.arco-cascader-view input::-webkit-input-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-cascader-view input::-moz-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-cascader-view input::-ms-input-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-cascader-view input::placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-input::-webkit-input-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-input::-moz-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-input::-ms-input-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-input::placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-input:focus, .arco-input.arco-input-focus {
+  border-color: var(--ds-color-border-focus);
+}
+.arco-input-error.arco-input-focus, .arco-input-error.arco-input-focus:hover {
+  border-color: var(--ds-color-border-error);
+}
+.arco-input-error:focus, .arco-input-error:focus:hover {
+  border-color: var(--ds-color-border-error);
+}
+.arco-input-warning.arco-input-focus, .arco-input-warning.arco-input-focus:hover {
+  border-color: var(--ds-color-border-warning);
+}
+.arco-input-warning:focus, .arco-input-warning:focus:hover {
+  border-color: var(--ds-color-border-warning);
+}
+.arco-input-inner-wrapper::-webkit-input-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-input-inner-wrapper::-moz-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-input-inner-wrapper::-ms-input-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-input-inner-wrapper::placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-input-inner-wrapper:focus, .arco-input-inner-wrapper.arco-input-inner-wrapper-focus {
+  border-color: var(--ds-color-border-focus);
+}
+.arco-input-inner-wrapper-error.arco-input-inner-wrapper-focus, .arco-input-inner-wrapper-error.arco-input-inner-wrapper-focus:hover {
+  border-color: var(--ds-color-border-error);
+}
+.arco-input-inner-wrapper-error:focus, .arco-input-inner-wrapper-error:focus:hover {
+  border-color: var(--ds-color-border-error);
+}
+.arco-input-inner-wrapper-warning.arco-input-inner-wrapper-focus, .arco-input-inner-wrapper-warning.arco-input-inner-wrapper-focus:hover {
+  border-color: var(--ds-color-border-warning);
+}
+.arco-input-inner-wrapper-warning:focus, .arco-input-inner-wrapper-warning:focus:hover {
+  border-color: var(--ds-color-border-warning);
+}
+.arco-textarea::-webkit-input-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-textarea::-moz-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-textarea::-ms-input-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-textarea::placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-textarea:focus, .arco-textarea.arco-textarea-focus {
+  border-color: var(--ds-color-border-focus);
+}
+.arco-textarea-error.arco-textarea-focus, .arco-textarea-error.arco-textarea-focus:hover {
+  border-color: var(--ds-color-border-error);
+}
+.arco-textarea-error:focus, .arco-textarea-error:focus:hover {
+  border-color: var(--ds-color-border-error);
+}
+.arco-textarea-warning.arco-textarea-focus, .arco-textarea-warning.arco-textarea-focus:hover {
+  border-color: var(--ds-color-border-warning);
+}
+.arco-textarea-warning:focus, .arco-textarea-warning:focus:hover {
+  border-color: var(--ds-color-border-warning);
+}
+.arco-input-tag-input::-webkit-input-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-input-tag-input::-moz-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-input-tag-input::-ms-input-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-input-tag-input::placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-select.arco-select-focused .arco-select-view {
+  border-color: var(--ds-color-border-focus);
+}
+.arco-select-error.arco-select-focused .arco-select-view {
+  border-color: var(--ds-color-border-error);
+}
+.arco-select-warning.arco-select-focused .arco-select-view {
+  border-color: var(--ds-color-border-warning);
+}
+.arco-select-view input::-webkit-input-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-select-view input::-moz-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-select-view input::-ms-input-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-select-view input::placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-tree-select.arco-tree-select-focused .arco-tree-select-view {
+  border-color: var(--ds-color-border-focus);
+}
+.arco-tree-select-error.arco-tree-select-focused .arco-tree-select-view {
+  border-color: var(--ds-color-border-error);
+}
+.arco-tree-select-warning.arco-tree-select-focused .arco-tree-select-view {
+  border-color: var(--ds-color-border-warning);
+}
+.arco-tree-select-view input::-webkit-input-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-tree-select-view input::-moz-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-tree-select-view input::-ms-input-placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+.arco-tree-select-view input::placeholder {
+  color: var(--ds-color-text-placeholder);
+}
+
+/* 选择器、日期选择器的文字距外沿与输入框对齐 */
+.arco-select-size-mini.arco-select-single .arco-select-view {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.arco-picker-size-mini:not(.arco-picker-rtl) input {
+  padding-left: 4px;
+}
+.arco-picker-size-mini:not(.arco-picker-rtl) {
+  padding-right: 8px;
+}
+.arco-select-size-small.arco-select-single .arco-select-view {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.arco-picker-size-small:not(.arco-picker-rtl) input {
+  padding-left: 8px;
+}
+.arco-picker-size-small:not(.arco-picker-rtl) {
+  padding-right: 12px;
+}
+.arco-select-size-default.arco-select-single .arco-select-view {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.arco-picker-size-default:not(.arco-picker-rtl) input {
+  padding-left: 8px;
+}
+.arco-picker-size-default:not(.arco-picker-rtl) {
+  padding-right: 12px;
+}
+.arco-select-size-large.arco-select-single .arco-select-view {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.arco-picker-size-large:not(.arco-picker-rtl) input {
+  padding-left: 12px;
+}
+.arco-picker-size-large:not(.arco-picker-rtl) {
+  padding-right: 16px;
+}
+
+/* 多选框 / 单选框边框 */
+.arco-checkbox-mask,
+.arco-radio-mask {
+  border-color: var(--ds-color-border-medium);
+}
+.arco-checkbox:hover .arco-checkbox-mask,
+.arco-radio:hover .arco-radio-mask {
+  border-color: var(--ds-color-border-strong);
+}
+.arco-checkbox-disabled .arco-checkbox-mask,
+.arco-checkbox.arco-checkbox-disabled:hover .arco-checkbox-mask,
+.arco-radio-disabled .arco-radio-mask,
+.arco-radio-disabled:hover .arco-radio-mask {
+  border-color: var(--ds-color-border-medium);
+}
+
+/* 标签：默认（不设颜色）。组件库暗色下把文字改成 90% 白，这里改回规格 */
+html body .arco-tag.arco-tag-checked {
+  color: var(--ds-color-text-strong);
+  background-color: var(--ds-color-fill-secondary);
+}
+/* 标签：组件库颜色 → 规范强调色 */
+html body .arco-tag.arco-tag-checked.arco-tag-gray {
+  color: var(--ds-color-text-accent-gray);
+  background-color: var(--ds-color-background-accent-gray);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-gray.arco-tag-bordered,
+html body .arco-tag.arco-tag-checked.arco-tag-gray.arco-tag-bordered:hover {
+  border-color: var(--ds-color-border-accent-gray);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-gray .arco-tag-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-gray .arco-tag-close-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-gray .arco-tag-loading-icon {
+  color: var(--ds-color-text-accent-gray);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-gray .arco-icon-hover.arco-tag-icon-hover:hover::before {
+  background-color: var(--ds-color-border-accent-gray);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-blue {
+  color: var(--ds-color-text-accent-blue);
+  background-color: var(--ds-color-background-accent-blue);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-blue.arco-tag-bordered,
+html body .arco-tag.arco-tag-checked.arco-tag-blue.arco-tag-bordered:hover {
+  border-color: var(--ds-color-border-accent-blue);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-blue .arco-tag-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-blue .arco-tag-close-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-blue .arco-tag-loading-icon {
+  color: var(--ds-color-text-accent-blue);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-blue .arco-icon-hover.arco-tag-icon-hover:hover::before {
+  background-color: var(--ds-color-border-accent-blue);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-arcoblue {
+  color: var(--ds-color-text-accent-blue);
+  background-color: var(--ds-color-background-accent-blue);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-arcoblue.arco-tag-bordered,
+html body .arco-tag.arco-tag-checked.arco-tag-arcoblue.arco-tag-bordered:hover {
+  border-color: var(--ds-color-border-accent-blue);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-arcoblue .arco-tag-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-arcoblue .arco-tag-close-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-arcoblue .arco-tag-loading-icon {
+  color: var(--ds-color-text-accent-blue);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-arcoblue .arco-icon-hover.arco-tag-icon-hover:hover::before {
+  background-color: var(--ds-color-border-accent-blue);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-green {
+  color: var(--ds-color-text-accent-green);
+  background-color: var(--ds-color-background-accent-green);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-green.arco-tag-bordered,
+html body .arco-tag.arco-tag-checked.arco-tag-green.arco-tag-bordered:hover {
+  border-color: var(--ds-color-border-accent-green);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-green .arco-tag-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-green .arco-tag-close-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-green .arco-tag-loading-icon {
+  color: var(--ds-color-text-accent-green);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-green .arco-icon-hover.arco-tag-icon-hover:hover::before {
+  background-color: var(--ds-color-border-accent-green);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-orange {
+  color: var(--ds-color-text-accent-orange);
+  background-color: var(--ds-color-background-accent-orange);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-orange.arco-tag-bordered,
+html body .arco-tag.arco-tag-checked.arco-tag-orange.arco-tag-bordered:hover {
+  border-color: var(--ds-color-border-accent-orange);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-orange .arco-tag-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-orange .arco-tag-close-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-orange .arco-tag-loading-icon {
+  color: var(--ds-color-text-accent-orange);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-orange .arco-icon-hover.arco-tag-icon-hover:hover::before {
+  background-color: var(--ds-color-border-accent-orange);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-orangered {
+  color: var(--ds-color-text-accent-orange);
+  background-color: var(--ds-color-background-accent-orange);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-orangered.arco-tag-bordered,
+html body .arco-tag.arco-tag-checked.arco-tag-orangered.arco-tag-bordered:hover {
+  border-color: var(--ds-color-border-accent-orange);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-orangered .arco-tag-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-orangered .arco-tag-close-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-orangered .arco-tag-loading-icon {
+  color: var(--ds-color-text-accent-orange);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-orangered .arco-icon-hover.arco-tag-icon-hover:hover::before {
+  background-color: var(--ds-color-border-accent-orange);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-red {
+  color: var(--ds-color-text-accent-red);
+  background-color: var(--ds-color-background-accent-red);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-red.arco-tag-bordered,
+html body .arco-tag.arco-tag-checked.arco-tag-red.arco-tag-bordered:hover {
+  border-color: var(--ds-color-border-accent-red);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-red .arco-tag-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-red .arco-tag-close-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-red .arco-tag-loading-icon {
+  color: var(--ds-color-text-accent-red);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-red .arco-icon-hover.arco-tag-icon-hover:hover::before {
+  background-color: var(--ds-color-border-accent-red);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-gold {
+  color: var(--ds-color-text-accent-yellow);
+  background-color: var(--ds-color-background-accent-yellow);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-gold.arco-tag-bordered,
+html body .arco-tag.arco-tag-checked.arco-tag-gold.arco-tag-bordered:hover {
+  border-color: var(--ds-color-border-accent-yellow);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-gold .arco-tag-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-gold .arco-tag-close-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-gold .arco-tag-loading-icon {
+  color: var(--ds-color-text-accent-yellow);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-gold .arco-icon-hover.arco-tag-icon-hover:hover::before {
+  background-color: var(--ds-color-border-accent-yellow);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-purple {
+  color: var(--ds-color-text-accent-purple);
+  background-color: var(--ds-color-background-accent-purple);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-purple.arco-tag-bordered,
+html body .arco-tag.arco-tag-checked.arco-tag-purple.arco-tag-bordered:hover {
+  border-color: var(--ds-color-border-accent-purple);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-purple .arco-tag-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-purple .arco-tag-close-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-purple .arco-tag-loading-icon {
+  color: var(--ds-color-text-accent-purple);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-purple .arco-icon-hover.arco-tag-icon-hover:hover::before {
+  background-color: var(--ds-color-border-accent-purple);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-pinkpurple {
+  color: var(--ds-color-text-accent-purple);
+  background-color: var(--ds-color-background-accent-purple);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-pinkpurple.arco-tag-bordered,
+html body .arco-tag.arco-tag-checked.arco-tag-pinkpurple.arco-tag-bordered:hover {
+  border-color: var(--ds-color-border-accent-purple);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-pinkpurple .arco-tag-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-pinkpurple .arco-tag-close-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-pinkpurple .arco-tag-loading-icon {
+  color: var(--ds-color-text-accent-purple);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-pinkpurple .arco-icon-hover.arco-tag-icon-hover:hover::before {
+  background-color: var(--ds-color-border-accent-purple);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-lime {
+  color: var(--ds-color-text-accent-lime);
+  background-color: var(--ds-color-background-accent-lime);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-lime.arco-tag-bordered,
+html body .arco-tag.arco-tag-checked.arco-tag-lime.arco-tag-bordered:hover {
+  border-color: var(--ds-color-border-accent-lime);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-lime .arco-tag-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-lime .arco-tag-close-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-lime .arco-tag-loading-icon {
+  color: var(--ds-color-text-accent-lime);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-lime .arco-icon-hover.arco-tag-icon-hover:hover::before {
+  background-color: var(--ds-color-border-accent-lime);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-cyan {
+  color: var(--ds-color-text-accent-cyan);
+  background-color: var(--ds-color-background-accent-cyan);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-cyan.arco-tag-bordered,
+html body .arco-tag.arco-tag-checked.arco-tag-cyan.arco-tag-bordered:hover {
+  border-color: var(--ds-color-border-accent-cyan);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-cyan .arco-tag-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-cyan .arco-tag-close-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-cyan .arco-tag-loading-icon {
+  color: var(--ds-color-text-accent-cyan);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-cyan .arco-icon-hover.arco-tag-icon-hover:hover::before {
+  background-color: var(--ds-color-border-accent-cyan);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-magenta {
+  color: var(--ds-color-text-accent-magenta);
+  background-color: var(--ds-color-background-accent-magenta);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-magenta.arco-tag-bordered,
+html body .arco-tag.arco-tag-checked.arco-tag-magenta.arco-tag-bordered:hover {
+  border-color: var(--ds-color-border-accent-magenta);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-magenta .arco-tag-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-magenta .arco-tag-close-icon,
+html body .arco-tag.arco-tag-checked.arco-tag-magenta .arco-tag-loading-icon {
+  color: var(--ds-color-text-accent-magenta);
+}
+html body .arco-tag.arco-tag-checked.arco-tag-magenta .arco-icon-hover.arco-tag-icon-hover:hover::before {
+  background-color: var(--ds-color-border-accent-magenta);
+}
+
+/* 字重：标题类 500 → 600 */
+.arco-alert-title,
+.arco-card-header-title,
+.arco-card-meta-title,
+.arco-descriptions-title,
+.arco-drawer-header-title,
+.arco-modal-title,
+.arco-image-caption-title,
+.arco-list-header,
+.arco-list-item-meta-title,
+.arco-notification-title,
+.arco-popconfirm-has-content .arco-popconfirm-title,
+.arco-popover-title,
+.arco-result-title,
+.arco-transfer-view-header,
+h1.arco-typography,
+.arco-typography-h1,
+h2.arco-typography,
+.arco-typography-h2,
+h3.arco-typography,
+.arco-typography-h3,
+h4.arco-typography,
+.arco-typography-h4,
+h5.arco-typography,
+.arco-typography-h5,
+h6.arco-typography,
+.arco-typography-h6 {
+  font-weight: var(--ds-font-weight-semibold);
+}
+/* 正文加粗 600（与 .ds-text-strong 一致） */
+.arco-typography b,
+.arco-typography strong {
+  font-weight: var(--ds-font-weight-semibold);
+}
+/* 统计数值：保持 500，改用数字字体栈（Mac 与 Windows 11 都有真正的 500） */
+.arco-statistic-content .arco-statistic-value {
+  font-family: var(--ds-font-family-numeric);
+}
+
+/* 开关圆点 */
+.arco-switch-dot,
+.arco-switch-type-line .arco-switch-dot {
+  background-color: var(--ds-color-fill-knob);
+}
+
+/* 未选禁用：更浅的底色 */
+.arco-checkbox-disabled .arco-checkbox-mask,
+.arco-radio-disabled .arco-radio-mask::after {
+  background-color: var(--ds-color-fill-tertiary);
+}
+/* 选中禁用：浅品牌色底 + 白勾 / 白点 */
+.arco-checkbox-disabled.arco-checkbox-checked .arco-checkbox-mask,
+.arco-checkbox-disabled.arco-checkbox-checked:hover .arco-checkbox-mask,
+.arco-checkbox-disabled.arco-checkbox-indeterminate .arco-checkbox-mask,
+.arco-checkbox-disabled.arco-checkbox-indeterminate:hover .arco-checkbox-mask,
+.arco-radio-checked.arco-radio-disabled .arco-radio-mask,
+.arco-radio-checked.arco-radio-disabled:hover .arco-radio-mask {
+  background-color: var(--ds-color-fill-checked-disabled);
+  border-color: transparent;
+}
+.arco-checkbox-disabled .arco-checkbox-mask-icon {
+  color: var(--ds-color-text-on-solid-disabled);
+}
+.arco-checkbox-disabled.arco-checkbox-indeterminate .arco-checkbox-mask::after,
+.arco-radio-checked.arco-radio-disabled .arco-radio-mask::after {
+  background-color: var(--ds-color-text-on-solid-disabled);
+}
+/* 悬停光圈 */
+.arco-checkbox:hover .arco-checkbox-icon-hover::before,
+.arco-radio:hover .arco-radio-icon-hover::before {
+  background-color: var(--ds-color-fill-tertiary);
+}
+/* 单选选中白点 6px（内圈 10px 缩放） */
+.arco-radio-checked .arco-radio-mask::after {
+  transform: scale(0.6);
+}
+
+/* 开关禁用 */
+.arco-switch[disabled] {
+  background-color: var(--ds-color-fill-secondary-active);
+  opacity: 0.45;
+}
+.arco-switch[disabled].arco-switch-checked {
+  background-color: var(--ds-color-fill-primary);
+}
+.arco-switch-type-line[disabled] {
+  background-color: transparent;
+}
+.arco-switch-type-line[disabled]::after {
+  background-color: var(--ds-color-fill-secondary-active);
+}
+.arco-switch-type-line[disabled].arco-switch-checked::after {
+  background-color: var(--ds-color-fill-primary);
+}
+
+/* 表格颜色（自动扫描 arco.css，共 31 条） */
+.arco-table-filters-btn {
+  border-top: 1px solid var(--ds-color-border-medium);
+}
+thead > .arco-table-tr > .arco-table-th {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-table-th {
+  color: var(--ds-color-text-strong);
+  background-color: var(--ds-color-fill-secondary);
+}
+.arco-table-td {
+  color: var(--ds-color-text-strong);
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-table-th.arco-table-col-sorted {
+  background-color: var(--ds-color-fill-secondary-hover);
+}
+.arco-table-editable-row:hover .arco-table-cell-wrap-value {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-table-expand-icon-cell button {
+  background-color: var(--ds-color-fill-secondary-hover);
+}
+.arco-table-expand-icon-cell button:hover {
+  background-color: var(--ds-color-fill-secondary-active);
+}
+.arco-table-cell-expand-icon button {
+  background-color: var(--ds-color-fill-secondary-hover);
+}
+.arco-table-cell-expand-icon button:hover {
+  background-color: var(--ds-color-fill-secondary-active);
+}
+.arco-table-expand-content .arco-table-td .arco-table .arco-table-th {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-table-filters:hover, .arco-table-filters-open {
+  background-color: var(--ds-color-fill-secondary-active);
+}
+.arco-table-header {
+  background-color: var(--ds-color-fill-secondary);
+}
+.arco-table-border .arco-table-container {
+  border-right: 1px solid var(--ds-color-border-medium);
+  border-top: 1px solid var(--ds-color-border-medium);
+}
+.arco-table-border .arco-table-container::before {
+  background-color: var(--ds-color-fill-secondary-hover);
+}
+.arco-table-border .arco-table-th.arco-table-col-first, .arco-table-border .arco-table-td.arco-table-col-first {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-table-border .arco-table-expand-fixed-row {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-table-border .arco-table-footer {
+  border: 1px solid var(--ds-color-border-medium);
+}
+.arco-table-border-cell .arco-table-th, .arco-table-border-cell .arco-table-td {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-table-border-cell thead > .arco-table-tr:not(:last-child) > .arco-table-th[colspan] {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-table-border-header-cell .arco-table-th {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-table-border-header-cell thead > .arco-table-tr:not(:last-child) > .arco-table-th[colspan] {
+  border-bottom: 1px solid var(--ds-color-border-medium);
+}
+.arco-table-border-body-cell .arco-table-td {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+div.arco-table-tfoot {
+  background-color: var(--ds-color-fill-secondary);
+}
+.arco-table-tfoot .arco-table-td {
+  background-color: var(--ds-color-fill-secondary);
+}
+.arco-table-rtl.arco-table-border .arco-table-th:first-child, .arco-table-rtl.arco-table-border .arco-table-td:first-child {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-table-rtl.arco-table-border-cell .arco-table-th, .arco-table-rtl.arco-table-border-cell .arco-table-td {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-table-rtl.arco-table-border .arco-table-container {
+  border-left: 1px solid var(--ds-color-border-medium);
+}
+.arco-table-rtl.arco-table-border-cell .arco-table-th, .arco-table-rtl.arco-table-border-cell .arco-table-td {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-table-rtl.arco-table-border-header-cell .arco-table-th {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+.arco-table-rtl.arco-table-border-body-cell .arco-table-td {
+  border-right: 1px solid var(--ds-color-border-medium);
+}
+
+/* 紧凑：行高 38，左右 8，body-compact */
+.arco-table-size-small .arco-table-td:not(.arco-table-operation),
+.arco-table-size-mini .arco-table-td:not(.arco-table-operation) {
+  padding: 8.5px 8px;
+}
+.arco-table-size-small .arco-table-td,
+.arco-table-size-mini .arco-table-td,
+.arco-table-size-small .arco-table-th,
+.arco-table-size-mini .arco-table-th {
+  font-size: 13px;
+  line-height: 20px;
+}
+.arco-table-size-small .arco-table-th-item,
+.arco-table-size-mini .arco-table-th-item,
+.arco-table-size-small .arco-table-col-has-sorter .arco-table-cell-with-sorter,
+.arco-table-size-mini .arco-table-col-has-sorter .arco-table-cell-with-sorter,
+.arco-table-size-small .arco-table-footer,
+.arco-table-size-mini .arco-table-footer,
+.arco-table-size-small .arco-table-expand-fixed-row,
+.arco-table-size-mini .arco-table-expand-fixed-row,
+.arco-table-size-small .arco-table-editable-row .arco-table-cell-wrap-value,
+.arco-table-size-mini .arco-table-editable-row .arco-table-cell-wrap-value {
+  padding: 8.5px 8px;
+}
+.arco-table-size-small .arco-table-col-has-sorter,
+.arco-table-size-mini .arco-table-col-has-sorter {
+  padding: 0;
+}
+.arco-table-size-small .arco-table-th-item.arco-table-col-has-filter,
+.arco-table-size-mini .arco-table-th-item.arco-table-col-has-filter,
+.arco-table-size-small .arco-table-col-has-sorter.arco-table-col-has-filter .arco-table-cell-with-sorter,
+.arco-table-size-mini .arco-table-col-has-sorter.arco-table-col-has-filter .arco-table-cell-with-sorter {
+  padding-right: 28px;
+}
+/* 适中：行高 46，左右 12，body-medium */
+.arco-table-size-default .arco-table-td:not(.arco-table-operation),
+.arco-table-size-middle .arco-table-td:not(.arco-table-operation) {
+  padding: 11.5px 12px;
+}
+.arco-table-size-default .arco-table-td,
+.arco-table-size-middle .arco-table-td,
+.arco-table-size-default .arco-table-th,
+.arco-table-size-middle .arco-table-th {
+  font-size: 14px;
+  line-height: 22px;
+}
+.arco-table-size-default .arco-table-th-item,
+.arco-table-size-middle .arco-table-th-item,
+.arco-table-size-default .arco-table-col-has-sorter .arco-table-cell-with-sorter,
+.arco-table-size-middle .arco-table-col-has-sorter .arco-table-cell-with-sorter,
+.arco-table-size-default .arco-table-footer,
+.arco-table-size-middle .arco-table-footer,
+.arco-table-size-default .arco-table-expand-fixed-row,
+.arco-table-size-middle .arco-table-expand-fixed-row,
+.arco-table-size-default .arco-table-editable-row .arco-table-cell-wrap-value,
+.arco-table-size-middle .arco-table-editable-row .arco-table-cell-wrap-value {
+  padding: 11.5px 12px;
+}
+.arco-table-size-default .arco-table-col-has-sorter,
+.arco-table-size-middle .arco-table-col-has-sorter {
+  padding: 0;
+}
+.arco-table-size-default .arco-table-th-item.arco-table-col-has-filter,
+.arco-table-size-middle .arco-table-th-item.arco-table-col-has-filter,
+.arco-table-size-default .arco-table-col-has-sorter.arco-table-col-has-filter .arco-table-cell-with-sorter,
+.arco-table-size-middle .arco-table-col-has-sorter.arco-table-col-has-filter .arco-table-cell-with-sorter {
+  padding-right: 28px;
+}
+/* 宽松：行高 54，左右 16，body-medium */
+.arco-table.ds-table-loose .arco-table-td:not(.arco-table-operation) {
+  padding: 15.5px 16px;
+}
+.arco-table.ds-table-loose .arco-table-td,
+.arco-table.ds-table-loose .arco-table-th {
+  font-size: 14px;
+  line-height: 22px;
+}
+.arco-table.ds-table-loose .arco-table-th-item,
+.arco-table.ds-table-loose .arco-table-col-has-sorter .arco-table-cell-with-sorter,
+.arco-table.ds-table-loose .arco-table-footer,
+.arco-table.ds-table-loose .arco-table-expand-fixed-row,
+.arco-table.ds-table-loose .arco-table-editable-row .arco-table-cell-wrap-value {
+  padding: 15.5px 16px;
+}
+.arco-table.ds-table-loose .arco-table-col-has-sorter {
+  padding: 0;
+}
+.arco-table.ds-table-loose .arco-table-th-item.arco-table-col-has-filter,
+.arco-table.ds-table-loose .arco-table-col-has-sorter.arco-table-col-has-filter .arco-table-cell-with-sorter {
+  padding-right: 28px;
+}
+
+.arco-table-th.arco-table-col-fixed-left,
+.arco-table-th.arco-table-col-fixed-right {
+  background-color: var(--ds-color-background-primary);
+  background-image: linear-gradient(var(--ds-color-fill-secondary), var(--ds-color-fill-secondary));
+}
+.arco-table .arco-table-tr.arco-table-row-checked .arco-table-td:not(.arco-table-col-fixed-left):not(.arco-table-col-fixed-right) {
+  background-color: var(--ds-color-fill-selected);
+}
+.arco-table .arco-table-tr.arco-table-row-checked .arco-table-td.arco-table-col-fixed-left,
+.arco-table .arco-table-tr.arco-table-row-checked .arco-table-td.arco-table-col-fixed-right {
+  background-color: var(--ds-color-background-primary);
+  background-image: linear-gradient(var(--ds-color-fill-selected), var(--ds-color-fill-selected));
+}
+.arco-table-hover .arco-table-tr.arco-table-row-checked:not(.arco-table-empty-row):hover .arco-table-td:not(.arco-table-col-fixed-left):not(.arco-table-col-fixed-right) {
+  background-color: var(--ds-color-fill-selected-hover);
+}
+.arco-table-hover .arco-table-tr.arco-table-row-checked:not(.arco-table-empty-row):hover .arco-table-td.arco-table-col-fixed-left,
+.arco-table-hover .arco-table-tr.arco-table-row-checked:not(.arco-table-empty-row):hover .arco-table-td.arco-table-col-fixed-right {
+  background-color: var(--ds-color-background-primary);
+  background-image: linear-gradient(var(--ds-color-fill-selected-hover), var(--ds-color-fill-selected-hover));
+}
+.arco-table-hover .arco-table-tr.arco-table-row-checked:not(.arco-table-empty-row):hover .arco-table-td.arco-table-col-fixed-left::before,
+.arco-table-hover .arco-table-tr.arco-table-row-checked:not(.arco-table-empty-row):hover .arco-table-td.arco-table-col-fixed-right::before {
+  background-color: transparent;
+}
+html body .arco-table.arco-table-stripe .arco-table-tr:nth-child(even) .arco-table-td:not(.arco-table-col-fixed-left):not(.arco-table-col-fixed-right) {
+  background-color: var(--ds-color-fill-tertiary);
+}
+html body .arco-table.arco-table-stripe .arco-table-tr:nth-child(even) .arco-table-td.arco-table-col-fixed-left,
+html body .arco-table.arco-table-stripe .arco-table-tr:nth-child(even) .arco-table-td.arco-table-col-fixed-right {
+  background-color: var(--ds-color-background-primary);
+  background-image: linear-gradient(var(--ds-color-fill-tertiary), var(--ds-color-fill-tertiary));
+}
+.arco-table-stripe.arco-table-hover .arco-table-tr:nth-child(even):not(.arco-table-empty-row):hover .arco-table-td:not(.arco-table-col-fixed-left):not(.arco-table-col-fixed-right) {
+  background-color: var(--ds-color-fill-tertiary-hover);
+}
+.arco-table-stripe.arco-table-hover .arco-table-tr:nth-child(even):not(.arco-table-empty-row):hover .arco-table-td.arco-table-col-fixed-left,
+.arco-table-stripe.arco-table-hover .arco-table-tr:nth-child(even):not(.arco-table-empty-row):hover .arco-table-td.arco-table-col-fixed-right {
+  background-color: var(--ds-color-background-primary);
+  background-image: linear-gradient(var(--ds-color-fill-tertiary-hover), var(--ds-color-fill-tertiary-hover));
+}
+.arco-table-stripe.arco-table-hover .arco-table-tr:nth-child(even):not(.arco-table-empty-row):hover .arco-table-td.arco-table-col-fixed-left::before,
+.arco-table-stripe.arco-table-hover .arco-table-tr:nth-child(even):not(.arco-table-empty-row):hover .arco-table-td.arco-table-col-fixed-right::before {
+  background-color: transparent;
+}
+.arco-table-td .arco-table-cell-wrap-value:has(> *) {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: top;
+  height: 1lh;
+}
+.arco-table-td .arco-table-cell-wrap-value .arco-space-item {
+  display: flex;
+  align-items: center;
+}
+.arco-table-th.arco-table-col-sorted {
+  background-color: var(--ds-color-fill-secondary);
+}
+.arco-table-td.arco-table-col-sorted {
+  background-color: var(--color-bg-2);
+}
+
+.arco-pagination-item.arco-pagination-item-active {
+  background-color: var(--ds-color-fill-selected);
+  color: var(--ds-color-text-selected);
+}
+.arco-table-pagination .arco-pagination {
+  flex: 1;
+  margin-top: 16px;
+}
+.arco-table-pagination-top .arco-pagination {
+  margin-top: 0;
+}
+.arco-table-pagination .arco-pagination-total-text {
+  margin-right: auto;
+}
+
+.arco-menu-light .arco-menu-item.arco-menu-selected {
+  background-color: var(--ds-color-fill-selected);
+  color: var(--ds-color-text-selected);
+}
+.arco-menu-light .arco-menu-item.arco-menu-selected:hover {
+  background-color: var(--ds-color-fill-selected-hover);
+}
+.arco-menu-light .arco-menu-item.arco-menu-selected .arco-icon {
+  color: var(--ds-color-icon-selected);
+}
+.arco-btn-text.arco-btn-status-danger:not(.arco-btn-disabled),
+.arco-btn-text.arco-btn-status-danger:not(.arco-btn-disabled):not(.arco-btn-loading):hover,
+.arco-btn-text.arco-btn-status-danger:not(.arco-btn-disabled):not(.arco-btn-loading):active {
+  color: var(--ds-color-text-error);
+}
+.arco-btn-outline.arco-btn-status-danger:not(.arco-btn-disabled) {
+  color: var(--ds-color-text-error);
+  border-color: var(--ds-color-text-error);
+}
+.arco-tabs-header-nav-capsule .arco-tabs-header-wrapper {
+  justify-content: flex-start;
+}
+.arco-tooltip-content {
+  color: var(--ds-color-text-inverse);
+}
+.arco-modal-header .arco-modal-title,
+.arco-modal-simple .arco-modal-title {
+  text-align: left;
+  justify-content: flex-start;
+}
+.arco-modal-title,
+.arco-drawer-header-title {
+  font-size: 16px;
+  line-height: 24px;
+}
+.arco-modal-simple .arco-modal-footer {
+  text-align: right;
+}
+.arco-page-header-title {
+  font-size: 24px;
+  line-height: 32px;
+}
+.arco-form-message {
+  color: var(--ds-color-text-error);
+}
+.arco-form-item-status-warning .arco-form-message-help,
+.arco-form-item-status-warning .arco-form-message-help .arco-form-message-help-warning {
+  color: var(--ds-color-text-warning);
+}
+.arco-calendar-week-list-item,
+.arco-calendar-month-cell .arco-calendar-week-list-item {
+  color: var(--ds-color-text-weak);
+}
+.arco-resizebox-trigger-icon-wrapper {
+  background-color: var(--ds-color-border-medium);
+}
+.arco-empty .arco-empty-wrapper {
+  color: var(--ds-color-icon-weak);
+}
+.arco-empty .arco-empty-description {
+  color: var(--ds-color-text-weak);
+}
+.arco-descriptions:not(.arco-descriptions-border) .arco-descriptions-item-label {
+  padding-right: 16px;
+}
+.arco-descriptions:not(.arco-descriptions-border) .arco-descriptions-item-value {
+  padding-right: 24px;
+}
+.arco-upload .arco-btn.arco-btn-primary.arco-upload-trigger-with-icon {
+  background-color: var(--ds-color-fill-secondary);
+  color: var(--ds-color-text-medium);
+  border-color: transparent;
+}
+.arco-upload .arco-btn.arco-btn-primary.arco-upload-trigger-with-icon:not(.arco-btn-disabled):not(.arco-btn-loading):hover {
+  background-color: var(--ds-color-fill-secondary-hover);
+  color: var(--ds-color-text-medium);
+  border-color: transparent;
+}
+.arco-upload .arco-btn.arco-btn-primary.arco-upload-trigger-with-icon:not(.arco-btn-disabled):not(.arco-btn-loading):active {
+  background-color: var(--ds-color-fill-secondary-active);
+  color: var(--ds-color-text-medium);
+  border-color: transparent;
+}
+.arco-upload .arco-btn.arco-btn-primary.arco-upload-trigger-with-icon.arco-btn-disabled {
+  background-color: var(--ds-color-fill-tertiary);
+  color: var(--ds-color-text-disabled);
+  border-color: transparent;
+}
+.arco-typography mark {
+  background-color: var(--ds-color-background-accent-yellow);
+  color: var(--ds-color-text-accent-yellow);
+}

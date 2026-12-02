@@ -1,0 +1,22 @@
+{
+  "name": "@ds/business",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "业务组件：用基础组件拼出的 B 端场景区块和整页（查询列表 / 表单录入 / 详情查看），复制后替换业务字段和接口",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ds/react-arco": "workspace:*",
+    "@ds/spec": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32"
+  }
+}

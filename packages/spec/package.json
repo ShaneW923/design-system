@@ -1,0 +1,9 @@
+{
+  "name": "@ds/spec",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "设计规范唯一来源：与任何组件库、框架无关",
+  "main": "src/index.ts",
+  "exports": { ".": "./src/index.ts" }
+}

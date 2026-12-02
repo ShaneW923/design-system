@@ -1,0 +1,23 @@
+{
+  "name": "@ds/react-arco",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "React + Arco 套件：用 Arco 的控件，按 spec 调成统一的样子",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./icon": "./src/icon.ts"
+  },
+  "dependencies": {
+    "@arco-design/web-react": "^2.66.0",
+    "@ds/spec": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32"
+  }
+}
