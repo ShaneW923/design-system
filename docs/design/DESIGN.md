@@ -24,7 +24,7 @@
 | 搭一个新页面 | 本页 → business 里最接近的业务组件 → foundations/behaviors |
 | 改一个组件的样式 / 用法 | components 里对应的文件 |
 | 写自定义组件 | foundations/visual（只用里面的变量）→ 最接近的 components 规格 |
-| 用的不是 Arco | adapt-your-library → tokens |
+| 用别的组件库或技术栈 | adapt-your-library → tokens |
 | 写按钮文字、报错、提示 | foundations/content |
 
 ## 必须遵守（硬性规则）
@@ -39,7 +39,7 @@
 
 ## 怎么接入
 
-**用本套件（React + Arco）**
+**用本套件（React）**
 
 ```tsx
 import { ThemeProvider, Button } from '@ds/react-arco';

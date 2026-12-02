@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button, Card, Form, Input, InputNumber, Select, Table } from '@ds/react-arco';
 
 const meta: Meta = {
-  title: 'Kits/React Arco',
+  title: '套件/React',
 };
 export default meta;
 
@@ -17,7 +17,7 @@ export const Defaults: StoryObj = {
   name: '交互默认值',
   render: () => (
     <>
-      <h1 className="pg-h1">Arco 套件 · 交互默认值</h1>
+      <h1 className="pg-h1">套件 · 交互默认值</h1>
       <p className="pg-lead">
         下面的表单规则都没写 message，显示的是套件统一替换后的校验提示。直接点「提交」，应滚到第一个错误并显示提示。
       </p>

@@ -34,7 +34,7 @@ export const Overview: StoryObj = {
   name: '颜色接入检查',
   render: () => (
     <>
-      <h1 className="pg-h1">Arco 套件 · 颜色接入检查</h1>
+      <h1 className="pg-h1">套件 · 颜色接入检查</h1>
       <p className="pg-lead">
         这些都是 Arco 原生控件，没有改过。改动 packages/spec 里的颜色并运行 pnpm tokens 后，这里应当跟着变化，
         用来确认 spec → build → 套件 这条链路是通的。
