@@ -1,6 +1,6 @@
 # Design System
 
-面向 B 端企业产品的设计规范 + React / Arco 组件套件。规范写成数据，自动生成组件库主题和给开发 / AI 读的文档。
+面向 B 端企业产品的设计规范 + React 组件套件。规范写成数据，自动生成组件库主题和给开发 / AI 读的文档。
 
 - **在线查看**：https://shanew923.github.io/design-system/ （Storybook）
 - **给开发和 AI 的入口**：[docs/design/DESIGN.md](docs/design/DESIGN.md)
