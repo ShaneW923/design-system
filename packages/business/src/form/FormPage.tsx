@@ -38,6 +38,8 @@ export interface FormPageProps {
   initial?: Record<string, unknown>;
   /** 演示用：返回上一页 */
   onBack?: () => void;
+  onDirtyChange?: (dirty: boolean) => void;
+  embedded?: boolean;
 }
 
 const groups = [
@@ -47,7 +49,12 @@ const groups = [
   { id: 'attachments', title: '附件与备注' },
 ];
 
-export function FormPage({ initial, onBack = () => Message.info('返回上一页') }: FormPageProps) {
+export function FormPage({
+  initial,
+  onBack = () => Message.info('返回上一页'),
+  onDirtyChange,
+  embedded,
+}: FormPageProps) {
   const [form] = Form.useForm();
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -66,6 +73,7 @@ export function FormPage({ initial, onBack = () => Message.info('返回上一页
     try {
       await saveCustomer(form.getFieldsValue());
       setDirty(false);
+      onDirtyChange?.(false);
       Message.success(editing ? '已保存' : '已创建');
       onBack();
     } catch {
@@ -83,7 +91,10 @@ export function FormPage({ initial, onBack = () => Message.info('返回上一页
       content: '离开后，已填写的内容不会保存。',
       okText: '放弃修改',
       cancelText: '继续编辑',
-      onOk: onBack,
+      onOk: () => {
+        onDirtyChange?.(false);
+        onBack();
+      },
     });
   };
 
@@ -96,8 +107,9 @@ export function FormPage({ initial, onBack = () => Message.info('返回上一页
       ref={scrollRef}
       style={{
         background: 'var(--ds-color-background-secondary)',
-        flex: 1,
-        minHeight: '100%',
+        flex: embedded ? 'none' : 1,
+        height: embedded ? '100%' : undefined,
+        minHeight: embedded ? 0 : '100%',
         display: 'flex',
         flexDirection: 'column',
         overflow: 'auto',
@@ -116,7 +128,10 @@ export function FormPage({ initial, onBack = () => Message.info('返回上一页
             form={form}
             layout="vertical"
             initialValues={initial}
-            onValuesChange={() => setDirty(true)}
+            onValuesChange={() => {
+              setDirty(true);
+              onDirtyChange?.(true);
+            }}
             style={{ flex: 1, minWidth: 0, maxWidth: 960 }}
           >
             <Space direction="vertical" size={16} style={{ width: '100%' }}>
@@ -147,12 +162,20 @@ export function FormPage({ initial, onBack = () => Message.info('返回上一页
                       field="owner"
                       rules={[{ required: true, message: '请选择负责人' }]}
                     >
-                      <Select placeholder="请选择负责人" options={ownerOptions} showSearch />
+                      <Select
+                        placeholder="请选择负责人"
+                        options={ownerOptions}
+                        showSearch
+                      />
                     </Form.Item>
                   </Grid.Col>
                   <Grid.Col {...col}>
                     <Form.Item label="客户来源" field="source">
-                      <Select placeholder="请选择客户来源" options={sourceOptions} allowClear />
+                      <Select
+                        placeholder="请选择客户来源"
+                        options={sourceOptions}
+                        allowClear
+                      />
                     </Form.Item>
                   </Grid.Col>
                 </Grid.Row>
@@ -198,7 +221,12 @@ export function FormPage({ initial, onBack = () => Message.info('返回上一页
 
               <FormSection id="contacts" title="联系人">
                 {/* 每组一行，行尾删除，末尾虚线添加。 */}
-                <FormList field="contacts" name="联系人" copyable={false} legacyActions>
+                <FormList
+                  field="contacts"
+                  name="联系人"
+                  copyable={false}
+                  legacyActions
+                >
                   {(field, i, actions) => (
                     <Grid.Row gutter={24} align="start">
                       <Grid.Col span={7}>
@@ -215,18 +243,27 @@ export function FormPage({ initial, onBack = () => Message.info('返回上一页
                           label={i === 0 ? '手机号' : undefined}
                           field={`${field}.phone`}
                           rules={[
-                            { match: /^1\d{10}$/, message: '手机号格式不正确，请输入 11 位手机号' },
+                            {
+                              match: /^1\d{10}$/,
+                              message: '手机号格式不正确，请输入 11 位手机号',
+                            },
                           ]}
                         >
                           <Input placeholder="请输入手机号" />
                         </Form.Item>
                       </Grid.Col>
                       <Grid.Col span={7}>
-                        <Form.Item label={i === 0 ? '职务' : undefined} field={`${field}.role`}>
+                        <Form.Item
+                          label={i === 0 ? '职务' : undefined}
+                          field={`${field}.role`}
+                        >
                           <Input placeholder="请输入职务" />
                         </Form.Item>
                       </Grid.Col>
-                      <Grid.Col span={3} style={{ paddingTop: i === 0 ? 30 : 0 }}>
+                      <Grid.Col
+                        span={3}
+                        style={{ paddingTop: i === 0 ? 30 : 0 }}
+                      >
                         {actions}
                       </Grid.Col>
                     </Grid.Row>
@@ -235,7 +272,11 @@ export function FormPage({ initial, onBack = () => Message.info('返回上一页
               </FormSection>
 
               <FormSection id="attachments" title="附件与备注">
-                <Form.Item label="附件" field="files" triggerPropName="fileList">
+                <Form.Item
+                  label="附件"
+                  field="files"
+                  triggerPropName="fileList"
+                >
                   <Upload action="/" tip="支持 pdf、png，单个不超过 10MB" />
                 </Form.Item>
                 <Form.Item label="备注" field="remark">
@@ -255,7 +296,12 @@ export function FormPage({ initial, onBack = () => Message.info('返回上一页
       {/* 吸底操作栏：主要按钮在最右，提交后校验。 */}
       <StickyFooter>
         <Button onClick={cancel}>取消</Button>
-        <Button type="primary" loading={saving} disabled={editing && !dirty} onClick={submit}>
+        <Button
+          type="primary"
+          loading={saving}
+          disabled={editing && !dirty}
+          onClick={submit}
+        >
           {editing ? '保存' : '创建'}
         </Button>
       </StickyFooter>

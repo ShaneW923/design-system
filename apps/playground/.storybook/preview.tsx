@@ -22,7 +22,7 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { theme: 'light' },
+  initialGlobals: { theme: 'light', shellThemePreference: 'light' },
   parameters: {
     layout: 'fullscreen',
     options: {

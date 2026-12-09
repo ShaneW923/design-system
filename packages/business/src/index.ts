@@ -90,3 +90,14 @@ export * from './charts/TrendChart';
 export * from './charts/BarChart';
 export * from './charts/DonutChart';
 export * from './charts/Sparkline';
+
+import './shell/shell.css';
+export * from './shell/nav';
+export * from './shell/blocks/AppShell';
+export * from './shell/blocks/TopBar';
+export * from './shell/blocks/SideNav';
+export * from './shell/blocks/UserMenu';
+export * from './shell/blocks/NotificationPopover';
+export * from './shell/blocks/AppBreadcrumb';
+export * from './shell/blocks/ResultPage';
+export * from './shell/AppShellDemo';

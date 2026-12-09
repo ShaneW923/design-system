@@ -72,3 +72,16 @@
 - 保留摘要、数据标签 / 数值图例、查看数据表格，因为分类色并非在每种背景下都达到 3:1。
 - VChart 渲染按需延迟加载，因为非图表页面无需立即执行图表模块；新增依赖为 `@visactor/vchart` 与 `@visactor/react-vchart`。
 - 官方接口参考：[React VChart](https://visactor.io/vchart/guide/tutorial_docs/Cross-terminal_and_Developer_Ecology/react)、[主题配置](https://www.visactor.io/vchart/guide/tutorial_docs/Theme/Theme)。
+
+
+## 应用框架接入自己的路由
+
+✅ 应用框架接入方案已定（2026-12-09）。
+
+- AppShell 由 `items`、`activeKey`、`onNavigate` 控制，因为导航应由宿主路由决定。
+- 接 react-router 时把 `useLocation().pathname` 作为 activeKey，把 `useNavigate()` 返回的 navigate 接到 onNavigate，因为框架不需要再持有一份路由状态。
+- 菜单 key 与页面 pathname 对齐，权限过滤写入 hidden；直接访问还需由宿主鉴权，因为菜单隐藏不能替代权限控制。
+- 离开表单的检查放在 onNavigate 前，允许后再调用 navigate，返回 false 可保留抽屉导航，因为取消离开时不能先切页面。
+- FormPage 可传 onDirtyChange 和 embedded；有独立滚动的审批 / 表单页给 AppShell contained，因为吸底操作栏应贴内容区。
+- 个人菜单的 onThemeChange 接宿主 ThemeProvider，system 用 matchMedia 监听，因为图表也需要得到解析后的亮暗主题。
+- AppShellDemo 的 hash 控制器仅用于演示，可被自己的路由替换；不把演示权限、登录或消息状态当成真实接口。

@@ -79,3 +79,5 @@ import { IconPlus } from '@ds/react-arco/icon';
 列表场景：[列表项、组合列表与文章列表](./business/list-items.md)（规则 ✅）。
 
 - [工作台](./business/workbench.md)（规则 ✅）
+
+- [应用框架](./business/app-shell.md)：整体布局、导航、个人菜单、通知与结果页（规则 ✅）。
