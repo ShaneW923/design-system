@@ -1,9 +1,12 @@
 /**
  * 弹窗表单模板（DESIGN.md · business/modal-form.md）
- * 字段少（≤ 8 个）的新建 / 编辑。字段多或需要对照列表时用抽屉（DrawerForm），再多用表单页。
+ * 少量字段用弹窗；需对照列表用抽屉；更多字段用页面。
  */
 import { useEffect, useState } from 'react';
 import { Drawer, Form, Message, Modal } from '@ds/react-arco';
+import { EditableTable, editableRowsError } from './blocks/EditableTable';
+import { Input, Select } from '@ds/react-arco';
+import { FormSection } from './blocks/FormSection';
 import { BasicFields, saveCustomer } from './fields';
 import type { Customer } from '../list-page/mock';
 
@@ -12,12 +15,24 @@ export interface ModalFormProps {
   /** 传入即为编辑 */
   initial?: Partial<Customer>;
   onClose: () => void;
-  onSaved?: () => void;
+  onSaved?: (values?: Record<string, unknown>) => void;
+  task?: boolean;
+  project?: boolean;
   /** 抽屉形式（字段较多、或需要一边看列表一边填） */
   drawer?: boolean;
+  wide?: boolean;
 }
 
-export function ModalForm({ visible, initial, onClose, onSaved, drawer }: ModalFormProps) {
+export function ModalForm({
+  visible,
+  initial,
+  onClose,
+  onSaved,
+  drawer,
+  wide,
+  task,
+  project,
+}: ModalFormProps) {
   const [form] = Form.useForm();
   const editing = Boolean(initial?.id);
   const [dirty, setDirty] = useState(false);
@@ -29,13 +44,13 @@ export function ModalForm({ visible, initial, onClose, onSaved, drawer }: ModalF
     setDirty(false);
   }, [visible, initial, form]);
 
-  /** 规则：提交中按钮加载、不可重复点击；成功后关闭并刷新列表 + 全局消息；失败保留已填内容 */
+  /** 提交时加载；成功后关闭并刷新，失败保留内容。 */
   const submit = async () => {
     await form.validate();
     try {
       await saveCustomer(form.getFieldsValue());
       Message.success(editing ? '已保存' : '已创建');
-      onSaved?.();
+      onSaved?.(form.getFieldsValue());
       onClose();
     } catch {
       Message.error(editing ? '保存失败，请稍后重试' : '创建失败，请稍后重试');
@@ -55,22 +70,139 @@ export function ModalForm({ visible, initial, onClose, onSaved, drawer }: ModalF
     });
   };
 
-  const title = editing ? '编辑客户' : '新建客户';
+  const title = project
+    ? editing
+      ? '编辑项目'
+      : '新建项目'
+    : task
+      ? '新建任务'
+      : wide
+        ? '新建项目'
+        : editing
+          ? '编辑客户'
+          : '新建客户';
   const body = (
     // 规则：弹窗 / 抽屉里标签在上、单列
     <Form form={form} layout="vertical" onValuesChange={() => setDirty(true)}>
-      <BasicFields selfName={initial?.name} />
+      {project ? (
+        <FormSection card={false}>
+          <Form.Item
+            field="name"
+            label="项目名称"
+            rules={[{ required: true, message: '请输入项目名称' }]}
+          >
+            <Input placeholder="请输入项目名称" maxLength={80} />
+          </Form.Item>
+          <Form.Item
+            field="owner"
+            label="负责人"
+            rules={[{ required: true, message: '请选择负责人' }]}
+          >
+            <Select
+              options={[...new Set([initial?.owner ?? '林一', '林一', '陈二', '周三', '王四'])]}
+            />
+          </Form.Item>
+        </FormSection>
+      ) : task ? (
+        <FormSection card={false}>
+          <Form.Item
+            field="name"
+            label="任务名称"
+            rules={[{ required: true, message: '请输入任务名称' }]}
+          >
+            <Input placeholder="请输入任务名称" maxLength={80} />
+          </Form.Item>
+          <Form.Item
+            field="taskStatus"
+            label="状态"
+            rules={[{ required: true, message: '请选择状态' }]}
+          >
+            <Select
+              placeholder="请选择状态"
+              options={[
+                { value: 'todo', label: '未开始' },
+                { value: 'doing', label: '进行中' },
+                { value: 'done', label: '已完成' },
+                { value: 'overdue', label: '已延期' },
+              ]}
+            />
+          </Form.Item>
+          <Form.Item
+            field="owner"
+            label="负责人"
+            rules={[{ required: true, message: '请选择负责人' }]}
+          >
+            <Select placeholder="请选择负责人" options={['林一', '陈二', '周三', '王四']} />
+          </Form.Item>
+          <Form.Item field="description" label="说明">
+            <Input.TextArea placeholder="请输入说明" maxLength={200} />
+          </Form.Item>
+        </FormSection>
+      ) : wide ? (
+        <>
+          <FormSection
+            title="项目信息"
+            card={false}
+            notice="含表格的表单使用宽抽屉，便于录入关联成员。"
+          >
+            <Form.Item
+              label="项目名称"
+              field="name"
+              rules={[{ required: true, message: '请输入项目名称' }]}
+            >
+              <Input placeholder="请输入项目名称" />
+            </Form.Item>
+            <Form.Item label="负责人" field="owner">
+              <Select placeholder="请选择负责人" options={['林一', '陈二']} />
+            </Form.Item>
+          </FormSection>
+          <FormSection title="成员" card={false}>
+            <Form.Item
+              field="members"
+              validateTrigger="onCheck"
+              rules={[
+                {
+                  validator: (value, callback) => callback(editableRowsError(value)),
+                },
+              ]}
+            >
+              <EditableTable />
+            </Form.Item>
+          </FormSection>
+        </>
+      ) : (
+        <FormSection card={false}>
+          <BasicFields selfName={initial?.name} />
+        </FormSection>
+      )}
     </Form>
   );
   // 规则：编辑已有数据、还没有改动时「保存」禁用（behaviors · 提交）
   const okButtonProps = { disabled: editing && !dirty };
 
   return drawer ? (
-    <Drawer width={480} title={title} visible={visible} okText="保存" okButtonProps={okButtonProps} onOk={submit} onCancel={close} unmountOnExit>
+    <Drawer
+      width={wide ? 'min(720px, 100vw)' : 'min(480px, 100vw)'}
+      title={title}
+      visible={visible}
+      okText="保存"
+      okButtonProps={okButtonProps}
+      onOk={submit}
+      onCancel={close}
+      unmountOnExit
+    >
       {body}
     </Drawer>
   ) : (
-    <Modal title={title} visible={visible} okText="保存" okButtonProps={okButtonProps} onOk={submit} onCancel={close} unmountOnExit>
+    <Modal
+      title={title}
+      visible={visible}
+      okText="保存"
+      okButtonProps={okButtonProps}
+      onOk={submit}
+      onCancel={close}
+      unmountOnExit
+    >
       {body}
     </Modal>
   );

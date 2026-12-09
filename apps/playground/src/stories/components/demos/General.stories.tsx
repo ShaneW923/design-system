@@ -2,8 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Link, Space, Typography } from '@ds/react-arco';
 import * as Icons from '@ds/react-arco/icon';
 import { DemoPage, Example } from '../../../components/DemoPage';
-import { ButtonDoc } from '../Button.stories';
-import { SizesDoc } from '../Sizes.stories';
+import { ButtonDoc, SizesDoc } from '../../../components/SpecDocs';
 
 const meta: Meta = { title: '基础组件/通用' };
 export default meta;

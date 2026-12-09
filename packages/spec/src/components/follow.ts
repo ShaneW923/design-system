@@ -23,7 +23,12 @@ export const followComponents: FollowComponent[] = [
       '只用 3 种：页面内容分区用线条式（line）；表格上方的状态筛选、视图切换用胶囊式（capsule）；工作台多开页签用卡片式（card）。',
       '不用 card-gutter、text、rounded。',
     ],
-    overrides: ['卡片式边框、线条式底线改用 border.medium（原为组件库的灰）。', '胶囊式改为靠左（原为靠右）。'],
+    overrides: [
+      '卡片式边框、线条式底线改用 border.medium（原为组件库的灰）。',
+      '胶囊式改为靠左（原为靠右）。',
+      '选中文字改用 text.selected；胶囊式选中项改用 text.strong（暗色选中块是浅灰底，蓝字对比度只有约 3）。',
+      '按钮式单选框（视图切换等）选中项同胶囊式，用 text.strong；组底色改为整组一块 fill.secondary（组件库每个按钮各画一块，半透明色重叠会出现深色缝）。',
+    ],
   },
   {
     key: 'steps',
@@ -70,7 +75,7 @@ export const followComponents: FollowComponent[] = [
     key: 'empty',
     title: '空状态',
     name: 'Empty',
-    usage: ['文案见 behaviors.md「空状态」：暂无{对象} / 没有符合条件的结果 / 暂无权限查看。'],
+    usage: ['文案见 基础规范 · 交互「空状态」：暂无{对象} / 没有符合条件的结果 / 暂无权限查看。'],
     overrides: ['图标 icon.weak、文字 text.weak（原为组件库的浅灰，对比度不足）。'],
   },
   {
@@ -79,6 +84,13 @@ export const followComponents: FollowComponent[] = [
     name: 'Typography',
     usage: ['标题、正文优先用文本角色类（.ds-text-*），组件库排版组件只在需要复制、省略、编辑等功能时用。'],
     overrides: ['文本标记 <mark> 改用 background.accent-yellow + text.accent-yellow，与黄色标签一致（原为高饱和亮黄配黑字，暗色下看不清）。'],
+  },
+  {
+    key: 'badge',
+    title: '徽标',
+    name: 'Badge',
+    usage: ['状态点必须带文字，颜色只做辅助。'],
+    overrides: ['状态点改用语义图标色：默认 icon.medium、进行中 icon.info、成功 / 警告 / 错误 icon.success / icon.warning / icon.error（原为原始色板，暗色不切换）。'],
   },
   {
     key: 'avatar',
@@ -91,7 +103,7 @@ export const followComponents: FollowComponent[] = [
     key: 'modal',
     title: '弹窗 / 抽屉',
     name: 'Modal · Drawer',
-    usage: ['字段少（≤ 8 个）的新建 / 编辑用弹窗；需要对照列表或内容较多用抽屉。确认弹窗规则见 behaviors.md「危险操作」。', '抽屉宽度：表单 480、详情 560。按钮组主要按钮统一在最右。'],
+    usage: ['字段少（≤ 8 个）的新建 / 编辑用弹窗；需要对照列表或内容较多用抽屉。确认弹窗规则见 基础规范 · 交互「危险操作」。', '抽屉宽度：表单 480、详情 560。按钮组主要按钮统一在最右。'],
     overrides: ['标题改用 title-xsmall（16 / 24）并左对齐（原为居中）；确认弹窗按钮靠右。'],
   },
   {
@@ -105,7 +117,7 @@ export const followComponents: FollowComponent[] = [
     key: 'form',
     title: '表单',
     name: 'Form',
-    usage: ['页面表单标签在上、两列；弹窗 / 抽屉表单标签在上、单列。规则见 behaviors.md「表单校验」「提交」，模板见 patterns/form-page.md。'],
+    usage: ['页面表单标签在上、两列；弹窗 / 抽屉表单标签在上、单列。规则见 基础规范 · 交互「表单校验」「提交」，模板见 业务组件 · 表单录入。'],
     overrides: [
       '校验文字：错误 text.error、警告 text.warning（原为组件库的 red/06、orange/06）。',
       '提交时滚到第一个错误，且滚到屏幕中间（原为滚到顶部，标签会被遮住）。',

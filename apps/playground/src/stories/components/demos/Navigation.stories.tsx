@@ -3,7 +3,7 @@ import { Breadcrumb, Button, Dropdown, Menu, Message, PageHeader, Space, Steps }
 import { IconDown, IconHome, IconSettings, IconUser } from '@ds/react-arco/icon';
 import { useState } from 'react';
 import { DemoPage, Example } from '../../../components/DemoPage';
-import { PaginationDoc } from '../Pagination.stories';
+import { PaginationDoc } from '../../../components/SpecDocs';
 
 const meta: Meta = { title: '基础组件/导航' };
 export default meta;

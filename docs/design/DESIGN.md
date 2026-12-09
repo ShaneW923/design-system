@@ -71,3 +71,7 @@ import { IconPlus } from '@ds/react-arco/icon';
 - [ ] 文案符合 foundations/content.md
 
 <!-- TODO（待补）：版本记录；规范在线地址（Storybook）；联系人 -->
+
+表格场景：[基础表格](./business/table-basic.md) · [树形表格](./business/table-tree.md) · [嵌套表格](./business/table-nested.md) · [交叉表格](./business/table-cross.md) · [卡片与看板](./business/table-views.md)。
+
+详情场景：[详情区块、三种抽屉、详情 / 进度页与审批页](./business/detail-page.md)。

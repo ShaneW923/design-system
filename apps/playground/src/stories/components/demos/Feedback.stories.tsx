@@ -11,7 +11,7 @@ export default meta;
 export const AlertDemo: StoryObj = {
   name: '警告提示 Alert',
   render: () => (
-    <DemoPage title="警告提示 Alert" desc="页面级、持续存在的提示，放在内容区顶部（behaviors · 反馈方式）。" follow="">
+    <DemoPage title="警告提示 Alert" desc="页面级、持续存在的提示，放在内容区顶部。" follow="">
       <Example title="四种类型">
         <div style={{ display: 'grid', gap: 8, maxWidth: 600 }}>
           <Alert type="info" content="数据每 10 分钟更新一次。" />

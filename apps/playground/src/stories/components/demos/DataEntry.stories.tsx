@@ -3,14 +3,13 @@ import {
   AutoComplete, Button, Cascader, ColorPicker, Form, Input, InputTag, Mentions, Message, Radio, Rate, Select, Slider, Space, TimePicker, Transfer, TreeSelect, Upload, VerificationCode, DatePicker,
 } from '@ds/react-arco';
 import { DemoPage, Example } from '../../../components/DemoPage';
-import { FieldDoc } from '../Field.stories';
-import { CheckboxDoc, SwitchDoc } from '../Choice.stories';
+import { FieldDoc, CheckboxDoc, SwitchDoc } from '../../../components/SpecDocs';
 
 const meta: Meta = { title: '基础组件/数据输入' };
 export default meta;
 
-export const FieldPage: StoryObj = { name: '输入框 · 选择器 · 数字 · 日期', render: () => <FieldDoc /> };
-export const CheckboxPage: StoryObj = { name: '复选框 · 单选框 Checkbox · Radio', render: () => <CheckboxDoc /> };
+export const FieldPage: StoryObj = { name: '输入类 Field', render: () => <FieldDoc /> };
+export const CheckboxPage: StoryObj = { name: '复选框 / 单选框 Checkbox / Radio', render: () => <CheckboxDoc /> };
 export const SwitchPage: StoryObj = { name: '开关 Switch', render: () => <SwitchDoc /> };
 
 const tree = [{ key: '0', title: '总部', children: [{ key: '0-0', title: '产品部' }, { key: '0-1', title: '销售部' }] }];
@@ -20,7 +19,7 @@ export const FormDemo: StoryObj = {
   render: () => (
     <DemoPage
       title="表单 Form"
-      desc="输入时校验、改对即消失；点「提交」校验全部并滚到第一个错误；必填 * 在标签前；校验提示由套件统一成通顺中文（behaviors · 表单校验）。"
+      desc="输入时校验、改对即消失；点「提交」校验全部并滚到第一个错误；必填 * 在标签前；校验提示统一为通顺的中文。"
       follow="form"
     >
       <Example title="水平表单（点「提交」试试校验）">

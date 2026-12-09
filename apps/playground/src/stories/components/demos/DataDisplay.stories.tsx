@@ -3,8 +3,7 @@ import {
   Avatar, Badge, Button, Calendar, Card, Carousel, Collapse, Comment, Descriptions, Empty, Image, Link, List, Popover, Space, Statistic, Tabs, Timeline, Tooltip, Tree,
 } from '@ds/react-arco';
 import { DemoPage, Example } from '../../../components/DemoPage';
-import { TagDoc } from '../Tag.stories';
-import { TableDoc } from '../Table.stories';
+import { TagDoc, TableDoc } from '../../../components/SpecDocs';
 
 const meta: Meta = { title: '基础组件/数据展示' };
 export default meta;
@@ -45,7 +44,7 @@ export const AvatarDemo: StoryObj = {
 export const BadgeDemo: StoryObj = {
   name: '徽标 Badge',
   render: () => (
-    <DemoPage title="徽标 Badge" follow="">
+    <DemoPage title="徽标 Badge" follow="badge">
       <Example title="数字、红点、状态点">
         <Space size={32} align="center">
           <Badge count={8}><Avatar shape="square">消</Avatar></Badge>

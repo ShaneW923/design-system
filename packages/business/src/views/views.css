@@ -1,0 +1,298 @@
+.ds-views {
+  min-width: 0;
+  color: var(--ds-color-text-strong);
+}
+.ds-view-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-8);
+}
+.ds-view-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-6);
+  flex-wrap: wrap;
+}
+.ds-view-helper {
+  color: var(--ds-color-text-medium);
+  font-size: var(--ds-text-body-small-size);
+  line-height: var(--ds-text-body-small-line-height);
+}
+.ds-view-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.ds-record-card,
+.ds-task-card {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--ds-color-border-medium);
+  border-radius: var(--ds-radius-8);
+  padding: var(--ds-space-16);
+  background: var(--ds-color-background-primary);
+  color: var(--ds-color-text-strong);
+}
+.ds-record-card h3,
+.ds-task-card h3,
+.ds-card-group-heading h2 {
+  margin: 0;
+  color: var(--ds-color-text-strong);
+}
+.ds-view-clickable {
+  cursor: pointer;
+}
+.ds-view-clickable:hover {
+  box-shadow: var(--ds-shadow-1);
+}
+.ds-view-clickable:focus-visible {
+  outline: 2px solid var(--ds-color-border-focus);
+  outline-offset: 2px;
+}
+.ds-record-fields {
+  margin: var(--ds-space-16) 0;
+  font-size: var(--ds-text-body-medium-size);
+  line-height: var(--ds-text-body-medium-line-height);
+}
+.ds-record-fields > div {
+  display: flex;
+  margin-bottom: var(--ds-space-4);
+}
+.ds-record-fields dt {
+  color: var(--ds-color-text-medium);
+  flex-shrink: 0;
+}
+.ds-record-fields dd {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ds-record-footer {
+  flex-wrap: wrap;
+  font-size: var(--ds-text-body-small-size);
+  line-height: var(--ds-text-body-small-line-height);
+}
+.ds-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: var(--ds-space-16);
+}
+.ds-card-groups {
+  display: grid;
+  gap: var(--ds-space-24);
+}
+.ds-card-group-heading {
+  margin-bottom: var(--ds-space-12);
+  flex-wrap: wrap;
+}
+.ds-card-group-heading h2 {
+  border-left: 3px solid var(--ds-color-border-focus);
+  padding-left: var(--ds-space-8);
+}
+.ds-views-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-12);
+  align-items: center;
+  margin-bottom: var(--ds-space-16);
+}
+.ds-views-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-8);
+  align-items: center;
+  margin-left: auto;
+}
+.ds-views-pagination {
+  margin-top: var(--ds-space-16);
+}
+.ds-views-description {
+  color: var(--ds-color-text-medium);
+  margin: 0 0 var(--ds-space-16);
+}
+.ds-task-heading {
+  align-items: flex-start;
+}
+.ds-task-heading h3 {
+  flex: 1;
+}
+.ds-task-lines {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ds-task-lines-1 {
+  -webkit-line-clamp: 1;
+}
+.ds-task-lines-2 {
+  -webkit-line-clamp: 2;
+}
+.ds-task-description {
+  color: var(--ds-color-text-medium);
+  font-size: var(--ds-text-body-small-size);
+  line-height: var(--ds-text-body-small-line-height);
+  margin: var(--ds-space-12) 0;
+}
+.ds-task-progress {
+  margin: var(--ds-space-12) 0;
+  color: var(--ds-color-text-medium);
+  font-size: var(--ds-text-body-small-size);
+  line-height: var(--ds-text-body-small-line-height);
+}
+.ds-task-footer {
+  margin-top: var(--ds-space-12);
+  flex-wrap: wrap;
+  font-size: var(--ds-text-body-small-size);
+  line-height: var(--ds-text-body-small-line-height);
+}
+.ds-task-counts {
+  color: var(--ds-color-text-medium);
+}
+.ds-task-counts svg {
+  color: var(--ds-color-icon-medium);
+  font-size: var(--ds-text-body-medium-size);
+}
+.ds-task-dragging {
+  opacity: 0.5;
+}
+.ds-kanban-shell {
+  min-width: 0;
+  max-width: 100%;
+}
+.ds-kanban-board {
+  display: flex;
+  gap: var(--ds-space-16);
+  overflow-x: auto;
+  padding: var(--ds-space-4);
+}
+.ds-kanban-drop {
+  flex: 0 0 280px;
+  width: 280px;
+  min-width: 0;
+}
+.ds-kanban-column {
+  /* 比筛选框（fill.secondary）浅一级 */
+  background: var(--ds-color-fill-tertiary);
+  border-radius: var(--ds-radius-8);
+  padding: var(--ds-space-8);
+  height: 100%;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+.ds-kanban-heading {
+  flex-shrink: 0;
+  margin-bottom: var(--ds-space-8);
+  font-weight: 500;
+}
+.ds-kanban-items {
+  overflow-y: auto;
+  min-height: 0;
+  padding: var(--ds-space-4);
+  margin-top: var(--ds-space-8);
+}
+.ds-kanban-items > div + div {
+  margin-top: var(--ds-space-12);
+}
+.ds-kanban-empty {
+  text-align: center;
+  padding: var(--ds-space-24);
+  color: var(--ds-color-text-medium);
+}
+.ds-kanban-target {
+  background: var(--ds-color-fill-selected);
+}
+.ds-kanban-insert {
+  height: 2px;
+  background: var(--ds-color-border-focus);
+  margin: var(--ds-space-4) 0;
+}
+.ds-views .arco-badge-status-dot,
+.ds-view-status .arco-badge-status-dot {
+  width: 12px;
+  height: 12px;
+}
+.ds-views-empty {
+  padding: var(--ds-space-32);
+  color: var(--ds-color-text-medium);
+}
+.ds-views-empty .arco-empty-description {
+  color: var(--ds-color-text-medium);
+}
+@media (max-width: 767px) {
+  .ds-views > div {
+    max-width: 100%;
+  }
+  .ds-views .arco-card-body {
+    padding: var(--ds-space-16);
+  }
+  .ds-views-tools {
+    margin-left: 0;
+    max-width: 100%;
+  }
+}
+
+.ds-kanban-items .ds-task-card {
+  user-select: none;
+  cursor: grab;
+}
+.ds-task-dragging .ds-task-card {
+  cursor: grabbing;
+}
+
+.ds-task-dragging {
+  pointer-events: none;
+}
+
+
+/* 菜单外包了一层 div（键盘处理），组件库不会自动加下拉面板样式，这里补齐 */
+.ds-task-move-menu {
+  min-width: 120px;
+  padding: var(--ds-space-4) 0;
+  border: 1px solid var(--ds-color-fill-secondary-hover);
+  border-radius: var(--border-radius-medium);
+  background: var(--ds-color-background-elevated);
+  box-shadow: var(--ds-shadow-2);
+  overflow: hidden;
+}
+.ds-task-move-menu > .arco-menu {
+  background: transparent;
+}
+.ds-task-move-menu [tabindex]:focus-visible {
+  outline: 2px solid var(--ds-color-border-focus);
+  outline-offset: -2px;
+}
+.ds-overflow-tip {
+  display: block;
+  min-width: 0;
+}
+
+/* 看板里的任务卡片：不加边框，靠白底与列底区分（Figma 业务组件库）；暗色用浮起底色 */
+.ds-kanban-items .ds-task-card {
+  border-color: transparent;
+  background: var(--ds-color-background-elevated);
+}
+/* 暗色：浮起底色和列底太接近，再叠一层 fill.secondary 把卡片提亮 */
+body[arco-theme='dark'] .ds-kanban-items .ds-task-card {
+  background:
+    linear-gradient(var(--ds-color-fill-secondary), var(--ds-color-fill-secondary)),
+    var(--ds-color-background-elevated);
+}
+/* 列内「添加任务」：fill.secondary 是半透明的，直接叠在列底上会比筛选框深；先垫一层页面底色，看起来与筛选框一致 */
+.ds-kanban-column .arco-btn-dashed.ds-kanban-add {
+  background: linear-gradient(var(--ds-color-fill-secondary), var(--ds-color-fill-secondary)),
+    var(--ds-color-background-primary);
+}
+.ds-kanban-column .arco-btn-dashed.ds-kanban-add:not(.arco-btn-disabled):hover {
+  background: linear-gradient(var(--ds-color-fill-secondary-hover), var(--ds-color-fill-secondary-hover)),
+    var(--ds-color-background-primary);
+}
+.ds-kanban-column .arco-btn-dashed.ds-kanban-add:not(.arco-btn-disabled):active {
+  background: linear-gradient(var(--ds-color-fill-secondary-active), var(--ds-color-fill-secondary-active)),
+    var(--ds-color-background-primary);
+}

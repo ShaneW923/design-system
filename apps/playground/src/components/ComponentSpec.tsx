@@ -35,7 +35,8 @@ function formatValue(key: string, v: number | string): ReactNode {
   return <span className="pg-mono">{typeof v === 'number' ? `${v}px` : v}</span>;
 }
 
-export function SizeTable({ spec }: { spec: ComponentSpec }) {
+/** hideKeys：展示页不显示档位 / 类型的英文键名（那是组件参数）。 */
+export function SizeTable({ spec, hideKeys }: { spec: ComponentSpec; hideKeys?: boolean }) {
   return (
     <table className="pg-table">
       <thead>
@@ -53,7 +54,7 @@ export function SizeTable({ spec }: { spec: ComponentSpec }) {
         {spec.sizes.map((row) => (
           <tr key={row.size}>
             <td style={{ whiteSpace: 'nowrap' }}>
-              <b style={{ fontWeight: 600 }}>{row.label}</b> <span className="pg-mono pg-muted">{row.size}</span>
+              <b style={{ fontWeight: 600 }}>{row.label}</b>{!hideKeys && <> <span className="pg-mono pg-muted">{row.size}</span></>}
             </td>
             {spec.sizeColumns.map((c) => (
               <td key={c.key}>{row.values[c.key] === undefined ? '—' : formatValue(c.key, row.values[c.key])}</td>
@@ -105,7 +106,10 @@ function StateCell({ s }: { s?: StateStyle }) {
   );
 }
 
-export function StateTable({ spec }: { spec: ComponentSpec }) {
+export function StateTable({ spec, hideKeys }: { spec: ComponentSpec; hideKeys?: boolean }) {
+  const hasArco = spec.variants.some((v) =>
+    Object.values(v.states).some((s) => s && [s.background, s.text, s.border, s.icon].some((c) => typeof c === 'object')),
+  );
   return (
     <div style={{ overflowX: 'auto' }}>
       <table className="pg-table pg-state-table">
@@ -122,7 +126,7 @@ export function StateTable({ spec }: { spec: ComponentSpec }) {
             <tr key={v.key}>
               <td>
                 <div style={{ fontWeight: 600 }}>{v.label}</div>
-                <div className="pg-mono pg-muted">{v.key}</div>
+                {!hideKeys && <div className="pg-mono pg-muted">{v.key}</div>}
                 {v.usage && <div className="pg-muted" style={{ fontSize: 12, marginTop: 4 }}>{v.usage}</div>}
               </td>
               {spec.states.map((s) => (
@@ -135,7 +139,8 @@ export function StateTable({ spec }: { spec: ComponentSpec }) {
         </tbody>
       </table>
       <p className="pg-muted" style={{ fontSize: 12 }}>
-        底 = 背景，字 = 文字，边 = 边框，标 = 图标 / 圆点。灰色斜体的颜色暂时没有对应语义色，沿用组件库变量，见「待你决定」。
+        底 = 背景，字 = 文字，边 = 边框，标 = 图标 / 圆点。
+        {hasArco && '灰色斜体的颜色暂时没有对应语义色，沿用组件库变量，见「待你决定」。'}
       </p>
     </div>
   );

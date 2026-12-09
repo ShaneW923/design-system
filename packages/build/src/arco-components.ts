@@ -289,6 +289,21 @@ function tagColors(): string {
     );
     out.push(rule(`${base} .arco-icon-hover.arco-tag-icon-hover:hover::before`, { 'background-color': color(s.bordered.border) }));
   }
+  // 上面的默认标签灰底会盖掉组件库「输入框里的标签」规则，导致标签和填充式输入框同色。
+  // 按组件库原逻辑恢复：平时白底（与灰色输入框区分），聚焦时输入框变白、标签改灰底，禁用灰底。
+  const inTag = 'html body .arco-input-tag .arco-tag.arco-tag-checked.arco-input-tag-tag';
+  out.push(
+    '/* 输入框里的标签（标签输入、多选选择器等）：与输入框底色区分 */',
+    rule(inTag, { 'background-color': `var(${semanticVar('background.primary')})` }),
+    // 聚焦：灰底、不要边框（边框透明，保留宽度不跳动）
+    rule(`html body .arco-input-tag.arco-input-tag-focus .arco-tag.arco-tag-checked.arco-input-tag-tag`, {
+      'background-color': `var(${semanticVar('fill.secondary')})`,
+      'border-color': 'transparent',
+    }),
+    rule(`html body .arco-input-tag.arco-input-tag-disabled .arco-tag.arco-tag-checked.arco-input-tag-tag`, {
+      'background-color': `var(${semanticVar('fill.secondary')})`,
+    }),
+  );
   return out.join('\n');
 }
 
@@ -464,6 +479,31 @@ function overviewFixes(): string {
     rule('.arco-btn-outline.arco-btn-status-danger:not(.arco-btn-disabled)', { color: color('text.error'), 'border-color': color('text.error') }),
     // 胶囊式标签页靠左（组件库默认靠右）：用于表格上方的状态筛选、视图切换
     rule('.arco-tabs-header-nav-capsule .arco-tabs-header-wrapper', { 'justify-content': 'flex-start' }),
+    // 标签页选中文字：text.selected（组件库亮暗都用 brand/06，暗色底上对比度不足）
+    rule(['.arco-tabs-header-title-active', '.arco-tabs-header-title-active:hover'], { color: color('text.selected') }),
+    // 按钮式单选的组底色：组件库给每个按钮的 ::after 各画一块灰底并互相重叠 3px，
+    // 我们的 fill.secondary 是半透明的，重叠处会多出深色缝；改为整组画一块底色
+    rule('.arco-radio-group-type-button', {
+      'background-color': color('fill.secondary'),
+      'border-radius': 'var(--border-radius-small)',
+    }),
+    rule('.arco-radio-button::after', { 'background-color': 'transparent' }),
+    // 胶囊标签页、按钮式单选的选中项：选中块已是浮起的底色，文字用 text.strong + 500
+    //（暗色选中块是浅灰底，蓝字对比度只有约 3）
+    rule(
+      [
+        '.arco-tabs-header-nav-capsule .arco-tabs-header-title-active',
+        '.arco-tabs-header-nav-capsule .arco-tabs-header-title-active:hover',
+        '.arco-radio-button.arco-radio-checked',
+      ],
+      { color: color('text.strong') },
+    ),
+    // 徽标状态点：接语义图标色（组件库用原始色板，暗色不切换）
+    rule('.arco-badge-status-default', { 'background-color': color('icon.medium') }),
+    rule('.arco-badge-status-processing', { 'background-color': color('icon.info') }),
+    rule('.arco-badge-status-success', { 'background-color': color('icon.success') }),
+    rule('.arco-badge-status-warning', { 'background-color': color('icon.warning') }),
+    rule('.arco-badge-status-error', { 'background-color': color('icon.error') }),
     // 文字提示：反色浮层上的文字
     rule('.arco-tooltip-content', { color: color('text.inverse') }),
     // 弹窗、抽屉标题：title-xsmall（16 / 24），左对齐（字体规范 v9）；确认弹窗的按钮随之靠右

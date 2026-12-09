@@ -1,4 +1,4 @@
-/** 详情页示例数据：由列表的示例客户补出联系人、动态等。复制模板后替换成业务接口。 */
+/** 列表兼容入口的客户动态；项目示例见 projectData.ts。 */
 import { statusMeta, type Customer } from '../list-page/mock';
 
 export const stages = ['初步接触', '需求确认', '方案报价', '签约'];

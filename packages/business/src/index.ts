@@ -1,8 +1,60 @@
-/** 页面模式模板（结构层）：复制后替换业务字段和接口 */
+/** 业务组件：复制后替换业务字段和接口 */
 export { ListPage, type ListPageProps } from './list-page/ListPage';
 export { ModalForm, type ModalFormProps } from './form/ModalForm';
 export { FormPage, type FormPageProps } from './form/FormPage';
 export { StepFormPage } from './form/StepFormPage';
-export { DetailPage } from './detail/DetailPage';
-export { DetailDrawer, type DetailDrawerProps } from './detail/DetailDrawer';
+export * from './detail/DetailPage';
+export * from './detail/DetailDrawer';
 export { makeCustomers, type Customer } from './list-page/mock';
+export * from './blocks/PageContainer';
+export * from './blocks/TableToolbar';
+export * from './blocks/QuickViews';
+export * from './blocks/QuickFilterBar';
+export * from './blocks/cells/StatusDot';
+export * from './blocks/cells/Person';
+export * from './blocks/cells/PersonAvatar';
+export * from './blocks/cells/PersonGroup';
+export * from './blocks/cells/IconAction';
+export * from './blocks/cells/EmptyValue';
+export * from './table/BasicTablePage';
+export * from './table/TreeTablePage';
+export * from './table/NestedTablePage';
+export * from './table/CrossTablePage';
+export * from './table/TableCard';
+
+import './form/form.css';
+export * from './form/blocks/FormSection';
+export * from './form/blocks/AnchorLayout';
+export * from './form/blocks/StickyFooter';
+export * from './form/blocks/FormList';
+export * from './form/blocks/FieldLabel';
+export * from './form/blocks/EditableTable';
+export * from './form/blocks/RepeatGroup';
+export * from './form/GroupedFormPage';
+export * from './form/NestedFormPage';
+export * from './form/BasicFormPage';
+
+import './views/views.css';
+export * from './views/blocks/RecordCard';
+export * from './views/blocks/CardGrid';
+export * from './views/blocks/ViewSwitch';
+export * from './views/blocks/TaskCard';
+export * from './views/blocks/KanbanColumn';
+export * from './views/blocks/KanbanBoard';
+export * from './views/CardListPage';
+export * from './views/KanbanPage';
+export * from './views/ProjectBoardPage';
+
+import './detail/detail.css';
+export * from './detail/blocks/DetailHeader';
+export * from './detail/blocks/InfoSection';
+export * from './detail/blocks/InfoGrid';
+export * from './detail/blocks/ActionBar';
+export * from './detail/blocks/ActivityLog';
+export * from './detail/blocks/ApprovalFlow';
+export * from './detail/blocks/CommentList';
+export * from './detail/blocks/CommentInput';
+export * from './detail/blocks/ActivityDiscussion';
+export * from './detail/blocks/DetailState';
+export * from './detail/blocks/ProjectInfo';
+export * from './detail/ApprovalDetailPage';

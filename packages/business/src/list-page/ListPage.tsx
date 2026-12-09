@@ -8,28 +8,25 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  Avatar,
   Button,
   Card,
-  Checkbox,
   DatePicker,
-  Dropdown,
   Empty,
   Input,
   Link,
-  Menu,
   Message,
   Modal,
-  Popover,
   Select,
   Space,
   Table,
   Tabs,
   Tag,
-  Tooltip,
 } from '@ds/react-arco';
-import { IconDelete, IconDown, IconExport, IconLineHeight, IconPlus, IconRefresh, IconSearch, IconSettings, IconUp } from '@ds/react-arco/icon';
-import { paginationDefaultPageSize, tableDensities, tableDensityOrder, type TableDensity } from '@ds/spec';
+import { IconDelete, IconDown, IconExport, IconPlus, IconSearch, IconUp } from '@ds/react-arco/icon';
+import { paginationDefaultPageSize, type TableDensity } from '@ds/spec';
+import { PageContainer } from '../blocks/PageContainer';
+import { TableToolbar } from '../blocks/TableToolbar';
+import { Person } from '../blocks/cells/Person';
 import { ModalForm } from '../form/ModalForm';
 import { DetailDrawer } from '../detail/DetailDrawer';
 import { fetchCustomers, makeCustomers, ownerOptions, sourceOptions, statusMeta, typeOptions, type Customer, type Query, type Status } from './mock';
@@ -173,10 +170,7 @@ export function ListPage({ total = 137, failFirstLoad = false, syncUrl = true }:
       dataIndex: 'owner',
       width: 120,
       render: (o: string) => (
-        <Space size={6}>
-          <Avatar size={20}>{o.slice(0, 1)}</Avatar>
-          {o}
-        </Space>
+        <Person name={o} />
       ),
     },
     // 规则：数字、金额右对齐，表头跟随（content.md · 格式）
@@ -229,17 +223,7 @@ export function ListPage({ total = 137, failFirstLoad = false, syncUrl = true }:
 
   return (
     // 规则：页面底 background.secondary，内容区内边距 24；填充式控件放在白色卡片里
-    <div style={{ background: 'var(--ds-color-background-secondary)', padding: 24, flex: 1, minHeight: '100%', boxSizing: 'border-box' }}>
-      {/* 页面标题 + 页面级主要操作（一个区域只放一个主要按钮） */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-        <h1 className="ds-text-title-large" style={{ margin: 0, color: 'var(--ds-color-text-ultrastrong)' }}>
-          客户管理
-        </h1>
-        <Button type="primary" icon={<IconPlus />} onClick={openCreate}>
-          新建客户
-        </Button>
-      </div>
-
+    <PageContainer title="客户管理" primaryAction={<Button type="primary" icon={<IconPlus />} onClick={openCreate}>新建客户</Button>}>
       <Card bordered={false}>
         {/* 状态筛选：胶囊式标签页，条件少，改了就查（behaviors · 列表） */}
         <Tabs type="capsule" activeTab={query.status} onChange={(k) => applyFilters({ status: k as Query['status'] })} style={{ marginBottom: 16 }}>
@@ -288,64 +272,12 @@ export function ListPage({ total = 137, failFirstLoad = false, syncUrl = true }:
         </div>
 
         {/* 表格工具栏：批量操作勾选后才出现；不依赖选中项的操作常驻 */}
-        <div ref={tableTop} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', margin: '16px 0 12px', minHeight: 28 }}>
-          <Space size={12}>
-            {selected.length > 0 && (
-              <>
-                <span className="ds-text-body-medium" style={{ color: 'var(--ds-color-text-medium)' }}>
-                  已选 {selected.length} 项
-                </span>
-                <Button size="small" type="text" onClick={() => setSelected([])}>
-                  取消选择
-                </Button>
-                <Button size="small" icon={<IconExport />}>
-                  导出所选
-                </Button>
-                <Button size="small" status="danger" icon={<IconDelete />} onClick={() => removeRows(selected, `删除选中的 ${selected.length} 个客户？`)}>
-                  批量删除
-                </Button>
-              </>
-            )}
-          </Space>
-          <Space size={8}>
-            <Button size="small" icon={<IconExport />}>
-              导出全部
-            </Button>
-            <Tooltip content="刷新">
-              <Button size="small" icon={<IconRefresh />} onClick={load} aria-label="刷新" />
-            </Tooltip>
-            <Dropdown
-              droplist={
-                <Menu selectedKeys={[density]} onClickMenuItem={(k) => setDensity(k as TableDensity)}>
-                  {tableDensityOrder.map((d) => (
-                    <Menu.Item key={d}>{tableDensities[d].label}</Menu.Item>
-                  ))}
-                </Menu>
-              }
-            >
-              <Tooltip content="密度">
-                <Button size="small" icon={<IconLineHeight />} aria-label="密度" />
-              </Tooltip>
-            </Dropdown>
-            <Popover
-              trigger="click"
-              position="br"
-              title="显示的列"
-              content={
-                <Checkbox.Group
-                  direction="vertical"
-                  value={optionalCols.map((c) => c.dataIndex).filter((k) => !hiddenCols.includes(k))}
-                  options={optionalCols.map((c) => ({ label: c.title, value: c.dataIndex }))}
-                  onChange={(shown: string[]) => setHiddenCols(optionalCols.map((c) => c.dataIndex).filter((k) => !shown.includes(k)))}
-                />
-              }
-            >
-              <Tooltip content="列设置">
-                <Button size="small" icon={<IconSettings />} aria-label="列设置" />
-              </Tooltip>
-            </Popover>
-          </Space>
-        </div>
+        <TableToolbar ref={tableTop} selectedCount={selected.length} onClearSelection={() => setSelected([])}
+          batchActions={<><Button size="small" icon={<IconExport />}>导出所选</Button><Button size="small" status="danger" icon={<IconDelete />} onClick={() => removeRows(selected, `删除选中的 ${selected.length} 个客户？`)}>批量删除</Button></>}
+          actions={<Button size="small" icon={<IconExport />}>导出全部</Button>} onRefresh={load}
+          density={density} onDensityChange={setDensity} columns={optionalCols.map(c => ({ key: c.dataIndex, title: c.title }))}
+          hiddenColumns={hiddenCols} onHiddenColumnsChange={setHiddenCols}
+        />
 
         <Table
           rowKey="id"
@@ -382,7 +314,7 @@ export function ListPage({ total = 137, failFirstLoad = false, syncUrl = true }:
         onEdit={(c) => setFormState({ visible: true, initial: c })}
         onDelete={(c) => { setDetailIndex(null); removeRows([c.id], `删除客户「${c.name}」？`); }}
       />
-    </div>
+    </PageContainer>
   );
 }
 

@@ -1,6 +1,6 @@
 /**
  * 示例对象「客户」的表单字段。复制模板后替换成业务字段。
- * 规则（content.md · 占位符）：「请输入 / 请选择 + 名称」；必填用 rule.message 写「请输入 / 请选择{字段}」。
+ * 占位符与必填提示均用「请输入 / 请选择 + 字段名」。
  */
 import { Form, Input, InputNumber, Select } from '@ds/react-arco';
 import { makeCustomers, ownerOptions, sourceOptions, typeOptions } from '../list-page/mock';
@@ -31,7 +31,11 @@ export function BasicFields({ selfName }: { selfName?: string }) {
       <Form.Item label="客户名称" field="name" rules={nameRules(selfName)}>
         <Input placeholder="请输入客户名称" />
       </Form.Item>
-      <Form.Item label="客户类型" field="type" rules={[{ required: true, message: '请选择客户类型' }]}>
+      <Form.Item
+        label="客户类型"
+        field="type"
+        rules={[{ required: true, message: '请选择客户类型' }]}
+      >
         <Select placeholder="请选择客户类型" options={typeOptions} />
       </Form.Item>
       <Form.Item label="负责人" field="owner" rules={[{ required: true, message: '请选择负责人' }]}>
@@ -41,7 +45,12 @@ export function BasicFields({ selfName }: { selfName?: string }) {
         <Select placeholder="请选择客户来源" options={sourceOptions} allowClear />
       </Form.Item>
       <Form.Item label="合同金额" field="amount" rules={[{ type: 'number', min: 0 }]}>
-        <InputNumber placeholder="请输入合同金额" prefix="¥" precision={2} style={{ width: '100%' }} />
+        <InputNumber
+          placeholder="请输入合同金额"
+          prefix="¥"
+          precision={2}
+          style={{ width: '100%' }}
+        />
       </Form.Item>
     </>
   );

@@ -2,6 +2,9 @@ import type { Preview } from '@storybook/react-vite';
 import { ThemeProvider } from '@ds/react-arco';
 import type { ThemeMode } from '@ds/spec';
 import '../src/playground.css';
+import { DocTrailContext } from '../src/components/DocPage';
+import { PersonAvatarProvider } from '@ds/business';
+import { demoAvatar } from '../src/utils/demoAvatars';
 
 const preview: Preview = {
   globalTypes: {
@@ -28,9 +31,13 @@ const preview: Preview = {
   decorators: [
     (Story, context) => (
       <ThemeProvider mode={(context.globals.theme as ThemeMode) ?? 'light'}>
-        <div className="pg-canvas">
-          <Story />
-        </div>
+        <DocTrailContext.Provider value={context.title.split('/')}>
+          <PersonAvatarProvider resolve={demoAvatar}>
+            <div className="pg-canvas">
+              <Story />
+            </div>
+          </PersonAvatarProvider>
+        </DocTrailContext.Provider>
       </ThemeProvider>
     ),
   ],

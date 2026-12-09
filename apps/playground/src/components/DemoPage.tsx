@@ -1,41 +1,25 @@
 /**
- * 组件示例页：像组件库官网一样，上面是用法与改动说明，下面是可以直接操作的示例。
- * 跟随组件库的组件，说明取自 packages/spec/src/components/follow.ts。
+ * 组件示例页：像组件库官网一样，上面是用法，下面分段展示可以直接操作的示例。
+ * 跟随组件库的组件，用法与改动取自 packages/spec/src/components/follow.ts。
  */
 import { useState, type ReactNode } from 'react';
 import { Tabs } from '@ds/react-arco';
-import { followComponents, type ComponentSpec } from '@ds/spec';
+import type { ComponentSpec } from '@ds/spec';
 import { ChangesPage, SpecPage } from './ComponentSpec';
+import { Demo, DocPage } from './DocPage';
 
+/** 组件示例页：沿用 DocPage 的版式（用法 → 分段示例 → 相对组件库的改动 → 右侧目录）。 */
 export function DemoPage({ title, desc, follow, children }: { title: string; desc?: ReactNode; follow?: string; children: ReactNode }) {
-  const f = follow ? followComponents.find((c) => c.key === follow) : undefined;
-  return (
-    <>
-      <h1 className="pg-h1">{title}</h1>
-      {desc && <p className="pg-lead" style={{ marginBottom: 16 }}>{desc}</p>}
-      {f && (f.usage.length > 0 || f.overrides.length > 0) && (
-        <div className="pg-demo-notes">
-          {f.usage.length > 0 && (
-            <div>
-              <div className="pg-demo-notes-title">用法</div>
-              <ul>{f.usage.map((u) => <li key={u}>{u}</li>)}</ul>
-            </div>
-          )}
-          {f.overrides.length > 0 && (
-            <div>
-              <div className="pg-demo-notes-title">相对组件库默认的改动</div>
-              <ul>{f.overrides.map((u) => <li key={u}>{u}</li>)}</ul>
-            </div>
-          )}
-        </div>
-      )}
-      {!f && follow !== undefined && <p className="pg-muted" style={{ marginBottom: 24 }}>跟随组件库默认，没有改动。</p>}
-      <div className="pg-examples">{children}</div>
-    </>
-  );
+  return <DocPage title={title} desc={desc} follow={follow}>{children}</DocPage>;
 }
 
+/** 一段示例：标题 + 说明 + 预览框。 */
 export function Example({ title, desc, children }: { title: string; desc?: ReactNode; children: ReactNode }) {
+  return <Demo title={title} desc={desc}>{children}</Demo>;
+}
+
+/** 旧版示例卡片，只给 Internal 的 SpecTabs 用。 */
+function LegacyExample({ title, desc, children }: { title: string; desc?: ReactNode; children: ReactNode }) {
   return (
     <section className="pg-example">
       <div className="pg-example-stage">{children}</div>
@@ -73,7 +57,7 @@ export function SpecTabs({ spec, demo }: { spec: ComponentSpec; demo: ReactNode 
             </div>
           )}
           <div className="pg-examples">
-            <Example title="示例" desc="都是真实组件，可以直接点击、输入试用。切换右上角主题可看暗色。">{demo}</Example>
+            <LegacyExample title="示例" desc="都是真实组件，可以直接点击、输入试用。切换右上角主题可看暗色。">{demo}</LegacyExample>
           </div>
         </>
       )}

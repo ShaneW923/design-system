@@ -1844,6 +1844,17 @@ html body .arco-tag.arco-tag-checked.arco-tag-magenta .arco-tag-loading-icon {
 html body .arco-tag.arco-tag-checked.arco-tag-magenta .arco-icon-hover.arco-tag-icon-hover:hover::before {
   background-color: var(--ds-color-border-accent-magenta);
 }
+/* 输入框里的标签（标签输入、多选选择器等）：与输入框底色区分 */
+html body .arco-input-tag .arco-tag.arco-tag-checked.arco-input-tag-tag {
+  background-color: var(--ds-color-background-primary);
+}
+html body .arco-input-tag.arco-input-tag-focus .arco-tag.arco-tag-checked.arco-input-tag-tag {
+  background-color: var(--ds-color-fill-secondary);
+  border-color: transparent;
+}
+html body .arco-input-tag.arco-input-tag-disabled .arco-tag.arco-tag-checked.arco-input-tag-tag {
+  background-color: var(--ds-color-fill-secondary);
+}
 
 /* 字重：标题类 500 → 600 */
 .arco-alert-title,
@@ -2228,6 +2239,37 @@ html body .arco-table.arco-table-stripe .arco-table-tr:nth-child(even) .arco-tab
 }
 .arco-tabs-header-nav-capsule .arco-tabs-header-wrapper {
   justify-content: flex-start;
+}
+.arco-tabs-header-title-active,
+.arco-tabs-header-title-active:hover {
+  color: var(--ds-color-text-selected);
+}
+.arco-radio-group-type-button {
+  background-color: var(--ds-color-fill-secondary);
+  border-radius: var(--border-radius-small);
+}
+.arco-radio-button::after {
+  background-color: transparent;
+}
+.arco-tabs-header-nav-capsule .arco-tabs-header-title-active,
+.arco-tabs-header-nav-capsule .arco-tabs-header-title-active:hover,
+.arco-radio-button.arco-radio-checked {
+  color: var(--ds-color-text-strong);
+}
+.arco-badge-status-default {
+  background-color: var(--ds-color-icon-medium);
+}
+.arco-badge-status-processing {
+  background-color: var(--ds-color-icon-info);
+}
+.arco-badge-status-success {
+  background-color: var(--ds-color-icon-success);
+}
+.arco-badge-status-warning {
+  background-color: var(--ds-color-icon-warning);
+}
+.arco-badge-status-error {
+  background-color: var(--ds-color-icon-error);
 }
 .arco-tooltip-content {
   color: var(--ds-color-text-inverse);

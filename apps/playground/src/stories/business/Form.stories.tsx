@@ -1,39 +1,78 @@
-import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, Space } from '@ds/react-arco';
-import { FormPage, makeCustomers, ModalForm, StepFormPage } from '@ds/business';
-
-
-const meta: Meta = {
-  title: '业务组件/表单录入',
+import { GroupedFormPage } from '@ds/business';
+import { Demo, DocPage, FullscreenLink } from '../../components/DocPage';
+import { FormPage } from '@ds/business';
+export default { title: '业务组件/表单录入/分组表单' } satisfies Meta;
+const fullscreen: Partial<StoryObj> = {
   parameters: { layout: 'fullscreen' },
-  decorators: [(Story) => <div style={{ position: 'fixed', inset: 0, overflow: 'auto', display: 'flex', flexDirection: 'column' }}><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div style={{ position: 'fixed', inset: 0, overflow: 'auto', display: 'flex' }}>
+        <Story />
+      </div>
+    ),
+  ],
 };
-export default meta;
-
-export const Page: StoryObj = { name: '表单页（分组）', render: () => <FormPage /> };
-export const PageEdit: StoryObj = {
-  name: '表单页（编辑）',
-  render: () => <FormPage initial={{ name: '星河科技有限公司', type: '企业客户', owner: '张三', amount: 120000, contacts: [{ name: '陈经理', phone: '13800000001', role: '采购负责人' }] }} />,
+export const Page: StoryObj = {
+  name: '分组表单',
+  render: () => (
+    <DocPage
+      title="分组表单"
+      usage={[
+        '4 组以上使用锚点，2～3 组使用区块，各组独立时使用标签页。',
+        '标签页提交时校验全部内容，并标记和打开第一个有错的标签页。',
+      ]}
+    >
+      <Demo
+        id="anchor"
+        title="锚点分组"
+        frame
+        extra={<FullscreenLink id="业务组件-表单录入-分组表单--anchor" />}
+      >
+        <GroupedFormPage grouping="anchor" />
+      </Demo>
+      <Demo
+        id="sections"
+        title="区块分组"
+        frame
+        extra={<FullscreenLink id="业务组件-表单录入-分组表单--sections" />}
+      >
+        <GroupedFormPage grouping="sections" />
+      </Demo>
+      <Demo
+        id="tabs"
+        title="标签页分组"
+        frame
+        extra={<FullscreenLink id="业务组件-表单录入-分组表单--tabs" />}
+      >
+        <GroupedFormPage grouping="tabs" />
+      </Demo>
+    </DocPage>
+  ),
 };
-export const Steps: StoryObj = { name: '分步表单', render: () => <StepFormPage /> };
-
-function ModalTry({ drawer }: { drawer?: boolean }) {
-  const [state, setState] = useState<{ visible: boolean; edit?: boolean }>({ visible: false });
-  const sample = makeCustomers(1)[0];
-  return (
-    <div style={{ padding: 24 }}>
-      <p className="pg-lead" style={{ marginBottom: 16 }}>
-        试试：不填直接点「保存」看校验；客户名称填「星河科技有限公司」后点别处，看失焦校验「已存在」；名称里带「超时」模拟保存失败；编辑时没改动「保存」是禁用的；改过再关闭会先确认。
-      </p>
-      <Space>
-        <Button type="primary" onClick={() => setState({ visible: true })}>新建客户</Button>
-        <Button onClick={() => setState({ visible: true, edit: true })}>编辑客户</Button>
-      </Space>
-      <ModalForm drawer={drawer} visible={state.visible} initial={state.edit ? sample : undefined} onClose={() => setState({ visible: false })} />
-    </div>
-  );
-}
-
-export const Modal: StoryObj = { name: '弹窗表单', render: () => <ModalTry /> };
-export const Drawer: StoryObj = { name: '抽屉表单', render: () => <ModalTry drawer /> };
+export const Anchor: StoryObj = {
+  ...fullscreen,
+  tags: ['!dev'],
+  name: '锚点分组',
+  render: () => <GroupedFormPage grouping="anchor" />,
+};
+export const Sections: StoryObj = {
+  ...fullscreen,
+  tags: ['!dev'],
+  name: '区块分组',
+  render: () => <GroupedFormPage grouping="sections" />,
+};
+export const Tabs: StoryObj = {
+  ...fullscreen,
+  tags: ['!dev'],
+  name: '标签页分组',
+  render: () => <GroupedFormPage grouping="tabs" />,
+};
+export const Legacy: StoryObj = { ...fullscreen, tags: ['!dev'], render: () => <FormPage /> };
+export const LegacyEdit: StoryObj = {
+  ...fullscreen,
+  tags: ['!dev'],
+  render: () => (
+    <FormPage initial={{ name: '星河科技有限公司', type: '企业客户', owner: '张三' }} />
+  ),
+};

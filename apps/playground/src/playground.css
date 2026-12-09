@@ -168,3 +168,50 @@ body:has(.pg-measure-grid) *::after {
 .pg-example-meta { padding: 12px 24px; border-top: 1px dashed var(--ds-color-border-weak); }
 .pg-example-title { font-weight: 600; }
 .pg-example-desc { color: var(--ds-color-text-weak); margin-top: 4px; line-height: 1.6; }
+
+/* 新文档页独立作用域，旧示例与 Internal 实测保持原布局。 */
+.pg-doc { display: grid; grid-template-columns: minmax(0, 1fr) 148px; gap: 48px; max-width: 1280px; margin: 0 auto; }
+.pg-doc-main { min-width: 0; }
+.pg-doc-breadcrumb { color: var(--ds-color-text-weak); font-size: 13px; margin-bottom: 24px; }
+.pg-doc-breadcrumb-sep { margin: 0 10px; color: var(--ds-color-text-disabled); }
+.pg-doc-title-row { display: flex; gap: 16px; align-items: center; justify-content: space-between; }
+.pg-doc-title-row h1 { font-size: 28px; line-height: 36px; font-weight: 600; margin: 0; }
+.pg-doc-intro { margin: 12px 0 0; line-height: 24px; color: var(--ds-color-text-medium); }
+.pg-doc-section { margin-top: 40px; scroll-margin-top: 32px; }
+.pg-doc-section h2 { margin: 0 0 12px; font-size: 20px; line-height: 28px; font-weight: 600; }
+.pg-doc-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.pg-doc-section-extra { display: flex; gap: 16px; flex-shrink: 0; }
+.pg-doc-link { color: var(--ds-color-text-link); text-decoration: none; font-size: 14px; }
+.pg-doc-link:hover { color: var(--ds-color-text-link-hover); }
+/* 基础规范的内容组件自带二级标题，放进分段后降一级 */
+.pg-doc-bare { max-width: 100%; overflow-x: auto; }
+.pg-doc-bare .pg-h2 { font-size: 16px; line-height: 24px; margin: 24px 0 12px; }
+.pg-doc-bare > :first-child.pg-h2 { margin-top: 0; }
+/* 整页预览：高度跟随内容，不在框里再套一层滚动（用户 2026-12-09 定）；宽内容只在框内横向滚动 */
+.pg-doc-preview.pg-doc-frame { padding: 0; overflow-x: auto; display: flex; flex-direction: column; }
+.pg-doc-section h3 { margin: 24px 0 12px; font-size: 16px; line-height: 24px; font-weight: 600; }
+.pg-doc-desc { margin: 0 0 16px; line-height: 22px; color: var(--ds-color-text-medium); }
+.pg-doc-section ul { padding-left: 20px; margin: 0; line-height: 24px; }
+.pg-doc-section li + li { margin-top: 6px; }
+.pg-doc-preview { padding: 32px; border: 1px solid var(--ds-color-border-weak); border-radius: 8px; background: var(--ds-color-background-primary); overflow-x: auto; }
+.pg-doc-preview > .pg-demo-row + .pg-demo-row { margin-top: 16px; }
+.pg-doc-table { overflow-x: auto; }
+.pg-doc-spec { padding-top: 32px; border-top: 1px solid var(--ds-color-border-weak); }
+.pg-doc-toc nav { position: sticky; top: 32px; padding-left: 16px; border-left: 1px solid var(--ds-color-border-weak); }
+.pg-doc-toc-title { margin-bottom: 12px; color: var(--ds-color-text-strong); font-size: 12px; font-weight: 600; }
+.pg-doc-toc a { display: block; padding: 6px 0; font-size: 13px; line-height: 20px; color: var(--ds-color-text-medium); text-decoration: none; }
+.pg-doc-toc a:hover, .pg-doc-toc a[aria-current] { color: var(--ds-color-text-link); }
+.pg-doc-toc a[aria-current] { font-weight: 500; }
+.pg-doc-toc a:focus-visible { outline: 2px solid var(--ds-color-border-focus); outline-offset: 2px; }
+@media (max-width: 1000px) {
+  .pg-doc { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .pg-doc-toc { grid-row: 1; }
+  .pg-doc-toc nav { position: static; display: flex; flex-wrap: wrap; gap: 4px 16px; border-left: 0; border-bottom: 1px solid var(--ds-color-border-weak); padding: 0 0 12px; }
+  .pg-doc-toc-title { width: 100%; margin-bottom: 0; }
+}
+@media (max-width: 600px) {
+  .pg-canvas:has(.pg-doc) { padding: 24px 16px 48px; }
+  .pg-doc-title-row { align-items: flex-start; }
+  .pg-doc-title-row h1 { font-size: 24px; line-height: 32px; }
+  .pg-doc-preview { padding: 20px 16px; }
+}
