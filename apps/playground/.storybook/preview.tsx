@@ -3,8 +3,9 @@ import { ThemeProvider } from '@ds/react-arco';
 import type { ThemeMode } from '@ds/spec';
 import '../src/playground.css';
 import { DocTrailContext } from '../src/components/DocPage';
-import { PersonAvatarProvider } from '@ds/business';
+import { MediaProvider, PersonAvatarProvider } from '@ds/business';
 import { demoAvatar } from '../src/utils/demoAvatars';
+import { demoImage } from '../src/utils/demoImages';
 
 const preview: Preview = {
   globalTypes: {
@@ -33,9 +34,11 @@ const preview: Preview = {
       <ThemeProvider mode={(context.globals.theme as ThemeMode) ?? 'light'}>
         <DocTrailContext.Provider value={context.title.split('/')}>
           <PersonAvatarProvider resolve={demoAvatar}>
+            <MediaProvider resolve={demoImage}>
             <div className="pg-canvas">
               <Story />
             </div>
+            </MediaProvider>
           </PersonAvatarProvider>
         </DocTrailContext.Provider>
       </ThemeProvider>

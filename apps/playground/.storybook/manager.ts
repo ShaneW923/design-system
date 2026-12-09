@@ -9,7 +9,7 @@ addons.setConfig({
     barBg: resolveSemantic('background.primary', 'light'),
     colorSecondary: resolveSemantic('fill.primary', 'light'),
   }),
-  showPanel: false,
+  layout: { showPanel: false },
   toolbar: {
     remount: { hidden: true },
     zoom: { hidden: true },

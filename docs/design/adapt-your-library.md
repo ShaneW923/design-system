@@ -57,3 +57,18 @@
 ## 自查
 
 接完后，打开本仓库 Storybook 的「实测」页对照，或用同样方法在你的组件上量：颜色、尺寸、内边距与规格一致。
+
+
+## 图表：VChart 主题接入
+
+✅ 工作台接入方案已定（2026-12-09）。
+
+- 从 `packages/business/src/charts/theme.ts` 接入主题，因为 canvas 图表不能直接使用 CSS var 字符串。
+- 读取 `getComputedStyle(document.body)`，找不到时回退根节点，因为当前颜色变量由 `html body` 与 `body[arco-theme]` 定义。
+- `useThemeMode()` 变化后下一帧读取变量，同时监听 body 的 `arco-theme` 属性，因为切换时需等待套件写入属性。
+- 按 `chart.categorical-1～8` 固定系列域，轴线与网格接 `border.weak`，轴 / 图例接 `text.medium`，因为系列识别与界面层级应一致。
+- 提示框接 `background.elevated`、`text.strong`、`border.weak`、`--ds-shadow-2`，字体接 sans / numeric，因为浮层和数字阅读应与界面一致。
+- 更换图表库时仍需对接系列域、轴 / 网格、图例、标签、提示框、字体、主题重绘与空加载状态，因为这些是体验契约。
+- 保留摘要、数据标签 / 数值图例、查看数据表格，因为分类色并非在每种背景下都达到 3:1。
+- VChart 渲染按需延迟加载，因为非图表页面无需立即执行图表模块；新增依赖为 `@visactor/vchart` 与 `@visactor/react-vchart`。
+- 官方接口参考：[React VChart](https://visactor.io/vchart/guide/tutorial_docs/Cross-terminal_and_Developer_Ecology/react)、[主题配置](https://www.visactor.io/vchart/guide/tutorial_docs/Theme/Theme)。

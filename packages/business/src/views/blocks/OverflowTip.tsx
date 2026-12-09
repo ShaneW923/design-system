@@ -6,7 +6,9 @@ export function OverflowTip({ content, children }: { content: string; children: 
   const box = useRef<HTMLSpanElement>(null);
   const [open, setOpen] = useState(false);
   function change(visible: boolean) {
-    const element = box.current?.firstElementChild as HTMLElement | null;
+    // 子元素里标了 data-overflow 的才是真正截断的那一层（如标题外包 h3、里面是按钮）。
+    const child = box.current?.firstElementChild as HTMLElement | null;
+    const element = child?.querySelector<HTMLElement>('[data-overflow]') ?? child;
     setOpen(visible && Boolean(element && element.scrollWidth > element.clientWidth));
   }
   return (

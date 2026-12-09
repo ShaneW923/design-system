@@ -10,7 +10,9 @@
   },
   "dependencies": {
     "@ds/react-arco": "workspace:*",
-    "@ds/spec": "workspace:*"
+    "@ds/spec": "workspace:*",
+    "@visactor/react-vchart": "^2.2.2",
+    "@visactor/vchart": "^2.2.2"
   },
   "peerDependencies": {
     "react": ">=18",

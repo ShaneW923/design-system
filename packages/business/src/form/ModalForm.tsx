@@ -2,25 +2,31 @@
  * 弹窗表单模板（DESIGN.md · business/modal-form.md）
  * 少量字段用弹窗；需对照列表用抽屉；更多字段用页面。
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Drawer, Form, Message, Modal } from '@ds/react-arco';
 import { EditableTable, editableRowsError } from './blocks/EditableTable';
 import { Input, Select } from '@ds/react-arco';
 import { FormSection } from './blocks/FormSection';
 import { BasicFields, saveCustomer } from './fields';
+import { ContractFields, type ContractValues } from '../list/ContractFields';
+import { ArticleFields } from '../list/ArticleFields';
 import type { Customer } from '../list-page/mock';
 
 export interface ModalFormProps {
   visible: boolean;
   /** 传入即为编辑 */
-  initial?: Partial<Customer>;
+  initial?: Partial<Customer> & Partial<ContractValues>;
   onClose: () => void;
   onSaved?: (values?: Record<string, unknown>) => void;
   task?: boolean;
   project?: boolean;
+  contract?: boolean;
+  article?: boolean;
   /** 抽屉形式（字段较多、或需要一边看列表一边填） */
   drawer?: boolean;
   wide?: boolean;
+  style?: CSSProperties;
+  confirmIcon?: ReactNode;
 }
 
 export function ModalForm({
@@ -32,6 +38,10 @@ export function ModalForm({
   wide,
   task,
   project,
+  contract,
+  article,
+  style,
+  confirmIcon,
 }: ModalFormProps) {
   const [form] = Form.useForm();
   const editing = Boolean(initial?.id);
@@ -49,11 +59,17 @@ export function ModalForm({
     await form.validate();
     try {
       await saveCustomer(form.getFieldsValue());
-      Message.success(editing ? '已保存' : '已创建');
+      Message.success(article ? '已发布' : editing ? '已保存' : '已创建');
       onSaved?.(form.getFieldsValue());
       onClose();
     } catch {
-      Message.error(editing ? '保存失败，请稍后重试' : '创建失败，请稍后重试');
+      Message.error(
+        article
+          ? '发布失败，请稍后重试'
+          : editing
+            ? '保存失败，请稍后重试'
+            : '创建失败，请稍后重试',
+      );
       throw new Error('save failed'); // 保持弹窗打开
     }
   };
@@ -63,6 +79,8 @@ export function ModalForm({
     if (!dirty) return onClose();
     Modal.confirm({
       title: '放弃未保存的修改？',
+      icon: confirmIcon,
+      style,
       content: '关闭后，已填写的内容不会保存。',
       okText: '放弃修改',
       cancelText: '继续编辑',
@@ -70,21 +88,35 @@ export function ModalForm({
     });
   };
 
-  const title = project
+  const title = contract
     ? editing
-      ? '编辑项目'
-      : '新建项目'
-    : task
-      ? '新建任务'
-      : wide
-        ? '新建项目'
-        : editing
-          ? '编辑客户'
-          : '新建客户';
+      ? '编辑合同'
+      : '新建合同'
+    : article
+      ? '发布公告'
+      : project
+        ? editing
+          ? '编辑项目'
+          : '新建项目'
+        : task
+          ? '新建任务'
+          : wide
+            ? '新建项目'
+            : editing
+              ? '编辑客户'
+              : '新建客户';
   const body = (
     // 规则：弹窗 / 抽屉里标签在上、单列
     <Form form={form} layout="vertical" onValuesChange={() => setDirty(true)}>
-      {project ? (
+      {contract ? (
+        <FormSection card={false}>
+          <ContractFields />
+        </FormSection>
+      ) : article ? (
+        <FormSection card={false}>
+          <ArticleFields />
+        </FormSection>
+      ) : project ? (
         <FormSection card={false}>
           <Form.Item
             field="name"
@@ -185,7 +217,7 @@ export function ModalForm({
       width={wide ? 'min(720px, 100vw)' : 'min(480px, 100vw)'}
       title={title}
       visible={visible}
-      okText="保存"
+      okText={article ? '发布' : '保存'}
       okButtonProps={okButtonProps}
       onOk={submit}
       onCancel={close}
@@ -195,9 +227,13 @@ export function ModalForm({
     </Drawer>
   ) : (
     <Modal
+      style={{
+        ...(contract || article ? { maxWidth: 'calc(100vw - 32px)' } : {}),
+        ...style,
+      }}
       title={title}
       visible={visible}
-      okText="保存"
+      okText={article ? '发布' : '保存'}
       okButtonProps={okButtonProps}
       onOk={submit}
       onCancel={close}
