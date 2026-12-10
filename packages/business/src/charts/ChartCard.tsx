@@ -13,6 +13,9 @@ export interface ChartCardProps extends WorkbenchCardProps {
   data: ChartDatum[];
   summary: string;
   controls?: ReactNode;
+  onCategorySelect?: (category: string) => void;
+  /** 联动筛选时当前选中的类别：图表保留全部类别，其余类别变淡。 */
+  activeCategory?: string;
 }
 export function ChartCard({
   data,
@@ -21,6 +24,9 @@ export function ChartCard({
   extra,
   children,
   state = 'ready',
+  emptyText = '暂无图表数据',
+  onCategorySelect,
+  activeCategory: _activeCategory,
   ...props
 }: ChartCardProps) {
   const [table, setTable] = useState(false);
@@ -28,7 +34,7 @@ export function ChartCard({
     <WorkbenchCard
       {...props}
       state={state === 'ready' && !data.length ? 'empty' : state}
-      emptyText="暂无图表数据"
+      emptyText={emptyText}
       extra={
         <>
           {controls}
@@ -56,6 +62,22 @@ export function ChartCard({
             data={data.map((row, index) => ({ ...row, key: String(index) }))}
             columns={[
               { title: '类别', dataIndex: 'category' },
+              ...(onCategorySelect
+                ? [
+                    {
+                      title: '筛选',
+                      render: (_: unknown, row: ChartDatum) => (
+                        <Button
+                          type="text"
+                          size="small"
+                          onClick={() => onCategorySelect(row.category)}
+                        >
+                          只看这一项
+                        </Button>
+                      ),
+                    },
+                  ]
+                : []),
               { title: '系列', dataIndex: 'series' },
               {
                 title: '数值',

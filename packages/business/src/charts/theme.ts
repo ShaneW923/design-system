@@ -83,6 +83,11 @@ export function readChartTheme(mode: 'light' | 'dark') {
   return {
     theme,
     palette,
+    sequential: Array.from({ length: 6 }, (_, i) =>
+      color(`chart-sequential-${i + 1}`),
+    ),
+    track: color('fill-secondary'),
+    muted: color('text-medium'),
     text: color('text-strong'),
     numeric,
     mode,

@@ -21,7 +21,9 @@ export function ChartRenderer({
   height = 240,
   className,
   style,
+  onDatumClick,
 }: {
+  onDatumClick?: (datum: Record<string, unknown>) => void;
   spec: ISpec;
   theme?: ChartTheme;
   label: string;
@@ -78,6 +80,9 @@ export function ChartRenderer({
             }}
             options={{ autoFit: false }}
             onError={() => setError(true)}
+            onClick={(event) => {
+              if (event.datum && event.mark) onDatumClick?.(event.datum);
+            }}
           />
         </Suspense>
       )}

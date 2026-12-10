@@ -6,11 +6,13 @@ import { useChartTheme } from './theme';
 export function Sparkline({
   values,
   label,
+  compact,
   className,
   style,
 }: {
   values: number[];
   label: string;
+  compact?: boolean;
   className?: string;
   style?: CSSProperties;
 }) {
@@ -41,12 +43,21 @@ export function Sparkline({
   );
   return values.length ? (
     <div className={`ds-chart-sparkline ${className ?? ''}`} style={style}>
-      <ChartRenderer spec={spec} theme={theme} label={summary} height={56} />
-      <span className="ds-text-body-small ds-wb-muted ds-wb-number">
-        最低 {Math.min(...values)} · 最高 {Math.max(...values)}
-      </span>
+      <ChartRenderer
+        spec={spec}
+        theme={theme}
+        label={summary}
+        height={compact ? 20 : 56}
+      />
+      {!compact && (
+        <span className="ds-text-body-small ds-wb-muted ds-wb-number">
+          最低 {Math.min(...values)} · 最高 {Math.max(...values)}
+        </span>
+      )}
     </div>
   ) : (
-    <div className={className} style={style}><Empty description="暂无趋势" /></div>
+    <div className={className} style={style}>
+      <Empty description="暂无趋势" />
+    </div>
   );
 }

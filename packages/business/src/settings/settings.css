@@ -1,0 +1,293 @@
+.ds-settings-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-24);
+  padding: var(--ds-space-24);
+  min-width: 0;
+  min-height: 100%;
+  box-sizing: border-box;
+  background: var(--ds-color-background-secondary);
+}
+.ds-settings-nav {
+  width: 200px;
+  flex-shrink: 0;
+}
+.ds-settings-nav p {
+  color: var(--ds-color-text-medium);
+  margin: var(--ds-space-8) var(--ds-space-12);
+}
+.ds-settings-nav button,
+.ds-settings-roles aside > button:not(.arco-btn) {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-8);
+  width: 100%;
+  border: 0;
+  border-radius: var(--ds-radius-4);
+  padding: var(--ds-space-12);
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  color: var(--ds-color-text-strong);
+  cursor: pointer;
+  min-height: 40px;
+}
+.ds-settings-nav button:hover,
+.ds-settings-roles aside > button:hover {
+  background: var(--ds-color-fill-tertiary);
+}
+.ds-settings-nav button.is-active,
+.ds-settings-roles aside > button.is-active {
+  background: var(--ds-color-fill-selected);
+  color: var(--ds-color-text-selected);
+}
+.ds-settings-content {
+  width: 100%;
+  max-width: 880px;
+  min-width: 0;
+}
+.ds-settings-page {
+  padding: 0 !important;
+}
+.ds-setting-section {
+  margin-bottom: var(--ds-space-16);
+}
+.ds-setting-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ds-space-16);
+  margin-bottom: var(--ds-space-8);
+}
+.ds-setting-section-head h2 {
+  margin: 0;
+  color: var(--ds-color-text-ultrastrong);
+}
+.ds-setting-section-head p,
+.ds-setting-label p,
+.ds-settings-upload p {
+  margin: var(--ds-space-4) 0 0;
+  color: var(--ds-color-text-medium);
+}
+.ds-setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-24);
+  padding: var(--ds-space-16) 0;
+  border-bottom: 1px solid var(--ds-color-border-weak);
+}
+.ds-setting-item:last-child {
+  border-bottom: 0;
+}
+.ds-setting-label {
+  min-width: 0;
+  flex: 1;
+}
+.ds-setting-label strong {
+  font-weight: 600;
+  font-size: var(--ds-text-body-medium-size);
+}
+.ds-setting-control {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--ds-space-12);
+  max-width: 60%;
+}
+.ds-setting-control > .arco-select {
+  width: 180px;
+}
+.ds-settings-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-8);
+  flex-wrap: wrap;
+}
+.ds-settings-actions > .arco-select {
+  min-width: 112px;
+}
+.ds-settings-actions:has(> .arco-btn-primary) {
+  justify-content: flex-end;
+}
+.ds-settings-upload-button {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--ds-color-text-link);
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-12);
+  cursor: pointer;
+}
+.ds-settings-upload .arco-upload {
+  width: auto;
+  display: inline-block;
+}
+.ds-settings-upload .arco-upload-trigger-picture {
+  width: auto;
+  height: auto;
+  border: 0;
+  background: transparent;
+}
+.ds-settings-danger {
+  margin-top: var(--ds-space-24);
+}
+.ds-settings-footer {
+  margin: var(--ds-space-16) 0;
+}
+.ds-settings-table-scroll {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+.ds-settings-members .arco-table-td .ds-wb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-8);
+  white-space: nowrap;
+}
+.ds-settings-phone {
+  display: inline;
+  color: var(--ds-color-text-medium);
+  margin-top: 0;
+  font-size: var(--ds-text-body-small-size);
+  font-family: var(--ds-font-family-numeric);
+}
+.ds-settings-state {
+  padding: var(--ds-space-32);
+  text-align: center;
+}
+.ds-settings-permission-name {
+  display: flex;
+  gap: var(--ds-space-8);
+  align-items: center;
+}
+.ds-settings-permissions .arco-checkbox-disabled .arco-checkbox-mask {
+  border-color: var(--ds-color-icon-medium);
+  background: var(--ds-color-fill-secondary);
+}
+.ds-settings-permissions .arco-checkbox-disabled .arco-checkbox-mask svg {
+  color: var(--ds-color-icon-medium);
+}
+.ds-settings-roles {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr);
+  gap: var(--ds-space-16);
+}
+/* 角色列表与右侧权限卡片同为白底卡片，不直接放在灰色页面底上 */
+.ds-settings-roles aside {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-8);
+  border-radius: var(--ds-radius-8);
+  background: var(--ds-color-background-primary);
+}
+.ds-settings-roles aside > .arco-btn {
+  width: 100%;
+  margin-bottom: var(--ds-space-4);
+}
+.ds-settings-roles aside > button > span {
+  margin-left: auto;
+  font-size: 12px;
+}
+.ds-settings-role-content {
+  min-width: 0;
+}
+.ds-settings-log-diff {
+  width: 100%;
+  overflow-x: auto;
+}
+.ds-settings-log-diff table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ds-settings-log-diff th,
+.ds-settings-log-diff td {
+  padding: var(--ds-space-8);
+  text-align: left;
+  border-bottom: 1px solid var(--ds-color-border-weak);
+  white-space: normal;
+}
+.ds-settings-log-diff .is-changed {
+  background: var(--ds-color-fill-warning-weak);
+}
+.ds-settings-members .arco-table-cell-wrap-value {
+  max-width: 100%;
+}
+.ds-settings-logs .arco-select {
+  width: 128px;
+}
+.ds-settings-layout button:focus-visible {
+  outline: 2px solid var(--ds-color-border-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 767px) {
+  .ds-settings-layout {
+    flex-direction: column;
+    padding: var(--ds-space-16);
+    gap: var(--ds-space-16);
+  }
+  .ds-settings-layout > .arco-select {
+    width: 100%;
+  }
+  .ds-setting-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--ds-space-12);
+  }
+  .ds-setting-control {
+    max-width: 100%;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .ds-setting-control .arco-radio-group {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .ds-settings-roles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ds-settings-roles aside {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--ds-space-8);
+  }
+  .ds-settings-roles aside > button:not(.arco-btn),
+  .ds-settings-roles aside > .arco-btn {
+    width: auto;
+    margin-bottom: 0;
+  }
+  .ds-settings-logs .arco-picker {
+    max-width: 100%;
+  }
+  .ds-settings-member-toolbar > .arco-space {
+    flex-wrap: wrap;
+  }
+}
+.ds-settings-demo-controls {
+  padding: var(--ds-space-12) var(--ds-space-24);
+  background: var(--ds-color-background-primary);
+}
+.ds-settings-demo-controls .arco-select {
+  width: 128px;
+  margin-left: var(--ds-space-8);
+}
+
+.ds-settings-permissions .arco-checkbox-mask svg {
+  width: 12px;
+  height: 12px;
+}
+/* 套件 Spin 默认 inline-block，会被宽表格撑开、超出卡片；设置页里改为块级 */
+.ds-settings-members .arco-spin {
+  display: block;
+}
+/* 行内操作始终一行，不换行错位 */
+.ds-settings-members .arco-table-td .ds-settings-actions {
+  flex-wrap: nowrap;
+  gap: var(--ds-space-4);
+}

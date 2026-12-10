@@ -11,6 +11,12 @@ export interface ColorChange {
 
 export const colorChanges: ColorChange[] = [
   {
+    title: '新增图表顺序色（v12）',
+    before: '图表只有分类色，不能表达同一指标的连续强度。',
+    after: '新增 chart.sequential-1～6；亮色 brand 1/2/3/4/6/8，暗色 10/9/8/6/4/2。',
+    why: '热力图需要浅到深的有序色阶；暗色以越亮表达越多，同时保留数值与数据表。',
+  },
+  {
     title: '文字提示等反色浮层在暗色下保持深底（v11）',
     before: 'background.inverse 暗色为 grayblue/02（浅底），配深字；组件库暗色文字提示另用写死的 #373739，没接语义色',
     after: 'background.inverse 暗色改为 grayblue/09（比卡片亮一档的深灰），text.inverse / icon.inverse 暗色改为 grayblue/02；文字提示接到这组语义色',

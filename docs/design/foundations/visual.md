@@ -169,6 +169,12 @@
 
 | 语义色 | CSS 变量 | 亮色 | 暗色 | 用途 |
 | --- | --- | --- | --- | --- |
+| `chart.sequential-1` | `--ds-color-chart-sequential-1` | brand/01 #F4F9FF | brand/10 #022356 | 强度 1，低值 |
+| `chart.sequential-2` | `--ds-color-chart-sequential-2` | brand/02 #E3EEFF | brand/09 #04377E | 强度 2 |
+| `chart.sequential-3` | `--ds-color-chart-sequential-3` | brand/03 #C2DAFF | brand/08 #094CA9 | 强度 3 |
+| `chart.sequential-4` | `--ds-color-chart-sequential-4` | brand/04 #9CC3FE | brand/06 #2E81FD | 强度 4 |
+| `chart.sequential-5` | `--ds-color-chart-sequential-5` | brand/06 #2E81FD | brand/04 #9CC3FE | 强度 5 |
+| `chart.sequential-6` | `--ds-color-chart-sequential-6` | brand/08 #094CA9 | brand/02 #E3EEFF | 强度 6，高值 |
 | `chart.categorical-1` | `--ds-color-chart-categorical-1` | brand/06 #2E81FD | brand/06 #2E81FD | 系列 1 |
 | `chart.categorical-2` | `--ds-color-chart-categorical-2` | orange/08 #A95100 | orange/08 #A95100 | 系列 2 |
 | `chart.categorical-3` | `--ds-color-chart-categorical-3` | green/06 #00B42A | green/06 #00B42A | 系列 3（亮色下对白底 2.78，需配数据标签或表格视图） |
@@ -384,11 +390,11 @@
 
 ### 颜色
 
+- **新增图表顺序色（v12）**：新增 chart.sequential-1～6；亮色 brand 1/2/3/4/6/8，暗色 10/9/8/6/4/2。。热力图需要浅到深的有序色阶；暗色以越亮表达越多，同时保留数值与数据表。
 - **文字提示等反色浮层在暗色下保持深底（v11）**：background.inverse 暗色改为 grayblue/09（比卡片亮一档的深灰），text.inverse / icon.inverse 暗色改为 grayblue/02；文字提示接到这组语义色。按你的决定：暗色下也保持深底浅字（Arco、antd 的做法），浅底提示在暗色界面里太跳。
 - **新增 fill.checked-disabled（v10）**：fill.checked-disabled：亮 brand/04 #9CC3FE，暗 brand/07 的 50%；配白色勾 / 圆点。按你给的参考样式（Arco 官方默认：#94BFFF 配白勾），我们色板里最接近的是 brand/04。按钮禁用仍用更浅的 brand/03。
 - **状态浅底加深一档（v9）**：浅底：亮 02 档（错误 #FFE8E5）、暗 03 档（22%）；悬停：亮 03 档、暗 04 档（32%）。区块底色 background.* 不变。按你看 Storybook 后的反馈。数值向 Arco 原值靠拢（亮 #FFECE8 / 悬停 #FDCDC5，暗 20% / 35%）。提示条、校验输入框、状态按钮悬停等用到这组颜色的地方一起变清楚。
 - **组件规格带来的语义色调整（v8）**：fill.primary-disabled 改为浅品牌色（亮 brand/03，暗 brand/07 的 50%）；新增 fill.error-disabled、text.on-solid-disabled（暗色 30% 白）、text.link-active（亮 brand/09，暗 brand/03）、fill.knob（亮 white，暗 grayblue/01）、fill.error-weak-hover / fill.warning-weak-hover（对应透明色 02 档，亮色数值不变）。按你在组件规格讨论中的决定：主要按钮禁用保留品牌色相（跟随 Arco、TDesign）；线框 / 文字按钮改用 text.link 系列，暗色对比度提高到 6.56 / 9.12 / 11.56，亮色不变。
-- **黑色透明色改为带蓝调的墨色（v7）**：更名为 ink-alpha：亮色以 grayblue/10 #192027 为基色（遮罩 48% → #919497），暗色以同色相更深的 #020407 为基色；基色 black 也从 #000000 改为 #020407；white-alpha 与基色 white 保持纯白。工具透明色也要跟随整套中性色的色相（Arco 的遮罩同样用自己的 gray-10 而不是纯黑）。暗色单独用更深的基色，是因为暗色页面底本身就是 grayblue/10，用它做遮罩会看不出来。
 
 ### 字体
 

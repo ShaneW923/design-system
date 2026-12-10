@@ -5,7 +5,6 @@ import {
   IconCheckCircle,
   IconBook,
   IconEdit,
-  IconUserGroup,
   IconSettings,
 } from '@ds/react-arco/icon';
 import type { NavItem } from './nav';
@@ -51,9 +50,23 @@ export const appNavigation: NavItem[] = [
     children: [{ key: '/knowledge/articles', label: '公告与知识' }],
   },
   { key: '/form', label: '新建客户', shortLabel: '客户', icon: <IconEdit /> },
-  { key: '/members', label: '成员管理', icon: <IconUserGroup /> },
-  { key: '/data', label: '数据概览', icon: <IconDesktop /> },
-  { key: '/settings', label: '系统设置', icon: <IconSettings />, hidden: true },
+  {
+    key: 'data',
+    label: '数据分析',
+    shortLabel: '数据',
+    icon: <IconDesktop />,
+    children: [
+      { key: '/data/overview', label: '数据概览' },
+      { key: '/data/analysis', label: '指标分析' },
+    ],
+  },
+  {
+    key: '/settings/system/team',
+    label: '系统设置',
+    shortLabel: '设置',
+    icon: <IconSettings />,
+  },
+  { key: '/security', label: '安全中心', hidden: true },
 ];
 export const makeNotifications = (): NotificationItem[] => [
   {

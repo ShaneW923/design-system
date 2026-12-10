@@ -8,6 +8,12 @@ export function useFormActions(
   onBack: () => void = () => {
     Message.info('返回列表');
   },
+  options?: {
+    save: (values: Record<string, unknown>) => Promise<void>;
+    stay?: boolean;
+    successMessage?: string;
+    failureMessage?: string;
+  },
 ) {
   const [form] = Form.useForm();
   const [dirty, setDirty] = useState(false);
@@ -15,7 +21,26 @@ export function useFormActions(
   const lock = useRef(false);
 
   function changed() {
-    setDirty(JSON.stringify(form.getFieldsValue()) !== JSON.stringify(initial ?? {}));
+    const canonical = (value: unknown): unknown =>
+      Array.isArray(value)
+        ? value.map(canonical)
+        : value && typeof value === 'object'
+          ? Object.fromEntries(
+              Object.entries(value)
+                .sort(([a], [b]) => a.localeCompare(b))
+                .map(([key, item]) => [key, canonical(item)]),
+            )
+          : value;
+    if (options) {
+      setDirty(
+        JSON.stringify(canonical(form.getFieldsValue())) !==
+          JSON.stringify(canonical(initial ?? {})),
+      );
+      return;
+    }
+    setDirty(
+      JSON.stringify(form.getFieldsValue()) !== JSON.stringify(initial ?? {}),
+    );
   }
 
   function cancel() {
@@ -42,17 +67,27 @@ export function useFormActions(
     lock.current = true;
     setSaving(true);
     try {
-      await saveCustomer(form.getFieldsValue());
+      await (options?.save ?? saveCustomer)(form.getFieldsValue());
       setDirty(false);
-      Message.success(initial ? '已保存' : '已创建');
-      onBack();
+      Message.success(
+        options?.successMessage ?? (initial ? '已保存' : '已创建'),
+      );
+      if (!options?.stay) onBack();
     } catch {
-      Message.error('保存失败，请稍后重试');
+      Message.error(options?.failureMessage ?? '保存失败，请稍后重试');
     } finally {
       lock.current = false;
       setSaving(false);
     }
   }
 
-  return { form, dirty, saving, changed, cancel, submit, markSaved: () => setDirty(false) };
+  return {
+    form,
+    dirty,
+    saving,
+    changed,
+    cancel,
+    submit,
+    markSaved: () => setDirty(false),
+  };
 }

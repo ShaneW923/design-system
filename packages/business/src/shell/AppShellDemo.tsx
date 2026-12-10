@@ -1,3 +1,4 @@
+import { SettingsSession } from '../settings/SettingsSession';
 import { useState, type CSSProperties } from 'react';
 import { Message } from '@ds/react-arco';
 import { BasicTablePage } from '../table/BasicTablePage';
@@ -10,8 +11,16 @@ import { ArticleListPage } from '../list/ArticleListPage';
 import { PersonalWorkbenchPage } from '../workbench/PersonalWorkbenchPage';
 import { TeamWorkbenchPage } from '../workbench/TeamWorkbenchPage';
 import { FormPage } from '../form/FormPage';
-import { WorkbenchCard } from '../workbench/blocks/WorkbenchCard';
-import { MetricValue } from '../workbench/blocks/MetricValue';
+import { PersonalSettingsPage } from '../settings/PersonalSettingsPage';
+import { SystemSettingsPage } from '../settings/SystemSettingsPage';
+import { personalItems, systemItems } from '../settings/model';
+import { DataOverviewPage } from '../dashboard/DataOverviewPage';
+import { MetricAnalysisPage } from '../dashboard/MetricAnalysisPage';
+import {
+  dashboardQuery,
+  readDashboard,
+  type DashboardValue,
+} from '../dashboard/model';
 import { AppShell, type AppShellProps } from './blocks/AppShell';
 import { UserMenu, type ShellThemePreference } from './blocks/UserMenu';
 import { NotificationPopover } from './blocks/NotificationPopover';
@@ -40,10 +49,31 @@ export function AppShellDemo({
   className,
   style,
 }: AppShellDemoProps) {
-  const { activeKey, navigate, onDirtyChange } = useHashNavigation(
-    initialKey,
-    syncHash,
-  );
+  const {
+    activeKey: address,
+    navigate,
+    onDirtyChange,
+  } = useHashNavigation(initialKey, syncHash);
+  const legacyPath = address.split('?')[0];
+  const activeKey =
+    legacyPath === '/members'
+      ? '/settings/system/members'
+      : legacyPath === '/settings'
+        ? '/settings/system/team'
+        : legacyPath === '/data'
+          ? '/data/overview'
+          : address.split('?')[0];
+  const dashboard = readDashboard(address);
+  const updateDashboard = (value: DashboardValue, metric = dashboard.metric) =>
+    void navigate(`${activeKey}?${dashboardQuery(value, metric)}`);
+  const dashboardProps = {
+    value: dashboard.value,
+    metric: dashboard.metric,
+    onChange: updateDashboard,
+    onMetricChange: (metric: string) =>
+      updateDashboard(dashboard.value, metric),
+    syncUrl: false,
+  };
   const [notifications, setNotifications] = useState(makeNotifications);
   const [failed, setFailed] = useState(true);
   const home = () => {
@@ -66,84 +96,125 @@ export function AppShellDemo({
         onBack={() => navigate('/projects/list')}
       />
     ),
-    '/settings': <ResultPage status="403" onHome={home} />,
-    '/data': failed ? (
+    '/security': <ResultPage status="403" onHome={home} />,
+    '/data/overview': failed ? (
       <ResultPage status="500" onRetry={() => setFailed(false)} />
     ) : (
-      <div className="ds-shell-placeholder">
-        <h1 className="ds-text-title-large">数据概览</h1>
-        <WorkbenchCard title="团队数据">
-          <MetricValue label="已完成任务" value={186} unit="项" />
-          <p className="ds-shell-muted">
-            已重新加载。本页为框架重试演示，完整数据概览按下一轮计划实现。
-          </p>
-        </WorkbenchCard>
-      </div>
+      <DataOverviewPage
+        {...dashboardProps}
+        onAnalysis={(_, query) => void navigate(`/data/analysis?${query}`)}
+      />
     ),
-    '/members': (
-      <div className="ds-shell-placeholder">
-        <h1 className="ds-text-title-large">成员管理</h1>
-        <WorkbenchCard title="成员信息">
-          <p>本轮用于展示页面导航，成员管理将在接入业务时替换。</p>
-        </WorkbenchCard>
-      </div>
+    '/data/analysis': (
+      <MetricAnalysisPage
+        {...dashboardProps}
+        onBack={() =>
+          void navigate(
+            `/data/overview?${dashboardQuery(dashboard.value, dashboard.metric)}`,
+          )
+        }
+      />
     ),
   };
+  const isPersonalSettings = activeKey.startsWith('/settings/personal/');
+  const isSystemSettings = activeKey.startsWith('/settings/system/');
+  const settingsItems = isPersonalSettings ? personalItems : systemItems;
+  const settingsRoot = isPersonalSettings
+    ? '/settings/personal'
+    : '/settings/system';
+  const navigationItems = appNavigation.map((item) =>
+    item.key === '/settings/system/team' && isSystemSettings
+      ? { ...item, key: activeKey }
+      : item,
+  );
+  const settingBreadcrumbs =
+    isPersonalSettings || isSystemSettings
+      ? [
+          {
+            key: settingsRoot,
+            label: isPersonalSettings ? '个人设置' : '系统设置',
+            children: settingsItems.map((item) => ({
+              key: settingsRoot + '/' + item.key,
+              label: item.label,
+            })),
+          },
+        ]
+      : undefined;
+  const settingsProps = {
+    activeKey: address.startsWith('/settings/') ? address : activeKey,
+    onNavigate: navigate,
+    onDirtyChange,
+    syncHash,
+  };
+  const settingsPage = isPersonalSettings ? (
+    <PersonalSettingsPage
+      {...settingsProps}
+      themePreference={themePreference}
+      onThemeChange={onThemeChange}
+    />
+  ) : isSystemSettings ? (
+    <SystemSettingsPage {...settingsProps} />
+  ) : undefined;
   return (
-    <AppShell
-      items={appNavigation}
-      activeKey={activeKey}
-      onNavigate={navigate}
-      layout={layout}
-      variant={variant}
-      persistKey={persistKey}
-      className={className}
-      style={style}
-      contained={activeKey === '/form' || activeKey === '/approvals'}
-      contentTitle={
-        activeKey === '/form'
-          ? '新建客户'
-          : activeKey === '/projects/detail'
-            ? '项目详情'
-            : undefined
-      }
-      user={
-        <UserMenu
-          name="林一"
-          department="协作团队"
-          account="lin.yi"
-          role="项目负责人"
-          theme={themePreference}
-          onThemeChange={onThemeChange}
-          helpHref="https://shanew923.github.io/design-system/"
-          onProfile={() => Message.info('演示：个人中心')}
-          onSettings={() => Message.info('演示：账号设置')}
-        />
-      }
-      onHelp={() => Message.info('演示：帮助中心')}
-      onSettings={() => Message.info('演示：账号设置')}
-      notifications={
-        <NotificationPopover
-          items={notifications}
-          onRead={(id) =>
-            setNotifications((all) =>
-              all.map((item) =>
-                item.id === id ? { ...item, read: true } : item,
-              ),
-            )
-          }
-          onReadAll={() =>
-            setNotifications((all) =>
-              all.map((item) => ({ ...item, read: true })),
-            )
-          }
-          onViewAll={() => navigate('/knowledge/articles')}
-        />
-      }
-    >
-      <div key={activeKey} className="ds-shell-route">
-        {pages[activeKey] ?? <ResultPage status="404" onHome={home} />}
-      </div>
-    </AppShell>
+    <SettingsSession>
+      <AppShell
+        items={navigationItems}
+        breadcrumbItems={settingBreadcrumbs}
+        activeKey={activeKey}
+        onNavigate={navigate}
+        layout={layout}
+        variant={variant}
+        persistKey={persistKey}
+        className={className}
+        style={style}
+        contained={activeKey === '/form' || activeKey === '/approvals'}
+        contentTitle={
+          activeKey === '/form'
+            ? '新建客户'
+            : activeKey === '/projects/detail'
+              ? '项目详情'
+              : undefined
+        }
+        user={
+          <UserMenu
+            name="林一"
+            department="协作团队"
+            account="lin.yi"
+            role="项目负责人"
+            theme={themePreference}
+            onThemeChange={onThemeChange}
+            helpHref="https://shanew923.github.io/design-system/"
+            onProfile={() => void navigate('/settings/personal/profile')}
+            onSettings={() => void navigate('/settings/personal/security')}
+          />
+        }
+        onHelp={() => Message.info('演示：帮助中心')}
+        onSettings={() => void navigate('/settings/system/team')}
+        notifications={
+          <NotificationPopover
+            items={notifications}
+            onRead={(id) =>
+              setNotifications((all) =>
+                all.map((item) =>
+                  item.id === id ? { ...item, read: true } : item,
+                ),
+              )
+            }
+            onReadAll={() =>
+              setNotifications((all) =>
+                all.map((item) => ({ ...item, read: true })),
+              )
+            }
+            onViewAll={() => navigate('/knowledge/articles')}
+          />
+        }
+      >
+        <div key={activeKey} className="ds-shell-route">
+          {settingsPage ?? pages[activeKey] ?? (
+            <ResultPage status="404" onHome={home} />
+          )}
+        </div>
+      </AppShell>
+    </SettingsSession>
   );
 }

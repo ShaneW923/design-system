@@ -154,27 +154,31 @@ const fullscreen: StoryObj = {
 export const SidePage: StoryObj = {
   ...fullscreen,
   tags: ['!dev'],
-  render: () => DemoRender({ layout: 'side', persistKey: 'ds-shell-collapsed-side' }),
+  render: () =>
+    DemoRender({ layout: 'side', persistKey: 'ds-shell-collapsed-side' }),
 };
 export const TopPage: StoryObj = {
   ...fullscreen,
   tags: ['!dev'],
-  render: () => DemoRender({ layout: 'top', persistKey: 'ds-shell-collapsed-top' }),
+  render: () =>
+    DemoRender({ layout: 'top', persistKey: 'ds-shell-collapsed-top' }),
 };
 export const MixPage: StoryObj = {
   ...fullscreen,
   tags: ['!dev'],
-  render: () => DemoRender({ layout: 'mix', persistKey: 'ds-shell-collapsed-mix' }),
+  render: () =>
+    DemoRender({ layout: 'mix', persistKey: 'ds-shell-collapsed-mix' }),
 };
 export const DualPage: StoryObj = {
   ...fullscreen,
   tags: ['!dev'],
-  render: () => DemoRender({ variant: 'dual', persistKey: 'ds-shell-collapsed-dual' }),
+  render: () =>
+    DemoRender({ variant: 'dual', persistKey: 'ds-shell-collapsed-dual' }),
 };
 export const Forbidden: StoryObj = {
   ...fullscreen,
   tags: ['!dev'],
-  render: () => DemoRender({ initialKey: '/settings' }),
+  render: () => DemoRender({ initialKey: '/security' }),
 };
 export const NotFound: StoryObj = {
   ...fullscreen,

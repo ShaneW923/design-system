@@ -540,3 +540,8 @@
 .ds-wb-unread.is-read {
   visibility: hidden;
 }
+
+/* 联动筛选：未选中的类别色块变淡，文字保持可读 */
+.ds-chart-donut-legend li.is-inactive i {
+  opacity: 0.25;
+}

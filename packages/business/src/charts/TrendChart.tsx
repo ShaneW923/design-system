@@ -7,12 +7,14 @@ import { useSeriesOrder } from './useSeriesOrder';
 import { useChartTheme } from './theme';
 export interface TrendChartProps extends Omit<ChartCardProps, 'summary'> {
   area?: boolean;
+  comparisonSeries?: string;
   height?: number;
   summary?: string;
 }
 export function TrendChart({
   data,
   area,
+  comparisonSeries,
   height,
   summary,
   ...props
@@ -40,6 +42,12 @@ export function TrendChart({
         legends: { visible: false },
         padding: { top: 24, bottom: 4, left: 4, right: 16 },
         point: { visible: true, style: { size: 5 } },
+        line: {
+          style: {
+            lineDash: (row: Record<string, unknown>) =>
+              row.series === comparisonSeries ? [6, 4] : [],
+          },
+        },
         area: { style: { fillOpacity: 0.12 } },
         label: {
           visible: data.length <= 24,
@@ -51,7 +59,7 @@ export function TrendChart({
         },
         tooltip: { visible: true },
       }) as ISpec,
-    [data, area, theme],
+    [data, area, comparisonSeries, theme],
   );
   return (
     <ChartCard {...props} data={data} summary={description}>

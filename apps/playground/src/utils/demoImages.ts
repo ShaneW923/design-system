@@ -5,7 +5,10 @@ const palettes = {
   planning: ['#FFF1DE', '#B77A22', '#F0D19D'],
 };
 export function demoImage(key: string) {
-  const colors = palettes[key as keyof typeof palettes];
+  const colors =
+    palettes[
+      (key === 'team-logo' ? 'collaboration' : key) as keyof typeof palettes
+    ];
   if (!colors) return undefined;
   const [background, accent, soft] = colors;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">

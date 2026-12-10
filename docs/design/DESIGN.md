@@ -81,3 +81,5 @@ import { IconPlus } from '@ds/react-arco/icon';
 - [工作台](./business/workbench.md)（规则 ✅）
 
 - [应用框架](./business/app-shell.md)：整体布局、导航、个人菜单、通知与结果页（规则 ✅）。
+- [设置](./business/settings.md)：个人资料、安全、通知、偏好、团队、成员、角色权限与日志（规则 ✅）。
+- [数据概览](./business/data-overview.md)：筛选、目标指标、新图表与联动、明细表、指标分析（规则 ✅）。

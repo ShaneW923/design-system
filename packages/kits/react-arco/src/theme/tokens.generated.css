@@ -183,6 +183,12 @@ html body {
   --ds-color-border-accent-cyan: rgba(1, 207, 186, 0.393);
   --ds-color-border-accent-magenta: rgba(255, 0, 104, 0.212);
   --ds-color-border-accent-gray: rgba(0, 37, 82, 0.11);
+  --ds-color-chart-sequential-1: #F4F9FF;
+  --ds-color-chart-sequential-2: #E3EEFF;
+  --ds-color-chart-sequential-3: #C2DAFF;
+  --ds-color-chart-sequential-4: #9CC3FE;
+  --ds-color-chart-sequential-5: #2E81FD;
+  --ds-color-chart-sequential-6: #094CA9;
   --ds-color-chart-categorical-1: #2E81FD;
   --ds-color-chart-categorical-2: #A95100;
   --ds-color-chart-categorical-3: #00B42A;
@@ -412,6 +418,12 @@ html body[arco-theme='dark'] {
   --ds-color-border-accent-cyan: rgba(0, 174, 174, 0.22);
   --ds-color-border-accent-magenta: rgba(231, 50, 151, 0.22);
   --ds-color-border-accent-gray: rgba(255, 255, 255, 0.08);
+  --ds-color-chart-sequential-1: #022356;
+  --ds-color-chart-sequential-2: #04377E;
+  --ds-color-chart-sequential-3: #094CA9;
+  --ds-color-chart-sequential-4: #2E81FD;
+  --ds-color-chart-sequential-5: #9CC3FE;
+  --ds-color-chart-sequential-6: #E3EEFF;
   --ds-color-chart-categorical-1: #2E81FD;
   --ds-color-chart-categorical-2: #A95100;
   --ds-color-chart-categorical-3: #00B42A;

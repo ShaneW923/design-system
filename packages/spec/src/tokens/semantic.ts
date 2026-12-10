@@ -179,6 +179,14 @@ export const semantic = {
   'border.accent-magenta': t('magenta-alpha.3', 'magenta-alpha.3', '品红色描边标签'),
   'border.accent-gray': t('grayblue-alpha.3', 'grayblue-alpha.3', '灰色描边标签'),
 
+  // v12（2026-12-10 已定）：顺序色用于连续强度；暗色以更亮表达更高数值。
+  'chart.sequential-1': t('brand.1', 'brand.10', '强度 1，低值'),
+  'chart.sequential-2': t('brand.2', 'brand.9', '强度 2'),
+  'chart.sequential-3': t('brand.3', 'brand.8', '强度 3'),
+  'chart.sequential-4': t('brand.4', 'brand.6', '强度 4'),
+  'chart.sequential-5': t('brand.6', 'brand.4', '强度 5'),
+  'chart.sequential-6': t('brand.8', 'brand.2', '强度 6，高值'),
+
   // —— 图表分类色：按顺序分配给系列，不循环；超过 8 个系列合并为「其他」或拆图 ——
   // 已用 dataviz 校验：亮 / 暗色下色盲区分度 ΔE ≥ 12.5 / 11.4，正常视觉 ≥ 25.4 / 20.2
   // 散点图、地图、小多图这类任意两色都可能相邻的图，只用前 3 色

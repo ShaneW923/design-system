@@ -85,3 +85,25 @@
 - FormPage 可传 onDirtyChange 和 embedded；有独立滚动的审批 / 表单页给 AppShell contained，因为吸底操作栏应贴内容区。
 - 个人菜单的 onThemeChange 接宿主 ThemeProvider，system 用 matchMedia 监听，因为图表也需要得到解析后的亮暗主题。
 - AppShellDemo 的 hash 控制器仅用于演示，可被自己的路由替换；不把演示权限、登录或消息状态当成真实接口。
+
+
+## 数据概览与顺序色接入
+
+✅ 数据概览接入方案与顺序色已定（2026-12-10）。
+
+- 复用 DashboardFilter 的 value / onChange，把 range / from / to / department / project / compare / filters 转为接口条件，因为图表和导出应查询同一范围。
+- charts/theme.ts 读取 chart.sequential-1～6，亮浅到深、暗深到亮；热力图通过同一数值域映射，因为分类色没有大小顺序。
+- FunnelChart 是按流程顺序的横向条，GaugeChart 以两个扇区构成半圆进度，HeatmapChart 使用热力图序列，BarChart 可堆叠或百分比；均沿用 ChartRenderer 懒加载，因为不应给非图表首屏引入 VChart。
+- onCategorySelect 同时接图形点击与查看数据行按钮，宿主更新 filters；标签移除同样更新受控值，因为交互需要可追溯。
+- DashboardCardState 处理单卡重载 / 首次失败；替换为真实请求时按请求标识丢弃过期响应，因为快速筛选不能被旧结果覆盖。
+- 路径用于框架选中与标题焦点，查询参数用于筛选；从概览到分析与返回都带 dashboardQuery，因为筛选变化不应被当作换页。
+- 新图表接口参考：[热力图](https://visactor.io/vchart/guide/tutorial_docs/Chart_Types/Heatmap)、[事件](https://visactor.io/vchart/guide/tutorial_docs/Event)。
+
+
+## 设置页接入（✅）
+
+- 路由使用 `/settings/personal/{profile|security|notifications|preferences}` 与 `/settings/system/{team|members|roles|logs}`；SettingsLayout负责内部分类，系统设置在框架只占一个菜单项。
+- 受控路由传activeKey / onNavigate / onDirtyChange，离开保护复用useHashNavigation；外层路由需接收dirty，不能在业务页外绕过确认。
+- permissions由宿主传能力值，无权限展示遵循behaviors；前端隐藏 / 禁用不替代后端鉴权。
+- 偏好和个人菜单传同一themePreference / onThemeChange；单独使用时由宿主更新ThemeProvider，示例由ShellThemeBridge更新Storybook主题。
+- 本地SettingsSession仅保留本次演示已保存值，刷新恢复；真实业务替换保存回调、查询和鉴权。ModalForm设置变体不保存密码或原始手机号，不实际发送验证码 / 邀请。

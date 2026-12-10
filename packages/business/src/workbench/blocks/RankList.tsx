@@ -9,11 +9,14 @@ export interface RankItem {
 export function RankList({
   items,
   unit = '项',
+  avatar = true,
   className,
   style,
 }: {
   items: RankItem[];
   unit?: string;
+  /** 名称是人员时显示头像；项目、部门等非人员名称传 false。 */
+  avatar?: boolean;
   className?: string;
   style?: CSSProperties;
 }) {
@@ -27,7 +30,11 @@ export function RankList({
           </span>
           <div>
             <div className="ds-wb-rank-line">
-              <Person name={item.name} />
+              {avatar ? (
+                <Person name={item.name} />
+              ) : (
+                <span className="ds-wb-rank-name">{item.name}</span>
+              )}
               <span className="ds-wb-number">
                 {item.value.toLocaleString('zh-CN')} {unit}
               </span>

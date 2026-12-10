@@ -28,16 +28,27 @@ export function DonutChart({
           domain: series,
           range: theme?.palette,
         },
+        pie: {
+          style: {
+            fillOpacity: (row: Record<string, unknown>) =>
+              !props.activeCategory || row.category === props.activeCategory
+                ? 1
+                : 0.25,
+          },
+        },
         legends: { visible: false },
         label: { visible: false },
       }) as ISpec,
-    [data, theme],
+    [data, theme, props.activeCategory],
   );
   return (
     <ChartCard {...props} data={data} summary={summary}>
       <div className="ds-chart-donut-layout">
         <div className="ds-chart-donut">
           <ChartRenderer
+            onDatumClick={(row) =>
+              props.onCategorySelect?.(String(row.category))
+            }
             spec={spec}
             theme={theme}
             label={summary}
@@ -50,9 +61,18 @@ export function DonutChart({
         </div>
         <ul className="ds-chart-donut-legend">
           {data.map((row) => (
-            <li key={row.category}>
+            <li
+              key={row.category}
+              className={
+                props.activeCategory && row.category !== props.activeCategory
+                  ? 'is-inactive'
+                  : undefined
+              }
+            >
               <i
-                style={{ background: theme?.palette[series.indexOf(row.category) % 8] }}
+                style={{
+                  background: theme?.palette[series.indexOf(row.category) % 8],
+                }}
                 aria-hidden="true"
               />
               <span>{row.category}</span>

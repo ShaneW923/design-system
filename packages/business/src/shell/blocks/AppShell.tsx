@@ -40,6 +40,7 @@ export interface AppShellProps {
   onSettings?: () => void;
   productName?: string;
   breadcrumbs?: boolean;
+  breadcrumbItems?: NavItem[];
   contained?: boolean;
   contentTitle?: string;
   persistKey?: string | false;
@@ -61,6 +62,7 @@ export function AppShell({
   onSettings,
   productName,
   breadcrumbs = true,
+  breadcrumbItems,
   contained,
   contentTitle,
   persistKey = 'ds-shell-collapsed',
@@ -202,7 +204,7 @@ export function AppShell({
         {contentTitle && <h1 className="ds-shell-sr-only">{contentTitle}</h1>}
         {breadcrumbs && (
           <AppBreadcrumb
-            items={items}
+            items={breadcrumbItems ?? items}
             activeKey={activeKey}
             onNavigate={navigate}
           />
