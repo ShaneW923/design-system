@@ -1,1 +1,0 @@
-import{j as s}from"./Story-BkPn2XHg.js";function d({children:o,className:t,style:r}){return s.jsx("div",{className:t,style:{position:"sticky",bottom:0,background:"var(--ds-color-background-primary)",boxShadow:"var(--ds-shadow-1-up)",padding:"12px 24px",display:"flex",justifyContent:"flex-end",gap:8,zIndex:2,...r},children:o})}export{d as S};
