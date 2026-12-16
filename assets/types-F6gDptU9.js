@@ -1,0 +1,1 @@
+const l={mini:{height:24,label:"迷你",usage:"表格行内操作、紧凑工具栏、标签内"},small:{height:28,label:"小",usage:"筛选栏、表格工具栏、卡片头部操作"},default:{height:32,label:"默认",usage:"表单、弹窗、页面主体（无特殊理由都用这一档）"},large:{height:36,label:"大",usage:"登录页、引导页、移动端适配的大触控区"}},a=["mini","small","default","large"],e={mini:4,small:4,default:4,large:6};export{l as a,e as b,a as c};

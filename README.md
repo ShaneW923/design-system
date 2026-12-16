@@ -1,2 +1,5 @@
-# design-system
-企业产品设计系统：界面规范与组件库（网站）
+# 设计系统
+
+企业产品的界面规范与组件库。在线查看：https://shanew923.github.io/design-system/
+
+这个仓库只放打包后的网站。

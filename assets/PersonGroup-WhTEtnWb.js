@@ -1,0 +1,1 @@
+import{j as s,b0 as o,av as l,b1 as p}from"./Story-BkPn2XHg.js";function c({names:r,max:t=3,className:n,style:a}){return s.jsx("span",{className:n,style:a,"aria-label":r.join("、"),children:s.jsxs(o.Group,{size:24,children:[r.slice(0,t).map((e,i)=>s.jsx(l,{name:e},`${e}-${i}`)),r.length>t&&s.jsxs(o,{style:p,children:["+",r.length-t]})]})})}export{c as P};
