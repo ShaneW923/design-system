@@ -1,0 +1,12 @@
+import{j as n}from"./Story-DSuaXLQp.js";import{PatternPage as e}from"./PatternPage-CPV4qhq4.js";import"./DocPage-C6xtFjEE.js";import"./document-6KUBFwtr.js";import"./follow-CnpPpc0A.js";import"./button-BgHMn4KV.js";import"./Article-DO25C58e.js";import"./PatternSwitch-DaRalnl4.js";import"./index-DzmlCXiB.js";import"./index-BXUsAc0n.js";import"./index-CfiXYlpc.js";const i={title:"项目看板 ProjectBoard",id:"",states:[["业务组件-表格-看板视图--project","正常","查看成员与子任务。"],["业务组件-表格-看板视图--project-empty","空","尚无项目任务。"]],tree:[{name:"页面容器",link:"/business/page-container",find:".ds-views",children:[{name:"搜索框",link:"/component/field",find:".arco-input-inner-wrapper"},{name:"看板",link:"/business/kanban-board",find:".ds-kanban-board"},{name:"首列",link:"/business/kanban-board",find:".ds-kanban-column"},{name:"首张任务卡",link:"/business/kanban-board",find:".ds-task-card"},{name:"视图切换",link:"/business/record-card",find:".arco-radio-group"},{name:"添加任务",link:"/component/button",find:'[aria-label^="添加任务到"]'}]}],actions:[["切换列表","同一批任务改为表格呈现。"],["点任务卡","打开项目任务详情。"],["拖动任务","拖到目标阶段，在新列查看这张卡。"],["键盘移动","打开任务操作菜单，用「移动到」换列。"],["按标题搜索","列表和看板共用关键词。"],["清空搜索","恢复当前项目的任务。"]],edges:[["搜索无匹配","允许清空搜索。"],["某列为空","列头和添加入口保留。"],["任务分布不均","每列按实际任务数量排列。"]],choices:[["关注阶段数量和任务流转","任务看板","可以拖动或通过菜单移动"],["需要同时查看成员和子任务","项目看板","可以切到列表核对"],["横向比较多个字段","基础表格","字段对齐"]],recipe:`搭建项目看板
+1. 先读 docs/design/DESIGN.md 和 docs/design/business/table-views.md
+2. 从 packages/business/src/views/ProjectBoardPage.tsx 复制页面和所需依赖
+3. 替换项目成员、子任务统计、搜索字段与状态列。
+4. 保留交互
+   - 切换列表，同一批任务改为表格呈现。
+   - 点任务卡，打开项目任务详情。
+   - 拖动任务，拖到目标阶段，在新列查看这张卡。
+   - 键盘移动，打开任务操作菜单，用「移动到」换列。
+   - 按标题搜索，列表和看板共用关键词。
+   - 清空搜索，恢复当前项目的任务。
+5. 逐项检查正常、空。验证搜索无匹配时的显示，再检查窄屏和暗色。`};function k(){return n.jsx(e,{guide:i})}export{k as Page};

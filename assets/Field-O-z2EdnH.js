@@ -1,6 +1,0 @@
-import{j as e,I as l}from"./Story-D08SCmFM.js";function t(){return e.jsx(l,{allowClear:!0,placeholder:"请输入项目名称",style:{width:200}})}const s=`import { Input } from '@ds/react-arco';
-
-export default function Example() {
-  return <Input allowClear placeholder="请输入项目名称" style={{ width: 200 }} />;
-}
-`,d={name:"Field",source:"import { Input } from '@ds/react-arco';",sample:'<Input allowClear placeholder="请输入项目名称" style={{width:200}} />',preview:e.jsx(t,{}),code:s,note:"项目名称允许自由输入和一键清除。",groups:[{prop:"size",title:"尺寸",items:[["迷你",'<Input size="mini" placeholder="项目名称" style={{width:124}} />',e.jsx(l,{size:"mini",placeholder:"项目名称",style:{width:124}})],["小号",'<Input size="small" placeholder="项目名称" style={{width:124}} />',e.jsx(l,{size:"small",placeholder:"项目名称",style:{width:124}})],["默认",'<Input size="default" placeholder="项目名称" style={{width:124}} />',e.jsx(l,{size:"default",placeholder:"项目名称",style:{width:124}})],["大号",'<Input size="large" placeholder="项目名称" style={{width:124}} />',e.jsx(l,{size:"large",placeholder:"项目名称",style:{width:124}})]]},{prop:"disabled",title:"状态",items:[["可编辑",'<Input defaultValue="运营中心" style={{width:128}} />',e.jsx(l,{defaultValue:"运营中心",style:{width:128}})],["禁用",'<Input disabled defaultValue="运营中心" style={{width:128}} />',e.jsx(l,{disabled:!0,defaultValue:"运营中心",style:{width:128}})]]}]};export{d as default};

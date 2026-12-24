@@ -1,0 +1,1 @@
+#variant-align:has(.comment-example) .site-comparison{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(284px,45%)),1fr))}@media(max-width:600px){.site-doc .probe .site-demo-box:has(.comment-example){padding-inline:12px}}
