@@ -67,22 +67,36 @@
 
 ## 怎么接入
 
-**用本套件（React）**
+**新项目**：下载[起步项目](https://shanew923.github.io/design-system/packages/ds-starter.zip)，主题、样式和给 AI 的规则都已配好。
+
+```bash
+curl -O https://shanew923.github.io/design-system/packages/ds-starter.zip
+unzip ds-starter.zip && cd ds-starter
+npm install && npm run dev
+```
+
+**已有的 React 18 项目**：两个包一起安装。
+
+```bash
+npm install https://shanew923.github.io/design-system/packages/ds-react-arco-0.1.0.tgz https://shanew923.github.io/design-system/packages/ds-business-0.1.0.tgz
+```
+
+在入口文件引入样式，并用 `ThemeProvider` 包住整个应用。`mode` 传 `light` 或 `dark`。
 
 ```tsx
+import '@ds/react-arco/style.css';
+import '@ds/business/style.css';
 import { ThemeProvider, Button } from '@ds/react-arco';
 import { IconPlus } from '@ds/react-arco/icon';
 ```
 
 组件样式已经按规范调好，直接用组件库原来的 API。
 
-**业务区块**从 `@ds/business` 导入，例如 `import { PageContainer, TableToolbar } from '@ds/business'`。
+**业务区块**从 `@ds/business` 导入，例如 `import { PageContainer, TableToolbar } from '@ds/business'`。名称以 Page 结尾的是整页示例，字段和数据是固定的，用来参考结构，不直接放进业务项目。
 
 **查组件怎么用、有哪些属性**
 
 每个组件都有一份纯文本说明，包含适用场景、示例代码和属性，清单见 [llms.txt](https://shanew923.github.io/design-system/llms.txt)。例如[按钮](https://shanew923.github.io/design-system/docs/usage/component/button.md)、[表格工具栏](https://shanew923.github.io/design-system/docs/usage/business/table-toolbar.md)。
-
-> 安装包尚未提供。目前可以按规范和示例，在自己的组件库上实现，样式变量见 [tokens/tokens.css](./tokens/tokens.css)。
 
 **用别的组件库或技术栈**：引入 [tokens/tokens.css](./tokens/tokens.css)，再按 [adapt-your-library.md](./adapt-your-library.md) 把你组件库的主题变量映射到这些 token。
 

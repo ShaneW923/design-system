@@ -1,0 +1,6 @@
+import{j as t,a4 as n,a6 as i}from"./Story-BymA7jlQ.js";function o(){return t.jsx(n,{children:"查看项目"})}const r=`import { Link } from '@ds/react-arco';
+
+export default function Example() {
+  return <Link>查看项目</Link>;
+}
+`;function e(){i.info({title:"项目详情",content:"订单中心 · 负责人 林宁"})}const a={name:"Link",source:"import { Link, Modal } from '@ds/react-arco';",preview:t.jsx(o,{}),code:r,note:"跳转到具体页面，文字说明会看到什么。",skip:["基本用法"],groups:[{interactive:!0,prop:"status",title:"语义",items:[["默认",'<Link role="button" tabIndex={0} onClick={showDetails}>查看详情</Link>',t.jsx(n,{role:"button",tabIndex:0,onClick:e,children:"查看详情"})],["警告",'<Link role="button" tabIndex={0} onClick={showDetails} status="warning">查看详情</Link>',t.jsx(n,{role:"button",tabIndex:0,onClick:e,status:"warning",children:"查看详情"})],["危险",'<Link role="button" tabIndex={0} onClick={showDetails} status="error">查看详情</Link>',t.jsx(n,{role:"button",tabIndex:0,onClick:e,status:"error",children:"查看详情"})]]},{interactive:!0,prop:"disabled",title:"状态",items:[["可用",'<Link role="button" tabIndex={0} onClick={showDetails}>项目详情</Link>',t.jsx(n,{role:"button",tabIndex:0,onClick:e,children:"项目详情"})],["禁用","<Link disabled>项目详情</Link>",t.jsx(n,{disabled:!0,children:"项目详情"})]]}]};export{a as default};

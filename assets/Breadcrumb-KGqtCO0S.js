@@ -1,0 +1,12 @@
+import{j as e,aV as r,M as a,A as d}from"./Story-BymA7jlQ.js";function s(){return e.jsxs(r,{children:[e.jsx(r.Item,{href:"#/",children:"首页"}),e.jsx(r.Item,{children:"项目中心"}),e.jsx(r.Item,{children:"项目详情"})]})}const u=`import { Breadcrumb } from '@ds/react-arco';
+
+export default function Example() {
+  return (
+    <Breadcrumb>
+      <Breadcrumb.Item href="#/">首页</Breadcrumb.Item>
+      <Breadcrumb.Item>项目中心</Breadcrumb.Item>
+      <Breadcrumb.Item>项目详情</Breadcrumb.Item>
+    </Breadcrumb>
+  );
+}
+`,i={name:"Breadcrumb",source:"import { Breadcrumb } from '@ds/react-arco';",preview:e.jsx(s,{}),code:u,note:"从项目中心返回首页。",skip:["层级路径","自定义分隔符"],groups:[{minWidth:268,interactive:!0,prop:"separator",title:"分隔符",items:[!1,!0].map(m=>[m?"箭头":"斜线",`<Breadcrumb${m?" separator={<IconRight />}":""}><Breadcrumb.Item href="#/" onClick={home}>工作台</Breadcrumb.Item><Breadcrumb.Item href="#/" onClick={projects}>项目中心</Breadcrumb.Item><Breadcrumb.Item>项目详情</Breadcrumb.Item></Breadcrumb>`,e.jsxs(r,{separator:m?e.jsx(d,{}):void 0,children:[["工作台","项目中心"].map(t=>e.jsx(r.Item,{href:"#/",onClick:c=>{c.preventDefault(),a.info("返回"+t)},children:t},t)),e.jsx(r.Item,{children:"项目详情"})]})])}]};export{i as default};

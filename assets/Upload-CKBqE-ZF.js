@@ -1,6 +1,0 @@
-import{j as t,aM as a}from"./Story-BExv71Oe.js";import{U as i}from"./upload-LIVeR_f0.js";import"./index-DQNcKsXQ.js";import"./index-tw96ehRc.js";import"./index-BecTV03w.js";import"./index-CUmw-3yV.js";import"./index-BubWKDFx.js";import"./index-CV3heboA.js";import"./image-preview-group-DqwgRMRi.js";import"./index-C2Uprp_t.js";function o(){return t.jsx("div",{style:{width:"100%",maxWidth:320},children:t.jsx(i,{style:{width:"100%",maxWidth:320},autoUpload:!1,accept:".xlsx",tip:"限选一个本地 .xlsx 文件",limit:1})})}const p=`import { Upload } from '@ds/react-arco';
-
-export default function Example() {
-  return <Upload autoUpload={false} accept=".xlsx" limit={1} tip="限选一个本地 .xlsx 文件" />;
-}
-`,r=[{uid:"alpine",name:"雪山晨光.webp",status:"done",url:a("alpine")},{uid:"coast",name:"碧海礁岸.webp",status:"done",url:a("coast")}],h={name:"Upload",source:"import { Upload } from '@ds/react-arco';",preview:t.jsx(o,{}),code:p,note:"先查看已选文件，不自动发送。",skip:["按钮上传（附件）","图片卡片"],groups:[{interactive:!0,minWidth:292,prop:"listType",title:"文件列表",items:["text","picture-card"].map(e=>[e==="text"?"附件列表":"图片卡片",`<Upload listType="${e}" defaultFileList={files} autoUpload={false} accept="image/*" imagePreview />`,t.jsx("div",{children:t.jsx(i,{style:e==="text"?{width:"100%"}:void 0,listType:e,defaultFileList:r,accept:"image/*",imagePreview:!0,autoUpload:!1})})])}]};export{h as default};

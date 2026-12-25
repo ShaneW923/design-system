@@ -1,0 +1,1 @@
+import{r as s,j as e,B as l,a3 as i}from"./Story-BymA7jlQ.js";function c({initial:a="ready"}){const[r,n]=s.useState(a),[o,t]=s.useState(!1);return e.jsxs(e.Fragment,{children:[e.jsx(l,{onClick:()=>t(!0),children:"查看详情"}),e.jsx(i,{visible:o,state:r,onRetry:()=>n("ready"),record:{id:"1",title:"采购审批",fields:[{label:"申请人",value:"林一"}]},onClose:()=>t(!1)})]})}export{c as default};

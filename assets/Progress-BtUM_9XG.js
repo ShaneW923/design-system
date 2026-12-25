@@ -1,6 +1,0 @@
-import{j as r}from"./Story-BExv71Oe.js";import{P as s}from"./index-DQNcKsXQ.js";import"./index-tw96ehRc.js";function i(){return r.jsx(s,{percent:68,style:{width:"100%",maxWidth:360}})}const n=`import { Progress } from '@ds/react-arco';
-
-export default function Example() {
-  return <Progress percent={68} style={{ width: '100%', maxWidth: 360 }} />;
-}
-`,m={name:"Progress",source:"import { Progress } from '@ds/react-arco';",preview:r.jsx(i,{}),code:n,note:"显示已完成的上传比例。",skip:["线形与状态","环形进度"],groups:[{prop:"type",title:"类型",minWidth:212,items:["line","circle"].map(e=>[e==="line"?"线形":"环形",`<Progress type="${e}" percent={68} />`,r.jsxs("div",{style:{display:"grid",justifyItems:"center",gap:12},children:[r.jsx("span",{children:"订单明细.xlsx"}),r.jsx(s,{type:e,percent:68,style:{maxWidth:240}})]})])},{prop:"status",title:"状态",minWidth:180,items:["normal","error","success"].map((e,t)=>[["正常","异常","成功"][t],`<Progress type="circle" percent={${e==="success"?100:68}} status="${e}" />`,r.jsxs("div",{style:{display:"grid",justifyItems:"center",gap:12},children:[r.jsx(s,{type:"circle",percent:e==="success"?100:68,status:e}),r.jsx("span",{children:["正在上传","上传失败","上传完成"][t]})]})])}]};export{m as default};

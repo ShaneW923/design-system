@@ -8,6 +8,11 @@
 - 用一个组件：这个组件的用法 → 它的规格
 - 不用 React 或本套件：样式变量 → 接入说明
 
+## 安装
+
+- [起步项目](https://shanew923.github.io/design-system/packages/ds-starter.zip): 新项目用，解压后 npm install 即可运行
+- 已有的 React 18 项目：npm install https://shanew923.github.io/design-system/packages/ds-react-arco-0.1.0.tgz https://shanew923.github.io/design-system/packages/ds-business-0.1.0.tgz
+
 ## 必读
 
 - [DESIGN.md](https://shanew923.github.io/design-system/docs/DESIGN.md): 入口，包含硬性规则、场景对照表和交付前自查

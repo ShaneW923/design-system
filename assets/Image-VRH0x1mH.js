@@ -1,6 +1,0 @@
-import{j as t,aM as o}from"./Story-BExv71Oe.js";import{I as e}from"./image-DeAMC9cL.js";import"./index-CUmw-3yV.js";import"./image-preview-group-DqwgRMRi.js";import"./index-C2Uprp_t.js";function i(){return t.jsx(e,{width:"100%",style:{maxWidth:400},src:o("alpine"),alt:"晨光下的雪山与湖面倒影"})}const r=`import { Image } from '@ds/react-arco';
-
-export default function Example() {
-  return <Image width={400} src="/images/cover.jpg" alt="晨光下的雪山与湖面倒影" />;
-}
-`,p={name:"Image",source:"import { Image } from '@ds/react-arco';",preview:t.jsx(i,{}),code:r,note:"点击雪山照片查看大图。",skip:["图片说明"],groups:[{minWidth:244,interactive:!0,prop:"footerPosition",title:"说明位置",items:[["图内",'<Image width="100%" style={{maxWidth:320,margin:"auto"}} footerPosition="inner" title="碧海礁岸" description="海浪拍打着海湾的礁石" src="/images/cover.jpg" />',t.jsx(e,{width:"100%",style:{maxWidth:320,margin:"auto"},footerPosition:"inner",alt:"海浪拍打碧蓝海湾的礁石",title:"碧海礁岸",description:"海浪拍打着海湾的礁石",src:o("coast")})],["图外",'<Image width="100%" style={{maxWidth:320,margin:"auto"}} footerPosition="outer" title="碧海礁岸" description="海浪拍打着海湾的礁石" src="/images/cover.jpg" />',t.jsx(e,{width:"100%",style:{maxWidth:320,margin:"auto"},footerPosition:"outer",alt:"海浪拍打碧蓝海湾的礁石",title:"碧海礁岸",description:"海浪拍打着海湾的礁石",src:o("coast")})]]}]};export{p as default};

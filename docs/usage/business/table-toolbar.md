@@ -45,9 +45,8 @@
 
 ```tsx
 import { useState } from 'react';
-import { Button, Table, Message } from '@ds/react-arco';
+import { Button, Table, Message, type TableDensity } from '@ds/react-arco';
 import { TableToolbar } from '@ds/business';
-import type { TableDensity } from '@ds/spec';
 
 const columns = [
   { title: '项目', dataIndex: 'name' },
