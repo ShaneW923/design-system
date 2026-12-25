@@ -1,0 +1,1 @@
+import{r as m,j as s}from"./Story-BExv71Oe.js";import{U as a}from"./UserMenu-B5ZL0WQk.js";import"./confirm-DFr4QxH6.js";import"./nav-DaFkw2Zu.js";import"./index-DM3rHupX.js";function u({admin:e=!1,simple:t=!1}){const[r,o]=m.useState("light");return s.jsx(a,{name:"林一",department:t?void 0:"产品组",role:e?"管理员":void 0,theme:r,onThemeChange:o})}export{u as default};

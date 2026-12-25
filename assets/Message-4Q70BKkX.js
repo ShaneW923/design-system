@@ -1,0 +1,6 @@
+import{M as c,r,j as s,B as d}from"./Story-BExv71Oe.js";function e({status:t="success"}){const[i,o]=c.useMessage(),n=()=>i[t]?.({content:{success:"已保存",error:"保存失败，请重试",warning:"请先选择项目",info:"正在同步数据"}[t],id:"preview",closable:!0,duration:0}),a=r.useRef(n);return r.useEffect(()=>{a.current()},[]),s.jsxs("div",{style:{position:"relative",contain:"paint",width:"100%",height:236,display:"grid",placeItems:"end center",paddingBottom:24},children:[o,s.jsx(d,{onClick:n,children:"显示提示"})]})}const u=`import { Button, Message } from '@ds/react-arco';
+
+export default function Example() {
+  return <Button onClick={() => Message.success('已保存')}>显示提示</Button>;
+}
+`,p={name:"Message",source:"import { Button, Message } from '@ds/react-arco';",preview:s.jsx(e,{}),code:u,note:"画布中的提示保持显示，实际使用时 3 秒后自动消失。",groups:[{interactive:!0,prop:"type",title:"类型",items:[["成功",'Message.success("已保存");',s.jsx("div",{style:{width:230},children:s.jsx(e,{status:"success"})})],["失败",'Message.error("保存失败，请重试");',s.jsx("div",{style:{width:230},children:s.jsx(e,{status:"error"})})],["警告",'Message.warning("请先选择项目");',s.jsx("div",{style:{width:230},children:s.jsx(e,{status:"warning"})})],["信息",'Message.info("正在同步数据");',s.jsx("div",{style:{width:230},children:s.jsx(e,{status:"info"})})]]}]};export{p as default};

@@ -1,0 +1,14 @@
+import{aS as a,r as o,j as t,B as l}from"./Story-BExv71Oe.js";function n({failed:i=!1}){const[r,s]=a.useNotification(),e=()=>r[i?"error":"success"]?.({title:i?"导出失败":"导出完成",content:i?"连接中断，请重新导出。":"文件已生成，请到下载中心查看。",id:"preview",closable:!0,duration:0,style:{width:"min(340px, calc(100cqw - 32px))"}}),c=o.useRef(e);return o.useEffect(()=>{c.current()},[]),t.jsxs("div",{style:{position:"relative",contain:"paint",containerType:"inline-size",width:"100%",height:236,display:"grid",placeItems:"end center",paddingBottom:24},children:[s,t.jsx(l,{onClick:e,children:"导出"})]})}const u=`import { Button, Notification } from '@ds/react-arco';
+
+export default function Example() {
+  return (
+    <Button
+      onClick={() =>
+        Notification.success({ title: '导出完成', content: '文件已生成，请到下载中心查看。' })
+      }
+    >
+      导出
+    </Button>
+  );
+}
+`,p={name:"Notification",source:"import { Button, Notification } from '@ds/react-arco';",preview:t.jsx(n,{}),code:u,note:"保留后台导出结果，用户看完后手动关闭。",groups:[{minWidth:330,interactive:!0,prop:"type",title:"结果",items:[["成功",'Notification.success({title:"导出完成"});',t.jsx("div",{style:{width:"100%",maxWidth:374,margin:"auto"},children:t.jsx(n,{})})],["失败",'Notification.error({title:"导出失败"});',t.jsx("div",{style:{width:"100%",maxWidth:374,margin:"auto"},children:t.jsx(n,{failed:!0})})]]}]};export{p as default};

@@ -1,0 +1,1 @@
+import{j as r,cl as t}from"./Story-BExv71Oe.js";function a({count:e=0,children:o}){return r.jsx(t,{count:e,maxCount:99,offset:o?[8,-6]:void 0,dotStyle:{background:"linear-gradient(var(--ds-color-fill-selected), var(--ds-color-fill-selected)), var(--ds-color-background-primary)",color:"var(--ds-color-text-selected)",fontSize:12},children:o})}export{a as S};

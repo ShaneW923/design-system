@@ -1,0 +1,1 @@
+import{j as e}from"./Story-BExv71Oe.js";function d({series:s,theme:t}){return e.jsx("div",{className:"ds-chart-legend",children:s.map((r,a)=>e.jsxs("span",{children:[e.jsx("i",{style:{background:t?.palette[a%t.palette.length]},"aria-hidden":"true"}),r]},r))})}export{d as C};
