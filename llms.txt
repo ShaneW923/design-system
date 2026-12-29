@@ -11,7 +11,8 @@
 ## 安装
 
 - [起步项目](https://shanew923.github.io/design-system/packages/ds-starter.zip): 新项目用，解压后 npm install 即可运行
-- 已有的 React 18 项目：npm install https://shanew923.github.io/design-system/packages/ds-react-arco-0.1.0.tgz https://shanew923.github.io/design-system/packages/ds-business-0.1.0.tgz
+- 已有的 React 18 项目：npm install https://shanew923.github.io/design-system/packages/ds-react-arco-0.2.0.tgz https://shanew923.github.io/design-system/packages/ds-business-0.2.0.tgz
+- 检查写好的页面：npx ds-check，逐条指出不符合规范的写法和该换成什么
 
 ## 必读
 

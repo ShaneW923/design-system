@@ -1,0 +1,1 @@
+import{r,j as t,B as n}from"./Story-DT2heVNY.js";import{M as a}from"./ModalForm-RYDo_0aI.js";import"./scrollFormError-DKvwp6M_.js";import"./EditableTable-KNOPa-ms.js";function c(){const[o,e]=r.useState(!1),s=()=>e(!1);return t.jsxs(t.Fragment,{children:[t.jsx(n,{type:"primary",onClick:()=>e(!0),children:"新建客户"}),t.jsx(a,{visible:o,onClose:s})]})}export{c as default};

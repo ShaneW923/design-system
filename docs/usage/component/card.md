@@ -53,7 +53,7 @@ export default function Example() {
         </Space>
         <div>请在 17:00 前完成剩余订单的打包和出库，方便快递员集中揽收。</div>
         {expanded && <div>上海仓待发货 8 笔，杭州仓待发货 4 笔。</div>}
-        <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--ds-space-8)' }}>
           <span>负责人　林宁</span>
           <span>14:30 更新</span>
         </div>
@@ -131,7 +131,7 @@ import { Avatar, Button, Card } from '@ds/react-arco';
   style={{
     display: 'grid',
     gridTemplateColumns: 'repeat(auto-fit, minmax(212px, 1fr))',
-    gap: 16,
+    gap: 'var(--ds-space-16)',
   }}
 >
   <Card title="上海仓">8 笔待发货</Card>
@@ -157,10 +157,10 @@ import { Card, Skeleton } from '@ds/react-arco';
 
 ```tsx
 <Card title="各仓发货进度">
-  <Card.Grid hoverable style={{ width: '50%', padding: 16 }}>
+  <Card.Grid hoverable style={{ width: '50%', padding: 'var(--ds-space-16)' }}>
     上海仓：8 笔待发货
   </Card.Grid>
-  <Card.Grid hoverable style={{ width: '50%', padding: 16 }}>
+  <Card.Grid hoverable style={{ width: '50%', padding: 'var(--ds-space-16)' }}>
     杭州仓：4 笔待发货
   </Card.Grid>
 </Card>

@@ -65,18 +65,18 @@ export default function Example() {
 const splitStyle = {
   height: 256,
   border: '1px solid var(--ds-color-border-medium)',
-  borderRadius: 8,
+  borderRadius: 'var(--ds-radius-8)',
 };
 
 const list = (
-  <div key="list" style={{ padding: 12 }}>
+  <div key="list" style={{ padding: 'var(--ds-space-12)' }}>
     客户列表<p>星河科技</p>
     <p>辰光物流</p>
   </div>
 );
 
 const details = (
-  <div key="detail" style={{ padding: 12 }}>
+  <div key="detail" style={{ padding: 'var(--ds-space-12)' }}>
     客户详情<p>星河科技 · 林宁</p>
   </div>
 );
@@ -93,7 +93,7 @@ const details = (
       style={{ height: '100%' }}
       panes={[
         details,
-        <div key="note" style={{ padding: 12 }}>
+        <div key="note" style={{ padding: 'var(--ds-space-12)' }}>
           备注<p>请于周五回访。</p>
         </div>,
       ]}

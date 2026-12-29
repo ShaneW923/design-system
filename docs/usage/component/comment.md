@@ -187,7 +187,7 @@ function ReplyComment() {
         maxLength={100}
         showWordLimit
       />
-      <Space style={{ marginTop: 8 }}>
+      <Space style={{ marginTop: 'var(--ds-space-8)' }}>
         <Button size="small" onClick={() => setDraft('')}>
           取消
         </Button>

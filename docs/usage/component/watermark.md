@@ -35,7 +35,7 @@ import { Watermark } from '@ds/react-arco';
 export default function Example() {
   return (
     <Watermark content="内部资料" gap={[48, 48]}>
-      <div style={{ padding: 16, minHeight: 220 }}>季度经营报告</div>
+      <div style={{ padding: 'var(--ds-space-16)', minHeight: 220 }}>季度经营报告</div>
     </Watermark>
   );
 }
@@ -64,7 +64,7 @@ export default function Example() {
   gap={[48, 48]}
   fontStyle={{ color: 'rgba(134, 144, 156, 0.35)' }}
 >
-  <div style={{ minHeight: 260, padding: 20 }}>
+  <div style={{ minHeight: 260, padding: 'var(--ds-space-20)' }}>
     <h3>季度经营报告</h3>
     <p>本季度完成 128 笔订单，新增客户 24 家。</p>
     <p>其中上海仓完成 76 笔，杭州仓完成 52 笔。</p>

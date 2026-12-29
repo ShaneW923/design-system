@@ -41,8 +41,8 @@ export default function Example() {
       popup={() => (
         <div
           style={{
-            padding: '8px 12px',
-            borderRadius: 8,
+            padding: 'var(--ds-space-8) var(--ds-space-12)',
+            borderRadius: 'var(--ds-radius-8)',
             background: 'var(--ds-color-background-elevated)',
             boxShadow: 'var(--ds-shadow-2)',
           }}
@@ -78,10 +78,10 @@ function summary() {
   return (
     <div
       style={{
-        padding: 16,
+        padding: 'var(--ds-space-16)',
         background: 'var(--ds-color-background-elevated)',
         boxShadow: 'var(--ds-shadow-2)',
-        borderRadius: 8,
+        borderRadius: 'var(--ds-radius-8)',
       }}
     >
       本月新增 12 个项目
@@ -101,10 +101,10 @@ function summary() {
   return (
     <div
       style={{
-        padding: 16,
+        padding: 'var(--ds-space-16)',
         background: 'var(--ds-color-background-elevated)',
         boxShadow: 'var(--ds-shadow-2)',
-        borderRadius: 8,
+        borderRadius: 'var(--ds-radius-8)',
       }}
     >
       本月新增 12 个项目

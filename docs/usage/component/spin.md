@@ -36,7 +36,7 @@ import { Spin } from '@ds/react-arco';
 export default function Example() {
   return (
     <Spin block style={{ width: '100%', maxWidth: 440 }} loading tip="正在更新" delay={300}>
-      <div style={{ height: 160, padding: 16 }}>
+      <div style={{ height: 160, padding: 'var(--ds-space-16)' }}>
         <strong>本月订单</strong>
         <p>已发货 124 笔</p>
         <p>待发货 12 笔</p>

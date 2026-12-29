@@ -421,7 +421,7 @@
 ### 字体
 
 - **弹窗、抽屉标题改用 title-xsmall；页头标题对齐 title-large（v9）**：弹窗、抽屉标题改为 title-xsmall（16 / 24），并左对齐；页头组件标题改为 title-large（24 / 32）；title-small 改作详情页信息分组标题。弹窗标题跟随 Arco、antd、TDesign 的 16（Semi 为 14），18 在弹窗里偏大；页面标题全站只用一种大小，与列表页模板一致。
-- **字重规则：标题 600，非标题强调 500；新增数字字体栈（v8）**：标题类（对话框、抽屉、卡片、提示条、Typography 标题等）与正文加粗用 600；标签、选中项、表头等非标题强调保留 500；display-* 改为 500，并改用数字字体栈（-apple-system → Segoe UI Variable Display → 原字体栈）。按你在组件规格讨论中的决定：标题在 Windows 上也要看得出来；其余强调优先照顾 Mac 的观感，表头不宜太重（紧凑表格尤其如此）。数字在 Windows 上原本由微软雅黑显示、没有 500，数字字体栈让 Mac 与 Windows 11 都显示真正的 500（Windows 10 退回 400，需实机确认）。
+- **字重规则：标题 600，非标题强调 500；新增数字字体栈（v8）**：标题类（对话框、抽屉、卡片、提示条、Typography 标题等）与正文加粗用 600；标签、选中项、表头等非标题强调保留 500；display-* 改为 500，并改用数字字体栈（-apple-system → Segoe UI Variable Display → 原字体栈）。标题在 Windows 上也要看得出来；其余强调优先照顾 Mac 的观感，表头不宜太重（紧凑表格尤其如此）。数字在 Windows 上原本由微软雅黑显示、没有 500，数字字体栈让 Mac 与 Windows 11 都显示真正的 500（Windows 10 退回 400，需实机确认）。
 - **规范里的 500 全部改为 600（v7）**：都改为 600；规范的文本角色与修饰只用 400 和 600。Windows 的微软雅黑没有 500，500 会显示成常规体，标签和加粗都看不出来；600 在 Windows 上显示为雅黑 Bold，在 Mac 上是苹方 Semibold。
 - **标题与展示字重改回 600（v6）**：title-* 与 display-* 改回 600（semibold）；正文 400、label-small 与 .ds-text-strong 仍为 500。浏览器找不到某个字重时，按 CSS 字体规范：要 500 先往下找 400，要 600 往上找 700。Windows 的微软雅黑只有 Light / Regular / Bold，没有 500 和 600，所以 500 的标题在 Windows 上会显示成常规体，和正文一样粗；600 会显示成 Bold。Mac 的苹方有 Medium 和 Semibold，两种都正常。
 - **代码单独成组：两个大小 + 行内修饰（v5）**：code-medium 14 / 22（代码块，默认）、code-small 12 / 20（日志、表格 ID、密集代码块）；行内代码用修饰类 .ds-text-mono，只换等宽字体，字号跟随所在文本。参照 IBM Carbon 的 code-01（12）/ code-02（14）两个大小，以及 GitHub Primer 把行内代码和代码块分开处理（行内代码字号跟随上下文）。code-small 行高按「字号 + 7 取偶」为 20。

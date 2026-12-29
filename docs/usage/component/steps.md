@@ -79,7 +79,7 @@ function StepForm() {
         <Steps.Step title="上传材料" description="营业执照" />
         <Steps.Step title="提交审核" />
       </Steps>
-      <Space style={{ marginTop: 16 }}>
+      <Space style={{ marginTop: 'var(--ds-space-16)' }}>
         <Button size="small" disabled={cur <= 1} onClick={() => setCur((c) => c - 1)}>
           上一步
         </Button>

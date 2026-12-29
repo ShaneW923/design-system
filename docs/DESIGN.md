@@ -78,7 +78,7 @@ npm install && npm run dev
 **已有的 React 18 项目**：两个包一起安装。
 
 ```bash
-npm install https://shanew923.github.io/design-system/packages/ds-react-arco-0.1.0.tgz https://shanew923.github.io/design-system/packages/ds-business-0.1.0.tgz
+npm install https://shanew923.github.io/design-system/packages/ds-react-arco-0.2.0.tgz https://shanew923.github.io/design-system/packages/ds-business-0.2.0.tgz
 ```
 
 在入口文件引入样式，并用 `ThemeProvider` 包住整个应用。`mode` 传 `light` 或 `dark`。
@@ -93,6 +93,14 @@ import { IconPlus } from '@ds/react-arco/icon';
 组件样式已经按规范调好，直接用组件库原来的 API。
 
 **业务区块**从 `@ds/business` 导入，例如 `import { PageContainer, TableToolbar } from '@ds/business'`。名称以 Page 结尾的是整页示例，字段和数据是固定的，用来参考结构，不直接放进业务项目。
+
+**检查写好的页面**：在项目里运行，默认检查 `src`。
+
+```bash
+npx ds-check
+```
+
+它会找出写死的颜色、字号、间距、圆角和阴影，不存在的变量，绕开套件的写法，以及同一处的多个主要按钮，逐条给出位置和该换成什么。「必改」要全部改掉，「建议」由你判断。规范没写到、确实要例外时，在上一行写 `// DESIGN: 规范未覆盖，参照 xxx`，那一处就不再报。
 
 **查组件怎么用、有哪些属性**
 
@@ -112,7 +120,7 @@ import { IconPlus } from '@ds/react-arco/icon';
 
 ## 交付前自查
 
-- [ ] 页面里没有写死的色值、字号、px 间距（搜 `#`、`px`、`rgb` 检查）
+- [ ] 运行 `npx ds-check`，「必改」为 0，「建议」逐条看过（没装安装包时，搜 `#`、`px`、`rgb` 检查写死的数值）
 - [ ] 控件尺寸一致，同一行没有混用档位
 - [ ] 每个区域最多一个主要按钮
 - [ ] 危险操作有二次确认（见 foundations/behaviors）

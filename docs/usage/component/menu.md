@@ -70,9 +70,9 @@ import { IconHome, IconSettings, IconUser } from '@ds/react-arco/icon';
 function SideMenu() {
   const [collapsed, setCollapsed] = useState(false);
   return (
-    <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start' }}>
+    <div style={{ display: 'flex', gap: 'var(--ds-space-24)', alignItems: 'flex-start' }}>
       <div>
-        <Button size="mini" onClick={() => setCollapsed((c) => !c)} style={{ marginBottom: 8 }}>
+        <Button size="mini" onClick={() => setCollapsed((c) => !c)} style={{ marginBottom: 'var(--ds-space-8)' }}>
           {collapsed ? '展开' : '收起'}
         </Button>
         <Menu
