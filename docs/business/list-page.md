@@ -1,7 +1,7 @@
 # 查询列表（列表页）
 
 > 状态：🟢 已完成（说明 + 可运行模板）
-> 模板：`ListPage`，从 `@ds/business` 导出
+> 模板：`ListTemplate`，从 `@ds/business` 导出；`ListPage` 是用它接上客户数据的示例
 > 效果：[查询列表](https://shanew923.github.io/design-system/#/pattern/list-page)（含从没有过数据、加载失败）
 
 ## 什么时候用
@@ -71,13 +71,21 @@
 
 ## 接入时要改的
 
-1. 示例数据换成业务接口：保留查询字段（状态、关键词、筛选条件、page、pageSize），返回 `{ list, total }`。
-2. `columns`、筛选条件、文案里的「客户」。
-3. 「新建」「编辑」已接到弹窗表单（`ModalForm`），点名称打开抽屉详情（`DetailDrawer`）；字段多时把「新建」换成跳转表单页。
+用 `ListTemplate`，只传业务内容，上面的逻辑和状态由模板负责。完整写法和全部属性见[查询列表](https://shanew923.github.io/design-system/docs/usage/pattern/list-page.md#直接用模板)。
+
+| 传入 | 说明 |
+| --- | --- |
+| `title`、`objectName`、`unit` | 页面标题、对象名称、量词。新建按钮、空状态和删除确认的文字由它们生成 |
+| `columns` | 列。状态、人员、金额、数字用 `kind`，其他内容用 `render` |
+| `statuses`、`searchLabel`、`filters` | 状态标签页、搜索框、筛选条件。不常用的条件设 `more` 收起 |
+| `request` | 收到页码、条件和排序，返回 `{ list, total }`。抛出错误时显示「加载失败」 |
+| `renderForm` 或 `onCreate`、`onEdit` | 字段少用弹窗或抽屉；字段多时用后两个跳转表单页 |
+| `renderDetail` | 点名称打开的详情抽屉 |
+| `onDelete`、`onExport` | 删除和导出。不传就不显示对应按钮，没有权限时也这样处理 |
 
 ## 独立区块与选用
 
-🟢 页面容器、表格工具栏、负责人已独立导出：PageContainer、TableToolbar、Person；本页的组合筛选栏仍留在页面内。
+🟢 页面容器、表格工具栏、负责人已独立导出：PageContainer、TableToolbar、Person；组合筛选栏由 `ListTemplate` 提供，不单独导出。
 ✅ 两种列表样式按场景选，不设唯一默认：
 
 | 场景 | 用 | 原因 |

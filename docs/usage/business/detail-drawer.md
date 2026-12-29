@@ -86,8 +86,9 @@ export default function Example({
 | `onClose`（必填） | `() => void` | - | 请求关闭时执行 |
 | `onPrev` | `() => void` | - | 切换到上一条记录 |
 | `onNext` | `() => void` | - | 切换到下一条记录 |
-| `onEdit` | `(c: Customer) => void` | - | 开始编辑时执行 |
-| `onDelete` | `(c: Customer) => void` | - | 请求删除时执行 |
+| `onEdit` | `() => void` | - | 点「编辑」时执行；不传就不显示这个按钮 |
+| `onDelete` | `() => void` | - | 点「删除」时执行，二次确认由调用方负责；不传就不显示这个按钮 |
+| `discussion` | `boolean` | `true` | 显示动态和评论。评论目前只存在页面里，接入评论接口前先关闭 |
 | `layout` | `single \| split \| aside` | `single` | 内容区域的排布方式 |
 | `actions` | `DetailAction[]` | - | 可执行的操作 |
 | `state` | `error \| loading \| ready \| empty` | `ready` | 当前加载或展示状态 |

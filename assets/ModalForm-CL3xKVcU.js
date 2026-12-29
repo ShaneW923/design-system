@@ -1,0 +1,1 @@
+import{r as n,j as e,B as r,V as a}from"./Story-qSltfjsK.js";function p(){const[t,s]=n.useState(!1),o=()=>s(!1);return e.jsxs(e.Fragment,{children:[e.jsx(r,{type:"primary",onClick:()=>s(!0),children:"新建客户"}),e.jsx(a,{visible:t,onClose:o})]})}export{p as default};

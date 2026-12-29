@@ -78,7 +78,7 @@ npm install && npm run dev
 **已有的 React 18 项目**：两个包一起安装。
 
 ```bash
-npm install https://shanew923.github.io/design-system/packages/ds-react-arco-0.2.0.tgz https://shanew923.github.io/design-system/packages/ds-business-0.2.0.tgz
+npm install https://shanew923.github.io/design-system/packages/ds-react-arco-0.3.0.tgz https://shanew923.github.io/design-system/packages/ds-business-0.3.0.tgz
 ```
 
 在入口文件引入样式，并用 `ThemeProvider` 包住整个应用。`mode` 传 `light` 或 `dark`。
@@ -93,6 +93,8 @@ import { IconPlus } from '@ds/react-arco/icon';
 组件样式已经按规范调好，直接用组件库原来的 API。
 
 **业务区块**从 `@ds/business` 导入，例如 `import { PageContainer, TableToolbar } from '@ds/business'`。名称以 Page 结尾的是整页示例，字段和数据是固定的，用来参考结构，不直接放进业务项目。
+
+**查询列表有现成模板** `ListTemplate`：传入标题、列、筛选条件和接口即可，查询、翻页、勾选、删除确认、加载、空、出错和地址同步都已做好，不重写。写法和属性见[查询列表](https://shanew923.github.io/design-system/docs/usage/pattern/list-page.md#直接用模板)。
 
 **检查写好的页面**：在项目里运行，默认检查 `src`。
 
