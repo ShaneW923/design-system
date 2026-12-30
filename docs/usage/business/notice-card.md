@@ -78,6 +78,8 @@ export default function Example({ failed = false }) {
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `items`（必填） | `NoticeItem[]` | - | 按显示顺序传入的条目 |
+| `types` | `string[]` | `['公告', '通知', '文档']` | 分类标签，「全部」始终在最前 |
+| `title` | `string` | `公告与知识` | 标题内容 |
 | `onRead`（必填） | `(id: string) => void` | - | 标记指定消息为已读 |
 | `state` | `error \| loading \| ready \| empty` | - | 当前加载或展示状态 |
 | `onRetry` | `() => void` | - | 点击重试时重新获取数据 |

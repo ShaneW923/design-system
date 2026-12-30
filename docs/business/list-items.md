@@ -1,6 +1,6 @@
 # 列表：列表项、组合列表与文章列表
 
-> 规则 ✅ 已定（2026-12-09）。从 `@ds/business` 导出。效果：[组合列表](https://shanew923.github.io/design-system/#/pattern/contracts) · [文章列表](https://shanew923.github.io/design-system/#/pattern/articles)。
+> 规则 ✅ 已定（2026-12-09）。区块从 `@ds/business` 导出，整页见案例代码：[组合列表](https://shanew923.github.io/design-system/docs/examples/contracts.md)、[文章列表](https://shanew923.github.io/design-system/docs/examples/articles.md)。效果：[组合列表](https://shanew923.github.io/design-system/#/pattern/contracts) · [文章列表](https://shanew923.github.io/design-system/#/pattern/articles)。
 
 ## 场景选择
 

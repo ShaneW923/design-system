@@ -20,4 +20,4 @@
 ✅ 展开全部、收起全部与逐行展开可切换；时间排序使用套件排序，减少额外交互。
 
 ## 代码
-效果：[树形表格](https://shanew923.github.io/design-system/#/pattern/tree-table)。从 `@ds/business` 导出。
+效果：[树形表格](https://shanew923.github.io/design-system/#/pattern/tree-table)。区块从 `@ds/business` 导出，整页见[案例代码](https://shanew923.github.io/design-system/docs/examples/tree-table.md)。

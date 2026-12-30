@@ -60,6 +60,7 @@ export default function Example({ count = 0 }) {
   );
   return (
     <ScheduleCard
+      currentUser="林宁"
       today={new Date(2026, 11, 24)}
       items={items}
       onAdd={(item) => setItems([...items, item])}
@@ -77,5 +78,7 @@ export default function Example({ count = 0 }) {
 | `items`（必填） | `ScheduleItem[]` | - | 按显示顺序传入的条目 |
 | `onAdd`（必填） | `(item: ScheduleItem) => void` | - | 点击添加时执行 |
 | `today` | `Date` | `new Date()` | 日程使用的基准日期 |
+| `types` | `string[]` | `['会议', '评审', '协作']` | 日程类型，按顺序对应色条颜色 |
+| `currentUser` | `string` | - | 当前用户姓名，新建的日程以本人为参与人 |
 | `className` | `string` | - | 根节点附加类名 |
 | `style` | `CSSProperties` | - | 根节点样式 |

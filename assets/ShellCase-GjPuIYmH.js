@@ -1,0 +1,1 @@
+import{o as r,j as t}from"./Story-0KeztqQK.js";import{S as a}from"./ShellThemeBridge-I47I9Sn5.js";function i({children:s}){const[e,o]=r();return t.jsx(a,{globals:e,update:o,children:s})}export{i as S};

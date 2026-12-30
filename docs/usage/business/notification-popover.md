@@ -80,6 +80,7 @@ export default function Example({
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `items`（必填） | `NotificationItem[]` | - | 按显示顺序传入的条目 |
+| `types` | `string[]` | `['通知', '待办', '公告']` | 分类标签，与每条的 type 对应 |
 | `onRead`（必填） | `(id: string) => void` | - | 标记指定消息为已读 |
 | `onReadAll`（必填） | `() => void` | - | 将全部通知标为已读 |
 | `onViewAll` | `() => void` | - | 打开消息列表 |

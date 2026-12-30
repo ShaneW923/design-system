@@ -45,21 +45,48 @@
 ```tsx
 import { ModalForm } from '@ds/business';
 import { useState } from 'react';
-import { Button } from '@ds/react-arco';
+import { Button, Form, Input, Select } from '@ds/react-arco';
+
+interface Customer {
+  name: string;
+  owner?: string;
+}
+
+// 换成你的接口：失败时抛出错误，弹窗会保留已填内容
+async function save(values: Customer) {
+  await new Promise((resolve) => setTimeout(resolve, 600));
+  console.log(values);
+}
 
 export default function Example() {
   const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
 
   return (
     <>
       <Button type="primary" onClick={() => setOpen(true)}>
         新建客户
       </Button>
-      <ModalForm
+      <ModalForm<Customer>
+        title="新建客户"
         visible={open}
-        onClose={close}
-      />
+        onClose={() => setOpen(false)}
+        onSubmit={save}
+      >
+        <Form.Item
+          label="客户名称"
+          field="name"
+          rules={[{ required: true, message: '请输入客户名称' }]}
+        >
+          <Input placeholder="请输入客户名称" />
+        </Form.Item>
+        <Form.Item label="负责人" field="owner">
+          <Select
+            placeholder="请选择负责人"
+            options={['林一', '陈二']}
+            allowClear
+          />
+        </Form.Item>
+      </ModalForm>
     </>
   );
 }
@@ -72,17 +99,17 @@ export default function Example() {
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `visible`（必填） | `boolean` | - | 是否打开 |
-| `initial` | `Partial<Customer> & Partial<ContractValues>` | - | 传入即为编辑 |
-| `onClose`（必填） | `() => void` | - | 请求关闭时执行 |
-| `onSaved` | `(values?: Record<string, unknown>) => void` | - | 保存成功后接收表单结果 |
-| `settings` | `role \| phone \| password \| invite \| member \| transfer` | - | 启用对应的设置表单 |
-| `settingsRoles` | `string[]` | - | 可选的团队角色 |
-| `settingsInitial` | `Record<string, unknown>` | - | 设置表单的回填值 |
-| `task` | `boolean` | - | 使用任务表单 |
-| `project` | `boolean` | - | 使用项目表单 |
-| `contract` | `boolean` | - | 使用合同表单 |
-| `article` | `boolean` | - | 使用公告表单 |
+| `title`（必填） | `string` | - | 标题，写具体动作，如「新建{对象}」 |
+| `children`（必填） | `ReactNode \| ((form: FormInstance) => ReactNode)` | - | 表单字段，用 Form.Item 写；需要读写其他字段时传函数，参数是表单实例 |
+| `initial` | `Partial<T>` | - | 打开时回填的值，带 id 时按编辑处理 |
+| `editing` | `boolean` | `initial 带 id 时为 true` | 是否为编辑。编辑时没有改动不能保存 |
+| `onClose`（必填） | `() => void` | - | 请求关闭时执行；有未保存的修改时会先确认 |
+| `onSubmit` | `(values: T, form: FormInstance) => void \| Promise<unknown>` | - | 校验通过后提交。返回 Promise 时按钮显示加载，失败时保留弹窗和已填内容 |
+| `onSaved` | `(values: T) => void` | - | 提交成功后执行，如刷新列表 |
+| `submitText` | `string` | `保存` | 提交按钮的文字 |
+| `successText` | `string` | `已创建，编辑时为已保存` | 提交成功的提示 |
+| `errorText` | `string` | `创建失败，请稍后重试` | 提交失败的提示 |
 | `drawer` | `boolean` | - | 抽屉形式（字段较多、或需要一边看列表一边填） |
-| `wide` | `boolean` | - | 使用带表格的宽抽屉布局 |
+| `wide` | `boolean` | - | 抽屉加宽到 720，用于含表格的表单 |
+| `className` | `string` | - | 根节点附加类名 |
 | `style` | `CSSProperties` | - | 根节点样式 |
-| `confirmIcon` | `ReactNode` | - | 放弃修改确认框的图标 |

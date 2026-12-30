@@ -107,16 +107,16 @@
 - 接 react-router 时把 `useLocation().pathname` 作为 activeKey，把 `useNavigate()` 返回的 navigate 接到 onNavigate，因为框架不需要再持有一份路由状态。
 - 菜单 key 与页面 pathname 对齐，权限过滤写入 hidden；直接访问还需由宿主鉴权，因为菜单隐藏不能替代权限控制。
 - 离开表单的检查放在 onNavigate 前，允许后再调用 navigate，返回 false 可保留抽屉导航，因为取消离开时不能先切页面。
-- FormPage 可传 onDirtyChange 和 embedded；有独立滚动的审批 / 表单页给 AppShell contained，因为吸底操作栏应贴内容区。
+- 表单页放进框架时，把有无修改告诉框架，切换菜单前才能先确认，写法见[全部案例](https://shanew923.github.io/design-system/packages/ds-examples.zip)里的 shell/AppShellDemo.tsx；有独立滚动的审批 / 表单页给 AppShell contained，因为吸底操作栏应贴内容区。
 - 个人菜单的 onThemeChange 接宿主 ThemeProvider，system 用 matchMedia 监听，因为图表也需要得到解析后的亮暗主题。
-- AppShellDemo 的 hash 控制器仅用于演示，可被自己的路由替换；不把演示权限、登录或消息状态当成真实接口。
+- 网站演示里的 hash 导航仅用于演示，可被自己的路由替换；不把演示权限、登录或消息状态当成真实接口。
 
 
 ## 数据概览与顺序色接入
 
 ✅ 数据概览接入方案与顺序色已定（2026-12-10）。
 
-- 复用 DashboardFilter 的 value / onChange，把 range / from / to / department / project / compare / filters 转为接口条件，因为图表和导出应查询同一范围。
+- 复用 DashboardFilter 的 value / onChange，用 dimensions 传入可筛选的维度，把 range / from / to / conditions / compare / filters 转为接口条件，因为图表和导出应查询同一范围。
 - charts/theme.ts 读取 chart.sequential-1～6，亮浅到深、暗深到亮；热力图通过同一数值域映射，因为分类色没有大小顺序。
 - FunnelChart 是按流程顺序的横向条，GaugeChart 以两个扇区构成半圆进度，HeatmapChart 使用热力图序列，BarChart 可堆叠或百分比；均沿用 ChartRenderer 懒加载，因为不应给非图表首屏引入 VChart。
 - onCategorySelect 同时接图形点击与查看数据行按钮，宿主更新 filters；标签移除同样更新受控值，因为交互需要可追溯。
@@ -131,4 +131,4 @@
 - 受控路由传activeKey / onNavigate / onDirtyChange，离开保护复用useHashNavigation；外层路由需接收dirty，不能在业务页外绕过确认。
 - permissions由宿主传能力值，无权限展示遵循behaviors；前端隐藏 / 禁用不替代后端鉴权。
 - 偏好和个人菜单传同一themePreference / onThemeChange；单独使用时由宿主更新ThemeProvider。
-- 本地SettingsSession仅保留本次演示已保存值，刷新恢复；真实业务替换保存回调、查询和鉴权。ModalForm设置变体不保存密码或原始手机号，不实际发送验证码 / 邀请。
+- 本地SettingsSession仅保留本次演示已保存值，刷新恢复；真实业务替换保存回调、查询和鉴权。账号表单不保存密码或原始手机号，不实际发送验证码 / 邀请。

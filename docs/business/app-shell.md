@@ -84,7 +84,7 @@
 
 ## 代码与展示
 
-- 区块与 AppShellDemo 从 `@ds/business` 导出。
+- 区块从 `@ds/business` 导出。网站上的整套演示在[全部案例](https://shanew923.github.io/design-system/packages/ds-examples.zip)的 shell/AppShellDemo.tsx。
 - 效果：[整体外壳](https://shanew923.github.io/design-system/#/business/app-shell) · [顶栏](https://shanew923.github.io/design-system/#/business/top-bar) · [侧边导航](https://shanew923.github.io/design-system/#/business/side-nav) · [结果页](https://shanew923.github.io/design-system/#/pattern/result-page)。
 - 演示里的语言只切换当前选项，退出 / 重新登录为本地状态；真实路由、账号、权限与消息接口由宿主接入。
 - 接入说明见 [适配你的组件库](../adapt-your-library.md)。

@@ -116,6 +116,7 @@ export default function Example() {
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `items`（必填） | `TodoItem[]` | - | 按显示顺序传入的条目 |
+| `scopes` | `{ key: string; label: string }[]` | `待办 todo、待我审批 approval、我发起的 created` | 分类标签，第一个默认选中 |
 | `onChange`（必填） | `(items: TodoItem[]) => void` | - | 内容变化时回传新值 |
 | `onOpen`（必填） | `(item: TodoItem) => void` | - | 打开待办详情 |
 | `onMore` | `() => void` | - | 打开更多操作 |

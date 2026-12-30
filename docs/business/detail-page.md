@@ -1,7 +1,7 @@
 # 详情查看：区块、抽屉与整页
 
 > 规则 ✅ 已定（2026-12-09）。
-> 从 `@ds/business` 导出。效果：[详情页](https://shanew923.github.io/design-system/#/pattern/details) · [审批详情](https://shanew923.github.io/design-system/#/pattern/approval) · [详情抽屉](https://shanew923.github.io/design-system/#/business/detail-drawer)。
+> 区块从 `@ds/business` 导出，整页见案例代码：[详情页](https://shanew923.github.io/design-system/docs/examples/details.md)、[审批详情](https://shanew923.github.io/design-system/docs/examples/approval.md)。效果：[详情页](https://shanew923.github.io/design-system/#/pattern/details) · [审批详情](https://shanew923.github.io/design-system/#/pattern/approval) · [详情抽屉](https://shanew923.github.io/design-system/#/business/detail-drawer)。
 
 ## 场景选择 ✅
 
@@ -35,6 +35,7 @@
 | DetailHeader | 标题、状态、编号、前后导航、额外操作；可加关键信息和箭头阶段条 | 把识别、判断和操作集中在头部 |
 | ActionBar | 最多直出 3 个操作，其余收进更多；主要操作保留在最右 | 防止操作区过长，主要动作不被隐藏 |
 | InfoSection | 复用 FormSection 标题容器；一级竖条、二级无竖条；可键盘折叠 | 展示信息层级并允许收起次要内容 |
+| InfoSections | 多组信息连排，每组可折叠，组内可接明细表格 | 详情页与抽屉用同一种分组 |
 | InfoGrid | Descriptions，1～4 列；标签左 / 上；可带边框、跨列；空值短横线 | 保持信息对齐，长内容换行完整阅读 |
 | ActivityLog | 时间倒序输入；按日期分组；全部 / 评论 / 变更；支持查看全部 | 同时满足快速扫描与追溯 |
 | ApprovalFlow | 头像、姓名、状态、时间、意见与抄送；当前节点强调 | 显示处理进度和下一位处理人 |
@@ -79,10 +80,9 @@
 
 ## 接入与示例边界
 
-- `DetailDrawer` 保留 customer、record 和已有回调入口，默认单栏；列表、卡片和看板可继续打开。
-- 通用 record 只展示传入字段和活动，项目示例内容通过 kind=project 显式选择，不混入其他业务记录。
+- `DetailDrawer` 的内容全部由 record 传入：fields 是第一组信息，sections 是其他分组，asideSections 是三栏时右侧的附加信息，另有 activities 和 stages；默认单栏。
 - 旧列表的 onDelete 已负责确认，抽屉默认动作不重复确认；新增 actions 的 danger 动作由 ActionBar 确认。
 - 抽屉与审批页按记录保留评论草稿和已发布内容，切换记录后可继续；刷新恢复示例。
-- 项目编辑复用 ModalForm 的 project 变体；项目名、负责人保存后更新头部与信息。
+- 项目编辑用 ModalForm 传入项目字段；项目名、负责人保存后更新头部与信息。
 - 示例使用本地 React 状态；编辑、推进、评论与审批在当前页面内生效，刷新恢复示例数据。
 - 模板没有接入业务权限、后端保存、通知、真实附件服务或路由系统，下载入口会说明示例边界。

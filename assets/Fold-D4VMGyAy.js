@@ -1,0 +1,1 @@
+import{r as l,j as s}from"./Story-0KeztqQK.js";function d({title:e,note:r,children:t}){const[n,o]=l.useState(!1);return s.jsxs("details",{className:"site-card bs-fold",onToggle:a=>o(a.currentTarget.open),children:[s.jsxs("summary",{children:[s.jsx("strong",{children:e}),s.jsx("span",{children:r})]}),n&&s.jsx("div",{className:"bs-fold-body",children:t})]})}export{d as Fold};

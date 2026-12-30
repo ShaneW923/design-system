@@ -1,0 +1,1 @@
+import{j as o}from"./Story-0KeztqQK.js";import{B as e}from"./index-CCsKSGAq.js";function i({status:s="processing",text:t,className:r,style:n}){return o.jsx("span",{className:r,style:n,children:o.jsx(e,{status:s,text:t})})}export{i as S};

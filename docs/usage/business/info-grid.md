@@ -89,3 +89,13 @@ export default function Example({
 | `children`（必填） | `ReactNode` | - | 主体内容 |
 | `className` | `string` | - | 根节点附加类名 |
 | `style` | `CSSProperties` | - | 根节点样式 |
+
+### InfoSections
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `sections`（必填） | `DetailSection[]` | - | 按显示顺序传入的信息分组 |
+| `columns` | `1 \| 2 \| 3` | `3` | 内容分列方式 |
+| `labelPosition` | `left \| top` | `top` | 字段标签的位置 |
+| `className` | `string` | - | 根节点附加类名 |
+| `style` | `CSSProperties` | - | 根节点样式 |

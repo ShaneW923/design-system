@@ -21,4 +21,4 @@
 ✅ 星标切换、列显隐、密度及排序在本页生效；新建、导出与批量处理为本地演示，接入产品时替换接口。
 
 ## 代码
-效果：[基础表格](https://shanew923.github.io/design-system/#/pattern/basic-table)。从 `@ds/business` 导出。
+效果：[基础表格](https://shanew923.github.io/design-system/#/pattern/basic-table)。区块从 `@ds/business` 导出，整页见[案例代码](https://shanew923.github.io/design-system/docs/examples/basic-table.md)。

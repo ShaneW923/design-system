@@ -1,0 +1,21 @@
+import{j as t}from"./Story-0KeztqQK.js";import{O as i}from"./OpenExample-Dg3uUkxz.js";import{ScenePage as o}from"./ScenePage-OSU9KGrB.js";import{S as r}from"./SettingsExamples-BzDq61WL.js";import m from"./SettingsLayout-Ctclu9Lz.js";import"./Stage-CDRhNugd.js";import"./props-BjgCgTxl.js";import"./Article-CIubhS2l.js";import"./DocSite-DVMOpB3F.js";import"./document-D87Poor3.js";import"./Copy-5lj3hepG.js";/* empty css               */import"./Probe-COY9AnFl.js";import"./DocPage-DJNgJnzv.js";import"./follow-CnpPpc0A.js";import"./button-DpUISKbH.js";import"./Fold-D4VMGyAy.js";import"./Guide-Duz-LDQy.js";/* empty css               */import"./Properties-BoZXd1sJ.js";import"./SettingsLayout-CK_gDFPW.js";import"./confirm-BBOQE3fL.js";import"./modal-230hj-fW.js";import"./Combination-BKglUx6I.js";import"./useOverflowHidden-DZWNeFmJ.js";import"./AppShell-n4OcFrrP.js";import"./ShellBadge-DXzdDPhD.js";import"./index-CCsKSGAq.js";import"./OverflowTip-E1boOJAE.js";import"./nav-DaFkw2Zu.js";import"./index-NBUwBGqp.js";import"./TopBar-Rkkrg7tx.js";import"./GlobalSearch-CZSMuQWD.js";import"./index-jb_vTbXB.js";import"./index-DAg5fBB5.js";import"./index-CCe2diJm.js";import"./index-Ch7ETiQG.js";import"./index-Br80g08Q.js";import"./SystemSettingsPage-rPypcvsl.js";import"./shell-CdoqLhqD.js";import"./ModalForm-D2tg2wKJ.js";import"./index-CC0Nj8Ey.js";import"./isEqualWith-Do_JQrVS.js";import"./index-harkFgqA.js";import"./row-zexRycOa.js";import"./DetailDrawer-B7iWr0zi.js";import"./IconAction-DaeDoSEz.js";import"./ActionBar-B7vWSet1.js";import"./index-CJ2pMJS1.js";import"./index-BWSxdH3f.js";import"./index-Bup1azeT.js";import"./QuickViews-B0J4MiZm.js";import"./tabs-DRuN4_Ot.js";import"./index-iUZr0R9i.js";import"./Person-CdNs1e9P.js";import"./timeline-BsY5LpOX.js";import"./InfoGrid-BNagkzy9.js";import"./EmptyValue-B5uukTwd.js";import"./index-CuMZxxsQ.js";import"./index-BigMI-x9.js";import"./index-CK35PzkS.js";import"./index-C_DzScwV.js";import"./ListTemplate-BK2bPbmm.js";import"./PageContainer-DVdW0D3i.js";import"./index-D70stGDM.js";import"./time-picker-DF3V4kIp.js";import"./pad-Ce9AuOHC.js";import"./index-CPlSl-UA.js";import"./index-DazcWdWK.js";import"./index-CkL-HP5y.js";import"./index-DeQGuVZJ.js";import"./index-6EioWVG1.js";import"./index-edF17HQ5.js";import"./index-DMRlLcfl.js";import"./QuickFilterBar-CAB6R3_v.js";import"./TableCard-C7HWHODC.js";import"./index-CzhI0Dw3.js";import"./StatusDot-CJ-mmpLF.js";import"./ResultPage-CpeY8fYZ.js";import"./index-BvmbQrdF.js";import"./index-DZ1eyC1d.js";import"./index-CqKo2f5b.js";import"./index-DyrQ0oAT.js";import"./upload-CFUI_w2r.js";import"./index-BO_aXZLz.js";import"./index-CwZfDL_t.js";import"./index-DeuNfvtc.js";import"./index-DYuVZQo_.js";import"./image-preview-group-CIYMYcQ0.js";import"./index-BmIP9qj2.js";import"./useFormActions-CXkCtENI.js";import"./StickyFooter-D8T8IJ82.js";/* empty css               */import"./index-4umOfnVz.js";const p=`import { SettingsLayout } from '@ds/business';
+import { useState } from 'react';
+
+export default function Example({ appearance = false }) {
+  const [key, setKey] = useState(
+    appearance ? 'theme' : 'account',
+  );
+  return (
+    <SettingsLayout
+      items={[
+        { key: 'account', label: '账号' },
+        { key: 'theme', label: '外观' },
+      ]}
+      activeKey={key}
+      onChange={setKey}
+    >
+      {key === 'account' ? '账号资料' : '显示偏好'}
+    </SettingsLayout>
+  );
+}
+`,e={title:"设置布局 SettingsLayout",parts:["SettingsLayout"],scenes:[{name:"个人设置",note:"左侧选择设置分类，右侧只展示当前内容，减少在长页面里查找。",id:"业务组件-设置--personal-page",find:".ds-settings-layout",link:"/pattern/personal-settings",width:1360}],hero:t.jsx("div",{className:"site-business-demo",children:t.jsx(i,{name:"SettingsLayout"})}),code:p,anatomy:[{find:".ds-settings-nav",name:"分类导航",need:"自动",note:"宽屏显示在左侧"},{find:".ds-settings-content",name:"内容区",need:"必有",note:"跟随当前分类切换"}],states:[{title:"导航分组",note:"比较导航分组与内容层级。",wide:!0,children:t.jsx("div",{className:"site-business-demo",children:t.jsx(r,{})})},{title:"指定初始分类",note:"直接从外观分类开始设置。",wide:!0,children:t.jsx("div",{className:"site-business-demo",children:t.jsx(m,{appearance:!0})})}],fit:["个人偏好按主题组织","团队配置包含独立模块"],unfit:["单个选项，用设置项","跨产品导航，用整体外壳"],rules:[["宽屏导航宽 200 像素","保持分类可读"],["内容最宽 880 像素","避免表单过宽"],["屏幕宽度小于 768 像素时改用顶部选择","为输入区域留出宽度"]]};function Vt(){return t.jsx(o,{guide:e})}export{Vt as Page};

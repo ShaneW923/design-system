@@ -1,0 +1,1 @@
+import{j as e}from"./Story-0KeztqQK.js";import{C as s}from"./index-BigMI-x9.js";function n({children:r,className:o,style:t}){return e.jsx(s,{bordered:!1,className:o,style:{minWidth:0,...t},children:r})}export{n as T};

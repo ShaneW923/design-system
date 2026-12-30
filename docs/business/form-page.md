@@ -1,6 +1,6 @@
 # 表单录入
 
-> 代码与区块 🟢 · 场景规则 ✅ 已定（2026-12-09）。从 `@ds/business` 导出。
+> 代码与区块 🟢 · 场景规则 ✅ 已定（2026-12-09）。区块从 `@ds/business` 导出。
 
 ## 选哪种
 
@@ -34,7 +34,8 @@
 | StickyFooter | 白色操作底、向上阴影、右侧按钮 |
 | FormList | 动态行、复制 / 删除、最小 / 最大数量 |
 | FieldLabel | 标签旁注释，必填符号仍由 Form 提供 |
-| EditableTable | 受控表格字段，整表编辑或逐行编辑 |
+| EditableTable | 受控表格字段，整表编辑或逐行编辑；列由使用者传入，支持文字、数字、下拉 |
+| ModalForm | 弹窗 / 抽屉表单：传入标题、字段和提交接口，校验、提交中、失败保留内容、离开确认都已处理 |
 | RepeatGroup | 可重复的分组，内部可再放 FormList |
 
 ## 尺寸与间距
@@ -73,6 +74,16 @@
 
 ## 代码与展示
 
-代码均从 `@ds/business` 导出，表单区块位于 `form/blocks/`。效果：[基础表单](https://shanew923.github.io/design-system/#/pattern/basic-form) · [分组表单](https://shanew923.github.io/design-system/#/pattern/grouped-form) · [分步表单](https://shanew923.github.io/design-system/#/pattern/step-form) · [嵌套表单](https://shanew923.github.io/design-system/#/pattern/nested-form) · [弹窗表单](https://shanew923.github.io/design-system/#/business/modal-form)。
+区块、`ModalForm` 和 `useFormActions` 从 `@ds/business` 导出，整页见案例代码：[基础表单](https://shanew923.github.io/design-system/docs/examples/basic-form.md)、[分组表单](https://shanew923.github.io/design-system/docs/examples/grouped-form.md)、[分步表单](https://shanew923.github.io/design-system/docs/examples/step-form.md)、[嵌套表单](https://shanew923.github.io/design-system/docs/examples/nested-form.md)。效果：[基础表单](https://shanew923.github.io/design-system/#/pattern/basic-form) · [分组表单](https://shanew923.github.io/design-system/#/pattern/grouped-form) · [分步表单](https://shanew923.github.io/design-system/#/pattern/step-form) · [嵌套表单](https://shanew923.github.io/design-system/#/pattern/nested-form) · [弹窗表单](https://shanew923.github.io/design-system/#/business/modal-form)。
 
-示例保存为本地模拟，请在产品接入时替换字段、校验与保存接口。新上传控件只本地预览；旧模板保留作行为回归与迁移参考。
+整页表单用 `useFormActions` 处理修改判断、离开确认、防重复提交、出错定位和结果提示。字段用 `form`，值变化时调 `changed`，按钮接 `cancel` 和 `submit`。
+
+```tsx
+const { form, saving, changed, cancel, submit } = useFormActions({
+  save: (values) => api.save(values), // 抛出错误即保存失败，已填写的内容会保留
+  initial, // 编辑时传，新建不传
+  onBack: () => navigate('/projects'),
+});
+```
+
+案例的保存为本地模拟，上传只在本地预览。接入时替换字段、校验与保存接口。

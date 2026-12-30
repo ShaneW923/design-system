@@ -1,7 +1,7 @@
 # 查询列表（列表页）
 
 > 状态：🟢 已完成（说明 + 可运行模板）
-> 模板：`ListTemplate`，从 `@ds/business` 导出；`ListPage` 是用它接上客户数据的示例
+> 模板：`ListTemplate`，从 `@ds/business` 导出；接上客户数据的写法见[案例代码](https://shanew923.github.io/design-system/docs/examples/list-page.md)
 > 效果：[查询列表](https://shanew923.github.io/design-system/#/pattern/list-page)（含从没有过数据、加载失败）
 
 ## 什么时候用

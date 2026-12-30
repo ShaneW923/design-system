@@ -39,5 +39,5 @@
 5. **逻辑**：本组件特有的交互规则，以及引用基础规范 · 交互里的哪几条
 6. **代码**：网站地址 + 导出名称
 
-从 `@ds/business` 导入（`import { ListTemplate } from '@ds/business'`），效果在网站的[业务组件](https://shanew923.github.io/design-system/#/business/table-toolbar)和[页面模式](https://shanew923.github.io/design-system/#/pattern/list-page)两栏查看。
+从 `@ds/business` 导入（`import { ListTemplate } from '@ds/business'`），效果在网站的[业务组件](https://shanew923.github.io/design-system/#/business/table-toolbar)和[页面模式](https://shanew923.github.io/design-system/#/pattern/list-page)两栏查看。整页是案例，不在安装包里，代码在各页面的「案例代码」里。
 

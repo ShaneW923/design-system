@@ -81,7 +81,6 @@ export default function Example({
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `record` | `DetailDrawerRecord` | - | 当前查看的记录和详情字段 |
-| `customer` | `Customer` | - | 客户详情数据 |
 | `visible`（必填） | `boolean` | - | 是否打开 |
 | `onClose`（必填） | `() => void` | - | 请求关闭时执行 |
 | `onPrev` | `() => void` | - | 切换到上一条记录 |
@@ -89,6 +88,7 @@ export default function Example({
 | `onEdit` | `() => void` | - | 点「编辑」时执行；不传就不显示这个按钮 |
 | `onDelete` | `() => void` | - | 点「删除」时执行，二次确认由调用方负责；不传就不显示这个按钮 |
 | `discussion` | `boolean` | `true` | 显示动态和评论。评论目前只存在页面里，接入评论接口前先关闭 |
+| `currentUser` | `string` | `我` | 当前用户姓名，发表评论时署名 |
 | `layout` | `single \| split \| aside` | `single` | 内容区域的排布方式 |
 | `actions` | `DetailAction[]` | - | 可执行的操作 |
 | `state` | `error \| loading \| ready \| empty` | `ready` | 当前加载或展示状态 |

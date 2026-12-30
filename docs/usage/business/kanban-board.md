@@ -79,6 +79,7 @@ export default function Example() {
 | `renderItem`（必填） | `(item: T, actions: ReactNode) => ReactNode` | - | 根据记录和操作入口绘制卡片 |
 | `onAdd` | `(columnId: string) => void` | - | 点击添加时执行 |
 | `onMore` | `(columnId: string) => void` | - | 打开更多操作 |
+| `itemName` | `string` | `任务` | 卡片代表的对象，用在「添加{对象}」「暂无{对象}」里 |
 | `compactAdd` | `boolean` | - | 使用紧凑的添加入口 |
 | `columnHeight` | `number \| string` | - | 列固定高度（列内滚动）；不传时列高跟随内容，只有页面一层滚动 |
 | `extra` | `ReactNode` | - | 附加内容或操作 |
@@ -95,6 +96,7 @@ export default function Example() {
 | `extra` | `ReactNode` | - | 附加内容或操作 |
 | `onAdd` | `() => void` | - | 点击添加时执行 |
 | `onMore` | `() => void` | - | 打开更多操作 |
+| `itemName` | `string` | `任务` | 卡片代表的对象，用在「添加{对象}」「暂无{对象}」里 |
 | `compactAdd` | `boolean` | - | 使用紧凑的添加入口 |
 | `highlighted` | `boolean` | - | 突出当前可放置的目标列 |
 | `className` | `string` | `''` | 根节点附加类名 |

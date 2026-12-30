@@ -45,24 +45,32 @@
 ```tsx
 import {
   PermissionMatrix,
-  initialPermissions,
+  type PermissionModule,
+  type PermissionValue,
 } from '@ds/business';
 import { Button } from '@ds/react-arco';
 import { useState } from 'react';
 
+const modules: PermissionModule[] = ['项目', '任务', '审批'].map((name) => ({
+  name,
+  items: [
+    { id: `${name}-content`, name: `${name}内容` },
+    { id: `${name}-record`, name: `${name}记录` },
+  ],
+}));
+// 每个权限项按「查看、新建、编辑、删除、管理」的顺序记录
+const viewOnly: PermissionValue = Object.fromEntries(
+  modules
+    .flatMap((module) => module.items)
+    .map((item) => [item.id, [true, false, false, false, false]]),
+);
+
 export default function Example({ empty = false }) {
-  const [value, setValue] = useState(
-    empty ? {} : initialPermissions(),
-  );
+  const [value, setValue] = useState(empty ? {} : viewOnly);
   return (
     <>
-      <PermissionMatrix value={value} onChange={setValue} />
-      <Button
-        size="small"
-        onClick={() =>
-          setValue(empty ? {} : initialPermissions())
-        }
-      >
+      <PermissionMatrix modules={modules} value={value} onChange={setValue} />
+      <Button size="small" onClick={() => setValue(empty ? {} : viewOnly)}>
         还原权限
       </Button>
     </>
@@ -76,8 +84,11 @@ export default function Example({ empty = false }) {
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
+| `modules`（必填） | `PermissionModule[]` | - | 可授权的模块和各自的权限项 |
+| `actions` | `string[]` | `['查看', '新建', '编辑', '删除', '管理']` | 操作列。第一项必须是查看权限，其他操作以它为前提 |
 | `value`（必填） | `PermissionValue` | `{}` | 各模块已授予的操作权限 |
 | `onChange`（必填） | `(value: PermissionValue) => void` | - | 内容变化时回传新值 |
 | `disabled` | `boolean` | - | 禁止操作并显示禁用状态 |
+| `disabledReason` | `string` | `没有修改权限` | 禁止操作的原因，悬停时提示 |
 | `className` | `string` | - | 根节点附加类名 |
 | `style` | `CSSProperties` | - | 根节点样式 |

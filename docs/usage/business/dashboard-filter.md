@@ -46,30 +46,28 @@
 import {
   DashboardFilter,
   defaultDashboard,
+  type DashboardValue,
 } from '@ds/business';
 import { useState } from 'react';
 
-export default function Example({
-  yearly = false,
-}) {
-  const [value, setValue] = useState({
+const dimensions = [
+  { key: 'department', label: '部门', options: ['研发', '设计', '产品', '运营'] },
+  { key: 'project', label: '项目', options: ['协作流程', '资料中心'] },
+];
+
+export default function Example({ yearly = false }) {
+  const [value, setValue] = useState<DashboardValue>({
     ...defaultDashboard,
-    compare: yearly
-      ? ('year' as const)
-      : defaultDashboard.compare,
+    compare: yearly ? 'year' : 'previous',
   });
-  const [updated, setUpdated] =
-    useState('10:30');
+  const [updated, setUpdated] = useState('10:30');
   return (
     <DashboardFilter
+      dimensions={dimensions}
       value={value}
       onChange={setValue}
       updatedAt={updated}
-      onRefresh={() =>
-        setUpdated(
-          new Date().toLocaleTimeString(),
-        )
-      }
+      onRefresh={() => setUpdated(new Date().toLocaleTimeString())}
     />
   );
 }
@@ -83,9 +81,10 @@ export default function Example({
 | --- | --- | --- | --- |
 | `value`（必填） | `DashboardValue` | - | 时间范围、对比方式和维度筛选条件 |
 | `onChange`（必填） | `(value: DashboardValue) => void` | - | 内容变化时回传新值 |
+| `dimensions` | `DashboardDimension[]` | - | 可筛选的维度，每个维度一个下拉框 |
 | `onRefresh` | `() => void` | - | 重新获取当前条件下的数据 |
 | `onExport` | `() => void` | - | 导出筛选后的数据 |
-| `updatedAt` | `string` | `12-09 10:30` | 最近一次更新的时间文字 |
+| `updatedAt` | `string` | - | 最近一次更新的时间文字，不传时不显示 |
 | `className` | `string` | - | 根节点附加类名 |
 | `style` | `CSSProperties` | - | 根节点样式 |
 

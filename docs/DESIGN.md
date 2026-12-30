@@ -78,7 +78,7 @@ npm install && npm run dev
 **已有的 React 18 项目**：两个包一起安装。
 
 ```bash
-npm install https://shanew923.github.io/design-system/packages/ds-react-arco-0.3.0.tgz https://shanew923.github.io/design-system/packages/ds-business-0.3.0.tgz
+npm install https://shanew923.github.io/design-system/packages/ds-react-arco-0.4.0.tgz https://shanew923.github.io/design-system/packages/ds-business-0.4.0.tgz
 ```
 
 在入口文件引入样式，并用 `ThemeProvider` 包住整个应用。`mode` 传 `light` 或 `dark`。
@@ -92,7 +92,9 @@ import { IconPlus } from '@ds/react-arco/icon';
 
 组件样式已经按规范调好，直接用组件库原来的 API。
 
-**业务区块**从 `@ds/business` 导入，例如 `import { PageContainer, TableToolbar } from '@ds/business'`。名称以 Page 结尾的是整页示例，字段和数据是固定的，用来参考结构，不直接放进业务项目。
+**业务区块**从 `@ds/business` 导入，例如 `import { PageContainer, TableToolbar } from '@ds/business'`。区块不带业务内容，字段、选项和数据都由你传入。
+
+**整页不在安装包里**：页面模式里看到的整页是案例，字段和数据都是示例。需要参考时，打开对应[页面模式用法](https://shanew923.github.io/design-system/llms.txt)里的「案例代码」，或下载[全部案例](https://shanew923.github.io/design-system/packages/ds-examples.zip)，复制需要的部分后换成自己的字段和接口。整页表单的修改判断、离开确认、防重复提交和出错定位由 `useFormActions` 负责，不重写。
 
 **查询列表有现成模板** `ListTemplate`：传入标题、列、筛选条件和接口即可，查询、翻页、勾选、删除确认、加载、空、出错和地址同步都已做好，不重写。写法和属性见[查询列表](https://shanew923.github.io/design-system/docs/usage/pattern/list-page.md#直接用模板)。
 

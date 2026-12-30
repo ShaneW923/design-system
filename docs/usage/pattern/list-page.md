@@ -72,9 +72,8 @@
 传入标题、列、筛选条件和接口就能得到完整的查询列表。上面的交互和四种状态由模板负责，不用重写。
 
 ```tsx
-import { useEffect } from 'react';
-import { Form, Input, Message, Modal, Select, Tag } from '@ds/react-arco';
-import { DetailDrawer, ListTemplate, Person } from '@ds/business';
+import { Form, Input, Select, Tag } from '@ds/react-arco';
+import { DetailDrawer, ListTemplate, ModalForm, Person } from '@ds/business';
 import type { ListColumn, ListFilter, ListFormContext, ListQuery, ListStatus } from '@ds/business';
 
 interface Device {
@@ -152,44 +151,25 @@ async function deleteDevices(ids: (string | number)[]) {
   devices = devices.filter((d) => !ids.includes(d.id));
 }
 
-function DeviceForm({ visible, record, onClose, onSaved }: ListFormContext<Device>) {
-  const [form] = Form.useForm();
-  useEffect(() => {
-    if (!visible) return;
-    form.resetFields();
-    if (record) form.setFieldsValue(record);
-  }, [visible, record, form]);
-
-  async function submit() {
-    // 没填对时，错误显示在字段下方
-    const values = await form.validate().catch(() => null);
-    if (!values) return;
-    try {
-      await saveDevice(values, record?.id);
-    } catch {
-      // 失败时弹窗不关闭，填写的内容保留
-      Message.error('保存失败，请稍后重试');
-      return;
-    }
-    Message.success('已保存');
-    onClose();
-    onSaved();
-  }
-
+function DeviceForm({ record, ...form }: ListFormContext<Device>) {
   return (
-    <Modal title={record ? '编辑设备' : '新建设备'} visible={visible} okText="保存" onOk={submit} onCancel={onClose}>
-      <Form form={form} layout="vertical">
-        <Form.Item label="设备名称" field="name" rules={[{ required: true }]}>
-          <Input placeholder="请输入设备名称" maxLength={50} />
-        </Form.Item>
-        <Form.Item label="类型" field="type" rules={[{ required: true }]}>
-          <Select placeholder="请选择类型" options={types} />
-        </Form.Item>
-        <Form.Item label="负责人" field="owner" rules={[{ required: true }]}>
-          <Select placeholder="请选择负责人" options={owners} />
-        </Form.Item>
-      </Form>
-    </Modal>
+    // 校验、提交中、失败保留内容和离开确认都由 ModalForm 处理
+    <ModalForm<Device>
+      {...form}
+      title={record ? '编辑设备' : '新建设备'}
+      initial={record}
+      onSubmit={(values) => saveDevice(values, record?.id)}
+    >
+      <Form.Item label="设备名称" field="name" rules={[{ required: true }]}>
+        <Input placeholder="请输入设备名称" maxLength={50} />
+      </Form.Item>
+      <Form.Item label="类型" field="type" rules={[{ required: true }]}>
+        <Select placeholder="请选择类型" options={types} />
+      </Form.Item>
+      <Form.Item label="负责人" field="owner" rules={[{ required: true }]}>
+        <Select placeholder="请选择负责人" options={owners} />
+      </Form.Item>
+    </ModalForm>
   );
 }
 
@@ -328,3 +308,7 @@ export function DeviceList() {
 | `onNext` | `() => void` | - | 看下一条，已是最后一条时没有值 |
 | `onEdit` | `() => void` | - | 编辑这一条，没有编辑功能时没有值 |
 | `onDelete` | `() => void` | - | 删除这一条，会先确认；没有删除功能时没有值 |
+
+## 案例代码
+
+上面看到的页面，完整代码见[查询列表案例代码](../../examples/list-page.md)。字段和数据都是示例，不在安装包里，复制后换成自己的内容。

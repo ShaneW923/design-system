@@ -90,7 +90,7 @@ export default function Example() {
 | `onCommentsChange` | `(comments: ActivityItem[]) => void` | - | 评论列表更新时回传全部评论 |
 | `draft` | `string` | - | 当前评论草稿 |
 | `onDraftChange` | `(value: string) => void` | - | 输入时回传新草稿 |
-| `currentUser` | `string` | `林一` | 当前用户姓名 |
+| `currentUser` | `string` | `我` | 当前用户姓名，发表评论时署名 |
 | `className` | `string` | - | 根节点附加类名 |
 | `style` | `CSSProperties` | - | 根节点样式 |
 

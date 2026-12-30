@@ -44,8 +44,18 @@
 ## 示例
 
 ```tsx
-import { EditableTable, type EditableRow } from '@ds/business';
+import {
+  EditableTable,
+  type EditableColumn,
+  type EditableRow,
+} from '@ds/business';
 import { useState } from 'react';
+
+const columns: EditableColumn[] = [
+  { key: 'name', title: '姓名' },
+  { key: 'role', title: '角色' },
+];
+
 export default function Example({
   empty,
   error,
@@ -63,6 +73,8 @@ export default function Example({
   );
   return (
     <EditableTable
+      name="成员"
+      columns={columns}
       error={invalid}
       value={rows}
       onChange={(next) => {
@@ -81,11 +93,12 @@ export default function Example({
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
+| `columns`（必填） | `EditableColumn[]` | - | 每一列的字段、列名和录入方式 |
 | `value` | `EditableRow[]` | `[]` | 当前表格的可编辑行 |
 | `onChange` | `(value: EditableRow[]) => void` | - | 内容变化时回传新值 |
 | `mode` | `all \| row` | `all` | 同时编辑整表或逐行编辑 |
 | `max` | `number` | `5` | 最多显示或允许添加的数量 |
-| `name` | `string` | `成员` | 显示名称 |
+| `name`（必填） | `string` | - | 每一行是什么，用在「添加{对象}」「暂无{对象}」和删除确认里 |
 | `className` | `string` | - | 根节点附加类名 |
 | `style` | `CSSProperties` | - | 根节点样式 |
 | `extra` | `ReactNode` | - | 附加内容或操作 |

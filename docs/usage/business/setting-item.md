@@ -122,8 +122,9 @@ export default function Example() {
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `name` | `string` | `林一` | 显示名称 |
+| `name` | `string` | - | 没有头像时显示这个姓名的首字 |
 | `logo` | `boolean` | - | 使用团队标识样式 |
+| `hint` | `string` | `JPG / PNG，不超过 2MB` | 上传按钮下方的说明 |
 | `value` | `string` | - | 当前值 |
 | `onChange` | `(src: string) => void` | - | 内容变化时回传新值 |
 | `className` | `string` | - | 根节点附加类名 |

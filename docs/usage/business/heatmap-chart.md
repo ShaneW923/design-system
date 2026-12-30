@@ -80,6 +80,7 @@ export default function Example({ failed = false }) {
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
+| `valueLabel` | `string` | `数值` | 数值代表什么，用在图表的文字说明里 |
 | `className` | `string` | - | 根节点附加类名 |
 | `style` | `CSSProperties` | - | 根节点样式 |
 | `title` | `ReactNode` | - | 标题内容 |

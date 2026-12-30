@@ -18,4 +18,4 @@
 ✅ 多行可同时展开，便于对照；明细支持子表格和描述列表两种。
 
 ## 代码
-效果：[嵌套表格](https://shanew923.github.io/design-system/#/pattern/nested-table)。从 `@ds/business` 导出。
+效果：[嵌套表格](https://shanew923.github.io/design-system/#/pattern/nested-table)。区块从 `@ds/business` 导出，整页见[案例代码](https://shanew923.github.io/design-system/docs/examples/nested-table.md)。

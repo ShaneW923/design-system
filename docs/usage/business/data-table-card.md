@@ -45,37 +45,42 @@
 ```tsx
 import { useState } from 'react';
 import { Checkbox } from '@ds/react-arco';
-import {
-  DataTableCard,
-  dashboardData,
-  defaultDashboard,
-} from '@ds/business';
+import { DataTableCard, type DataTableRow } from '@ds/business';
+
+const departments: DataTableRow[] = [
+  { id: 'd1', name: '研发', value: 742, trend: 6.5, values: [96, 104, 99, 112, 108, 110, 113] },
+  { id: 'd2', name: '产品', value: 518, trend: -2.1, values: [78, 74, 76, 71, 73, 75, 71] },
+  { id: 'd3', name: '设计', value: 436, trend: 3.4, values: [58, 60, 61, 63, 62, 65, 67] },
+];
+const members: DataTableRow[] = [
+  { id: 'm1', name: '林一', value: 132, trend: 8.2, values: [16, 17, 18, 19, 20, 20, 22] },
+  { id: 'm2', name: '陈二', value: 118, trend: -1.5, values: [18, 17, 17, 16, 17, 17, 16] },
+];
 
 export default function Example() {
-  const { rows } = dashboardData(
-    defaultDashboard,
-    'tasks',
-  );
-  const [filtered, setFiltered] =
-    useState(false);
+  const [filtered, setFiltered] = useState(false);
   return (
     <>
-      <Checkbox
-        checked={filtered}
-        onChange={setFiltered}
-      >
+      <Checkbox checked={filtered} onChange={setFiltered}>
         只看产品部门
       </Checkbox>
       <DataTableCard
         title="完成任务明细"
-        rows={
-          filtered
-            ? rows.filter(
-                (row) =>
-                  row.department === '产品',
-              )
-            : rows
-        }
+        valueLabel="完成任务"
+        unit="项"
+        views={[
+          {
+            key: 'department',
+            label: '部门',
+            rows: filtered ? departments.slice(1, 2) : departments,
+          },
+          {
+            key: 'member',
+            label: '成员',
+            rows: filtered ? members.slice(1) : members,
+            person: true,
+          },
+        ]}
       />
     </>
   );
@@ -88,9 +93,12 @@ export default function Example() {
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
+| `title`（必填） | `string` | - | 标题内容 |
+| `views`（必填） | `DataTableView[]` | - | 可切换的维度和各自的明细，只有一个时不显示切换 |
+| `valueLabel`（必填） | `string` | - | 数值列的名称，如「完成任务」 |
+| `unit` | `string` | - | 数值的单位，用在详情里 |
 | `comparison` | `string` | `环比` | 对比区间名称 |
-| `rows`（必填） | `DataRow[]` | - | 明细记录，用于排序和合计 |
-| `title` | `string` | `任务明细` | 标题内容 |
+| `fileName` | `string` | `title 的内容` | 导出文件的名称，不含扩展名 |
 | `className` | `string` | - | 根节点附加类名 |
 | `style` | `CSSProperties` | - | 根节点样式 |
 

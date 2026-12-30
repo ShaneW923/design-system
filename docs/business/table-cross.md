@@ -19,4 +19,4 @@
 ✅ 上升绿、下降红沿用参考图方向，业务确定后再校准语义。
 
 ## 代码
-效果：[交叉表格](https://shanew923.github.io/design-system/#/pattern/cross-table)。从 `@ds/business` 导出。
+效果：[交叉表格](https://shanew923.github.io/design-system/#/pattern/cross-table)。区块从 `@ds/business` 导出，整页见[案例代码](https://shanew923.github.io/design-system/docs/examples/cross-table.md)。

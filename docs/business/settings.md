@@ -72,10 +72,10 @@
 
 ## 代码与接入
 
-- 区块从 `@ds/business` 导出；PersonalSettingsPage / SystemSettingsPage、MemberSettings独立导出，保留className / style。
-- 单独使用页默认同步hash；接宿主路由时传activeKey / onNavigate / onDirtyChange，保存服务通过业务接入，不能把本地演示当权限后端。
-- SettingsLayout支持受控activeKey / onChange，可传dirty执行离开确认；整页通过复用useHashNavigation实现菜单与浏览器历史保护。
+- 区块从 `@ds/business` 导出；保留className / style。整页是案例，代码见[个人设置](https://shanew923.github.io/design-system/docs/examples/personal-settings.md)、[系统设置](https://shanew923.github.io/design-system/docs/examples/system-settings.md)。
+- 案例默认同步hash；接宿主路由时传activeKey / onNavigate / onDirtyChange，保存服务通过业务接入，不能把本地演示当权限后端。
+- SettingsLayout支持受控activeKey / onChange，可传dirty执行离开确认；案例用 hash 演示菜单与浏览器历史的离开保护，实际接入交给自己的路由。
 - permissions由业务提供，控制manageTeam / manageMembers / invite / viewPhone / viewRoles / viewLogs；后端仍需独立鉴权。
 - 偏好传themePreference / onThemeChange，与框架个人菜单共享。
-- useFormActions新增可选保存回调和停留参数，旧调用保持；ModalForm新增设置表单变体，账号表单仅回传脱敏结果，密码不离开临时表单。
+- 整页保存用 `useFormActions`，传入 save、initial，保存后留在当前页时传 stay；设置里的弹窗用ModalForm传入各自的字段，账号表单仅回传脱敏结果，密码不离开临时表单。
 - 效果：[个人设置](https://shanew923.github.io/design-system/#/pattern/personal-settings) · [系统设置](https://shanew923.github.io/design-system/#/pattern/system-settings)。

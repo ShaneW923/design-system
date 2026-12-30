@@ -92,6 +92,6 @@
 
 ## 代码与展示
 
-- 从 `@ds/business` 导出。
+- 区块从 `@ds/business` 导出，整页是案例，代码见[个人工作台](https://shanew923.github.io/design-system/docs/examples/personal-workbench.md)、[团队工作台](https://shanew923.github.io/design-system/docs/examples/team-workbench.md)。
 - 效果：[个人工作台](https://shanew923.github.io/design-system/#/pattern/personal-workbench) · [团队工作台](https://shanew923.github.io/design-system/#/pattern/team-workbench)。
 - 图表接入见 [适配你的组件库](../adapt-your-library.md#图表vchart-主题接入)。

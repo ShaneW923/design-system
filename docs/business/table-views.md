@@ -1,6 +1,6 @@
 # 卡片与看板视图
 
-> 区块与整页 🟢 · 规则 ✅ 已定（2026-12-09）。从 `@ds/business` 导出。
+> 区块与整页 🟢 · 规则 ✅ 已定（2026-12-09）。区块从 `@ds/business` 导出，整页见案例代码：[卡片列表](https://shanew923.github.io/design-system/docs/examples/cards.md)、[任务看板](https://shanew923.github.io/design-system/docs/examples/task-board.md)、[项目看板](https://shanew923.github.io/design-system/docs/examples/project-board.md)。
 
 ## 什么时候用 / 不用
 

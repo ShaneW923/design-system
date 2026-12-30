@@ -27,7 +27,7 @@
 
 | 区块 | 组成 | 规则与原因 |
 | --- | --- | --- |
-| DashboardFilter | 时间快捷项 / 自定义、部门 / 项目、对比、更新时间、刷新 / 导出 | ✅ 控制所有卡片的分析范围 |
+| DashboardFilter | 时间快捷项 / 自定义、业务维度、对比、更新时间、刷新 / 导出 | ✅ 控制所有卡片的分析范围 |
 | MetricCard | 指标 / 单位 / 涨跌，可选目标与选中 | ✅ 选中切换趋势，目标显示数值和进度 |
 | ChartCard | 标题、可选统计口径、摘要、图表 / 查看数据 | ✅ 引用 workbench.md，颜色不作为唯一信息来源 |
 | DataTableCard | 维度切换、排序、占比、趋势、环比 / 同比、合计、详情 | ✅ 用明细解释整体指标 |
@@ -75,7 +75,7 @@
 
 ## 代码与接入
 
-- 从 `@ds/business` 导出。效果：[数据概览](https://shanew923.github.io/design-system/#/pattern/dashboard) · [指标分析](https://shanew923.github.io/design-system/#/pattern/analysis)。
-- 单独使用 DataOverviewPage / MetricAnalysisPage 可传 value / onChange；接宿主路由时关 syncUrl，页面跳转由 onAnalysis / onBack 管理。
-- AppShellDemo 示例把数据概览与指标分析放在「数据分析」分组，保留首次500重试；筛选参数和路由路径分别处理，避免筛选时重置标题焦点。
+- 区块从 `@ds/business` 导出，整页是案例，代码见[数据概览](https://shanew923.github.io/design-system/docs/examples/dashboard.md)和[指标分析](https://shanew923.github.io/design-system/docs/examples/analysis.md)。效果：[数据概览](https://shanew923.github.io/design-system/#/pattern/dashboard) · [指标分析](https://shanew923.github.io/design-system/#/pattern/analysis)。
+- 案例里的 DataOverviewPage / MetricAnalysisPage 可传 value / onChange；接宿主路由时关 syncUrl，页面跳转由 onAnalysis / onBack 管理。
+- 网站的应用框架演示把数据概览与指标分析放在「数据分析」分组，保留首次500重试；筛选参数和路由路径分别处理，避免筛选时重置标题焦点。
 - 替换数据源时保持指标定义、分母、对比期、单位与导出一致；统计口径由业务提供。
